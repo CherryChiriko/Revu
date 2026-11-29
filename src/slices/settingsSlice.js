@@ -24,6 +24,7 @@ const defaultSettings = {
   autoflipModeA: false,
   autoflipSpeed: 3.0,
   characterAnimationSpeed: 1.0,
+  autoPlayAudio: true,
   // ── Display ───────────────────────────────────────────────
   dateFormat: "monday",
   defaultDeckView: "large",

@@ -30,6 +30,7 @@ export function StudyFlowSection({
           autoflip_mode_a: settings.autoflipModeA,
           autoflip_speed: settings.autoflipSpeed,
           character_animation_speed: settings.characterAnimationSpeed,
+          auto_play_audio: settings.autoPlayAudio,
         }),
       );
       return;
@@ -42,6 +43,7 @@ export function StudyFlowSection({
         autoflip_mode_a: settings.autoflipModeA,
         autoflip_speed: settings.autoflipSpeed,
         character_animation_speed: settings.characterAnimationSpeed,
+        auto_play_audio: settings.autoPlayAudio,
       })
       .eq("id", profile.id);
 
@@ -54,6 +56,7 @@ export function StudyFlowSection({
           autoflip_mode_a: settings.autoflipModeA,
           autoflip_speed: settings.autoflipSpeed,
           character_animation_speed: settings.characterAnimationSpeed,
+          auto_play_audio: settings.autoPlayAudio,
         }),
       );
     }
@@ -70,6 +73,15 @@ export function StudyFlowSection({
       isSettings={true}
     >
       <div className="space-y-6">
+        {/* Audio auto-play toggle */}
+        <Toggle
+          checked={settings.autoPlayAudio}
+          onChange={(v) => set("autoPlayAudio", v)}
+          label="Auto-play word audio"
+          description="Automatically play pronunciation audio when a character card appears or is revealed."
+          activeTheme={activeTheme}
+        />
+
         {/* Autoflip toggle */}
         <Toggle
           checked={settings.autoflipModeA}

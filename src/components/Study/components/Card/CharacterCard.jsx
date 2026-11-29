@@ -1,5 +1,7 @@
 // src/components/Study/components/Card/CharacterCard.jsx
 import React, { useRef, useCallback, useMemo } from "react";
+import { useSelector } from "react-redux";
+import { selectSettings } from "../../../../slices/settingsSlice";
 import HanziCanvas from "./HanziCanvas";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faVolumeHigh } from "@fortawesome/free-solid-svg-icons";
@@ -18,12 +20,26 @@ const CharacterCard = ({
   onPassComplete,
 }) => {
   const audioRef = useRef(null);
+  const { autoPlayAudio } = useSelector(selectSettings);
 
-  const playAudio = useCallback(() => {
+  // Core play function (resets time to 0 before playing)
+  const triggerAudio = useCallback(() => {
     if (audioRef.current && card?.audioUrl) {
+      audioRef.current.currentTime = 0;
       audioRef.current.play().catch(() => {});
     }
   }, [card?.audioUrl]);
+
+  // Automated playback hook handler — gated by autoPlayAudio toggle
+  const playAudio = useCallback(() => {
+    if (!autoPlayAudio) return;
+    triggerAudio();
+  }, [autoPlayAudio, triggerAudio]);
+
+  // Explicit user click handler — ignores autoPlayAudio toggle so button always works
+  const handleManualPlay = useCallback(() => {
+    triggerAudio();
+  }, [triggerAudio]);
 
   const {
     currentCharacter,
@@ -62,7 +78,7 @@ const CharacterCard = ({
 
         {card?.audioUrl && (
           <button
-            onClick={playAudio}
+            onClick={handleManualPlay}
             className="absolute right-0 p-1.5 md:p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"
             aria-label="Play audio"
           >

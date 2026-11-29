@@ -16,7 +16,7 @@ export function useCharacterFlow({
   onReveal,
   playAudio,
   displayState,
-  onCharacterComplete,
+  onCharacterComplete, // Accepted here
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -98,6 +98,10 @@ export function useCharacterFlow({
       onReveal?.();
       setMistakeList((prev) => [...prev, mistakes]);
       setCompletedChars((prev) => [...prev, currentCharacter]);
+
+      // 👈 CRITICAL FIX: Emit event for analytics logging
+      onCharacterComplete?.(currentCharacter, mistakes);
+
       playAudio?.();
 
       timeoutRef.current = setTimeout(() => {
@@ -127,6 +131,7 @@ export function useCharacterFlow({
     },
     [
       onReveal,
+      onCharacterComplete, // 👈 CRITICAL FIX: Added to dependency array
       playAudio,
       currentCharacter,
       isLastCharacter,
