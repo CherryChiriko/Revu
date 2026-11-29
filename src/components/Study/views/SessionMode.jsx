@@ -222,6 +222,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
             autoFlipEnabled={autoFlipEnabled}
             autoFlipDelay={autoFlipDelay}
             strokeAnimationSpeed={strokeAnimationSpeed}
+            language={activeDeck.language}
           />
         </div>
       </div>

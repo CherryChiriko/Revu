@@ -3,7 +3,10 @@ import React, { useState, useEffect, useRef } from "react";
 import RatingButtons from "../Controls/RatingButtons";
 import RevealButton from "../Controls/RevealButton";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFastForward } from "@fortawesome/free-solid-svg-icons";
+import { faFastForward, faVolumeHigh } from "@fortawesome/free-solid-svg-icons";
+import { useSelector } from "react-redux";
+import { selectSettings } from "../../../../slices/settingsSlice";
+import { useCardAudio } from "../../../../hooks/useCardAudio";
 
 const FlipCard = ({
   card,
@@ -15,11 +18,18 @@ const FlipCard = ({
   autoFlipEnabled = false,
   autoFlipDelay = 3000,
   variant = "standard",
+  language,
 }) => {
   const [showAnswer, setShowAnswer] = useState(false);
   const timerRef = useRef(null);
 
   const isDemo = variant === "demo";
+  const { autoPlayAudio } = useSelector(selectSettings);
+  const playAudio = useCardAudio(card, language);
+
+  useEffect(() => {
+    if (autoPlayAudio && !isDemo) playAudio();
+  }, [card?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- play once per card
 
   const clearTimer = () => {
     if (timerRef.current) {
@@ -88,7 +98,7 @@ const FlipCard = ({
             }}
           >
             {/* Header Tag */}
-            <div className="flex justify-center shrink-0">
+            <div className="flex justify-center shrink-0 relative">
               <span
                 className={`${
                   isDemo
@@ -99,6 +109,15 @@ const FlipCard = ({
               >
                 Question
               </span>
+              {!isDemo && (
+                <button
+                  onClick={playAudio}
+                  className="absolute right-0 p-1.5 md:p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"
+                  aria-label="Play audio"
+                >
+                  <FontAwesomeIcon icon={faVolumeHigh} className="w-4 h-4 md:w-5 md:h-5" />
+                </button>
+              )}
             </div>
 
             {/* Main Content Area */}

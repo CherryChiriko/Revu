@@ -1,5 +1,6 @@
 // src/components/Study/components/Card/CharacterCard.jsx
-import React, { useRef, useCallback, useMemo } from "react";
+import React, { useCallback, useMemo } from "react";
+import { useCardAudio } from "../../../../hooks/useCardAudio";
 import { useSelector } from "react-redux";
 import { selectSettings } from "../../../../slices/settingsSlice";
 import HanziCanvas from "./HanziCanvas";
@@ -18,17 +19,10 @@ const CharacterCard = ({
   onRate,
   getRatingFromMistakes,
   onPassComplete,
+  language,
 }) => {
-  const audioRef = useRef(null);
   const { autoPlayAudio } = useSelector(selectSettings);
-
-  // Core play function (resets time to 0 before playing)
-  const triggerAudio = useCallback(() => {
-    if (audioRef.current && card?.audioUrl) {
-      audioRef.current.currentTime = 0;
-      audioRef.current.play().catch(() => {});
-    }
-  }, [card?.audioUrl]);
+  const triggerAudio = useCardAudio(card, language);
 
   // Automated playback hook handler — gated by autoPlayAudio toggle
   const playAudio = useCallback(() => {
@@ -76,18 +70,16 @@ const CharacterCard = ({
           {card?.reading}
         </p>
 
-        {card?.audioUrl && (
-          <button
-            onClick={handleManualPlay}
-            className="absolute right-0 p-1.5 md:p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"
-            aria-label="Play audio"
-          >
-            <FontAwesomeIcon
-              icon={faVolumeHigh}
-              className="w-4 h-4 md:w-5 md:h-5"
-            />
-          </button>
-        )}
+        <button
+          onClick={handleManualPlay}
+          className="absolute right-0 p-1.5 md:p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"
+          aria-label="Play audio"
+        >
+          <FontAwesomeIcon
+            icon={faVolumeHigh}
+            className="w-4 h-4 md:w-5 md:h-5"
+          />
+        </button>
       </div>
 
       <div className="relative flex justify-center items-center w-full flex-1 min-h-0 my-1 px-1 md:px-0">
@@ -127,7 +119,6 @@ const CharacterCard = ({
         </div>
       </div>
 
-      <audio ref={audioRef} src={card?.audioUrl} />
     </div>
   );
 };

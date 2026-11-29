@@ -4,7 +4,8 @@ import { TABLES, PROGRESS } from "../../../utils/constants";
 import { generateReading } from "../../Import/hooks/generateReading";
 import { isDemoModeEnabled, isDemoUserId } from "../../../utils/demoMode";
 
-const INITIAL_FIELDS = { front: "", back: "", reading: "", audioUrl: "" };
+const INITIAL_FIELDS = { front: "", back: "", reading: "", audioUrl: "", audioFile: null };
+const MAX_AUDIO_BYTES = 2 * 1024 * 1024;
 
 export const useAddCard = ({
   deckId,
@@ -50,11 +51,24 @@ export const useAddCard = ({
       const targetTable = TABLES[studyMode];
       const progressTable = PROGRESS[studyMode];
 
+      let audioUrl = fields.audioUrl.trim() || null;
+      if (fields.audioFile) {
+        const file = fields.audioFile;
+        if (!file.type.startsWith("audio/")) throw new Error("Please choose an audio file.");
+        if (file.size > MAX_AUDIO_BYTES) throw new Error("Audio file must be under 2 MB.");
+        const path = `${user.id}/${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`;
+        const { error: upErr } = await supabase.storage
+          .from("card-audio")
+          .upload(path, file, { contentType: file.type });
+        if (upErr) throw upErr;
+        audioUrl = supabase.storage.from("card-audio").getPublicUrl(path).data.publicUrl;
+      }
+
       let cardPayload = {
         deck_id: deckId,
         front: fields.front.trim(),
         back: fields.back.trim(),
-        audioUrl: fields.audioUrl.trim() || null,
+        audioUrl,
         created_at: new Date().toISOString(),
       };
 

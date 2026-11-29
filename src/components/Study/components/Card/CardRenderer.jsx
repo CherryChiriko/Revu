@@ -23,6 +23,7 @@ const CardRenderer = ({
   autoFlipEnabled = false,
   autoFlipDelay = 3000,
   strokeAnimationSpeed = 1,
+  language,
 }) => {
   switch (study_mode) {
     case "A":
@@ -37,6 +38,7 @@ const CardRenderer = ({
           autoFlipEnabled={autoFlipEnabled}
           autoFlipDelay={autoFlipDelay}
           variant="standard"
+          language={language}
         />
       );
     case "C":
@@ -51,6 +53,7 @@ const CardRenderer = ({
           getRatingFromMistakes={getRatingFromMistakes}
           onPassComplete={onPassComplete}
           strokeAnimationSpeed={strokeAnimationSpeed}
+          language={language}
         />
       );
     default:

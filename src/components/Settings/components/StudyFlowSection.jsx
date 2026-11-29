@@ -78,7 +78,7 @@ export function StudyFlowSection({
           checked={settings.autoPlayAudio}
           onChange={(v) => set("autoPlayAudio", v)}
           label="Auto-play word audio"
-          description="Automatically play pronunciation audio when a character card appears or is revealed."
+          description="Automatically play card audio when a card appears."
           activeTheme={activeTheme}
         />
 

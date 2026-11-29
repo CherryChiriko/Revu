@@ -149,6 +149,26 @@ export function AddCardMenu({
             </div>
           )}
 
+          {/* Optional audio file */}
+          <div className="flex flex-col gap-1">
+            <label
+              htmlFor="add-card-audio"
+              className={`text-xs font-semibold uppercase tracking-wider ${activeTheme.text.muted}`}
+            >
+              Audio
+            </label>
+            <input
+              id="add-card-audio"
+              type="file"
+              accept="audio/*"
+              onChange={(e) => setField("audioFile", e.target.files?.[0] ?? null)}
+              className={`text-xs ${activeTheme.text.secondary}`}
+            />
+            <p className={`text-[10px] ${activeTheme.text.muted}`}>
+              Auto-generated from the front if left blank.
+            </p>
+          </div>
+
           {/* Error Message */}
           {error && (
             <div
