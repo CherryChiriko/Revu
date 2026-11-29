@@ -23,6 +23,7 @@ import { selectGlobalStreakState } from "../../../slices/streakSlice";
 import { selectSettings } from "../../../slices/settingsSlice";
 
 import { useActivityAnalytics } from "../hooks/useActivityAnalytics";
+import useLearningAnalytics from "../../../hooks/useLearningAnalytics"; // Import the custom hook
 
 import Header from "../../General/ui/Header";
 import { SettingCard } from "../../General/ui/SettingCard";
@@ -39,6 +40,7 @@ export default function ActivityPage() {
   const solidCards = useSelector(selectTotalSolidCards);
   const masteredCards = useSelector(selectTotalMasteredCards);
   const streakState = useSelector(selectGlobalStreakState);
+  const userId = useSelector((state) => state.auth?.user?.id);
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
   const {
@@ -49,6 +51,10 @@ export default function ActivityPage() {
     currentStreak,
     bestStreak,
   } = useActivityAnalytics(14);
+
+  // Get learning analytics details
+  const { troubleCharacters, isLoading: isAnalyticsLoading } =
+    useLearningAnalytics(userId);
 
   const maxDailyCards = Math.max(
     1,
@@ -181,7 +187,9 @@ export default function ActivityPage() {
                     className="flex-1 h-full flex flex-col justify-end min-w-0"
                   >
                     <div
-                      title={`${formatDate(day.date, settings.dateFormat)}: ${day.cardsStudied} cards`}
+                      title={`${formatDate(day.date, settings.dateFormat)}: ${
+                        day.cardsStudied
+                      } cards`}
                       className={`h-full rounded-md md:rounded-lg flex flex-col justify-end overflow-hidden ${activeTheme.background.canvas}`}
                     >
                       <div
@@ -298,7 +306,7 @@ export default function ActivityPage() {
             </div>
           </SettingCard>
 
-          {/* Character Accuracy */}
+          {/* Connected Character Accuracy Card */}
           <SettingCard
             title="Character Accuracy"
             icon={faLayerGroup}
@@ -308,18 +316,53 @@ export default function ActivityPage() {
             <div
               className={`${activeTheme.background.canvas} rounded-xl p-4 md:p-5`}
             >
-              <p className="text-2xl md:text-3xl font-black">
-                {characterDeckCount > 0
-                  ? "Not available"
-                  : "No character decks"}
-              </p>
-              <p
-                className={`${activeTheme.text.secondary} mt-2 md:mt-3 text-xs md:text-sm leading-relaxed`}
-              >
-                {characterDeckCount > 0
-                  ? "Character decks exist, but per-character quiz accuracy is not stored yet. A useful next metric would track completed strokes, hint usage, and quiz retries per character."
-                  : "Once you study character decks, this panel can show writing accuracy and tough characters."}
-              </p>
+              {characterDeckCount === 0 ? (
+                <div>
+                  <p className="text-xl font-bold">No character decks</p>
+                  <p
+                    className={`${activeTheme.text.secondary} mt-2 text-xs md:text-sm leading-relaxed`}
+                  >
+                    Once you study character decks, this panel will display
+                    writing accuracy and trouble areas.
+                  </p>
+                </div>
+              ) : isAnalyticsLoading ? (
+                <p className={`${activeTheme.text.secondary} text-sm`}>
+                  Loading character data...
+                </p>
+              ) : troubleCharacters.length > 0 ? (
+                <div className="space-y-3">
+                  <p className="text-sm font-semibold">
+                    Characters Needing Practice:
+                  </p>
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    {troubleCharacters.map((char) => (
+                      <div
+                        key={char.character}
+                        className="flex justify-between items-center text-xs md:text-sm border-b border-gray-700/20 pb-1"
+                      >
+                        <span className="text-lg font-bold">
+                          {char.character}
+                        </span>
+                        <span className={`${activeTheme.text.secondary}`}>
+                          {char.avgMistakes} avg mistakes (
+                          {char.accuracyPercentage}% accuracy)
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <p className="text-2xl font-black">High Accuracy!</p>
+                  <p
+                    className={`${activeTheme.text.secondary} mt-2 text-xs md:text-sm leading-relaxed`}
+                  >
+                    No problem characters detected in recent review cycles. Keep
+                    up the good work!
+                  </p>
+                </div>
+              )}
             </div>
           </SettingCard>
         </div>

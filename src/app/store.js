@@ -5,6 +5,7 @@ import cardReducer, { clearCards } from "../slices/cardSlice";
 import streakReducer, { clearStreak } from "../slices/streakSlice";
 import userReducer, { clearUser } from "../slices/userSlice";
 import progressReducer from "../slices/progressSlice";
+import analyticsReducer from "../slices/analyticsSlice";
 import activityReducer, { resetActivity } from "../slices/activitySlice";
 import settingsReducer, {
   getPersistableSettings,
@@ -60,6 +61,7 @@ export const store = configureStore({
     streak: streakReducer,
     progress: progressReducer,
     activity: activityReducer,
+    analytics: analyticsReducer,
     settings: settingsReducer,
   },
 });

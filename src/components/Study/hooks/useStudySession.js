@@ -69,6 +69,10 @@ export default function useStudySession({ deck, navMode, userId }) {
   const [sessionSummary, setSessionSummary] = useState(null);
   const [shuffledPhaseCards, setShuffledPhaseCards] = useState([]);
 
+  // Analytics Event Queues
+  const reviewEventsRef = useRef([]);
+  const characterEventsRef = useRef([]);
+
   const sessionStartedAtRef = useRef(Date.now());
   const userIdRef = useRef(userId || null);
   const fetchedKeyRef = useRef(null);
@@ -147,12 +151,32 @@ export default function useStudySession({ deck, navMode, userId }) {
   const currentStep = phaseIndex * limit + cardIndex;
   const progressPercentage = (currentStep / totalSteps) * 100;
 
+  // Track per-character attempt events during character practice sessions
+  const handleCharacterComplete = useCallback(
+    (character, mistakes) => {
+      const resolvedUserId = userIdRef.current;
+      if (!isCharacterPractice || !currentCard || !resolvedUserId) return;
+
+      characterEventsRef.current.push({
+        user_id: resolvedUserId,
+        card_id: currentCard.card_id || currentCard.id,
+        character,
+        mistake_count: mistakes,
+        session_type: sessionMode,
+        practiced_at: new Date().toISOString(),
+      });
+    },
+    [isCharacterPractice, currentCard, sessionMode],
+  );
+
   const restartSession = useCallback(() => {
     setSessionFinished(false);
     setPhaseIndex(0);
     setCardIndex(0);
     setSessionUpdates([]);
     setSessionSummary(null);
+    reviewEventsRef.current = [];
+    characterEventsRef.current = [];
     setStartIndex((prev) => prev + effectiveChunkSize);
     sessionStartedAtRef.current = Date.now();
   }, [effectiveChunkSize]);
@@ -167,6 +191,8 @@ export default function useStudySession({ deck, navMode, userId }) {
     setCardIndex(0);
     setSessionUpdates([]);
     setSessionSummary(null);
+    reviewEventsRef.current = [];
+    characterEventsRef.current = [];
   }, [deck?.id]);
 
   const exitStudy = useCallback(() => {
@@ -190,6 +216,20 @@ export default function useStudySession({ deck, navMode, userId }) {
     (rating) => {
       if (!currentCard || !currentPhase?.allowRating) return;
 
+      const resolvedUserId = userIdRef.current;
+      if (resolvedUserId && !isDemoUserId(resolvedUserId)) {
+        // Queue review event for analytics logging
+        reviewEventsRef.current.push({
+          user_id: resolvedUserId,
+          card_id: currentCard.card_id || currentCard.id,
+          deck_id: currentCard.deck_id || deck?.id,
+          study_mode: deck?.study_mode || "A",
+          session_type: sessionMode,
+          rating,
+          reviewed_at: new Date().toISOString(),
+        });
+      }
+
       const updates = computeSM2(currentCard, rating);
       const prevStage = getMasteryStage(currentCard);
       const newStage = getMasteryStage({ ...currentCard, ...updates });
@@ -206,7 +246,14 @@ export default function useStudySession({ deck, navMode, userId }) {
       setSessionUpdates((prev) => [...prev, updatedCard]);
       advanceCard();
     },
-    [currentCard, currentPhase?.allowRating, advanceCard],
+    [
+      currentCard,
+      currentPhase?.allowRating,
+      deck?.id,
+      deck?.study_mode,
+      sessionMode,
+      advanceCard,
+    ],
   );
 
   useEffect(() => {
@@ -217,6 +264,8 @@ export default function useStudySession({ deck, navMode, userId }) {
 
     const updatesSnapshot = [...sessionUpdates];
     const deckSnapshot = deck;
+    const reviewEventsSnapshot = [...reviewEventsRef.current];
+    const characterEventsSnapshot = [...characterEventsRef.current];
 
     const runUpdates = async () => {
       try {
@@ -254,9 +303,39 @@ export default function useStudySession({ deck, navMode, userId }) {
 
           dispatch(logStudySession({ cardsReviewed, cardsLearned }));
           setSessionUpdates([]);
+          reviewEventsRef.current = [];
+          characterEventsRef.current = [];
           return;
         }
 
+        // 1. Flush fine-grained card review events
+        if (reviewEventsSnapshot.length > 0) {
+          try {
+            await supabase.rpc("log_card_review_events", {
+              p_events: reviewEventsSnapshot,
+            });
+            reviewEventsRef.current = [];
+          } catch (eventErr) {
+            console.error("Failed to batch log card review events:", eventErr);
+          }
+        }
+
+        // 2. Flush character practice events
+        if (characterEventsSnapshot.length > 0) {
+          try {
+            await supabase.rpc("log_character_practice_events", {
+              p_events: characterEventsSnapshot,
+            });
+            characterEventsRef.current = [];
+          } catch (eventErr) {
+            console.error(
+              "Failed to batch log character practice events:",
+              eventErr,
+            );
+          }
+        }
+
+        // 3. Update streaks and core session analytics
         await supabase.rpc("update_streaks_after_session", {
           p_user_id: resolvedUserId,
           p_deck_results: [
@@ -346,6 +425,7 @@ export default function useStudySession({ deck, navMode, userId }) {
     currentStep,
     totalSteps,
     handleRate,
+    handleCharacterComplete, // Pass to card renderer components
     handlePassComplete: advanceCard,
     restartSession,
     resetSession: restartSession,

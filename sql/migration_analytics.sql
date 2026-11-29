@@ -90,3 +90,77 @@ BEGIN
     sessions_completed = daily_user_stats.sessions_completed + 1;
 END;
 $$;
+
+
+CREATE OR REPLACE FUNCTION public.log_card_review_events(p_events JSONB)
+RETURNS VOID LANGUAGE plpgsql SECURITY DEFINER AS $$
+BEGIN
+  INSERT INTO public.card_review_events
+    (user_id, card_id, deck_id, study_mode, session_type, rating, reviewed_at)
+  SELECT
+    auth.uid(), -- Overrides client payload with verified auth ID
+    (e->>'card_id')::UUID, 
+    (e->>'deck_id')::UUID,
+    e->>'study_mode', 
+    e->>'session_type', 
+    (e->>'rating')::INT,
+    COALESCE((e->>'reviewed_at')::TIMESTAMPTZ, now())
+  FROM jsonb_array_elements(p_events) AS e;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.log_character_practice_events(p_events JSONB)
+RETURNS VOID LANGUAGE plpgsql SECURITY DEFINER AS $$
+BEGIN
+  INSERT INTO public.character_practice_events
+    (user_id, card_id, character, mistake_count, session_type, practiced_at)
+  SELECT
+    auth.uid(), -- Overrides client payload with verified auth ID
+    (e->>'card_id')::UUID, 
+    e->>'character',
+    (e->>'mistake_count')::INT, 
+    e->>'session_type',
+    COALESCE((e->>'practiced_at')::TIMESTAMPTZ, now())
+  FROM jsonb_array_elements(p_events) AS e;
+END;
+$$;
+
+-- 1. Enable pg_cron extension (standard on Supabase)
+CREATE EXTENSION IF NOT EXISTS pg_cron;
+
+-- 2. Create the cleanup function
+CREATE OR REPLACE FUNCTION public.cleanup_old_analytics_events()
+RETURNS VOID LANGUAGE plpgsql SECURITY DEFINER AS $$
+BEGIN
+  -- Purge review events older than 90 days
+  DELETE FROM public.card_review_events
+  WHERE reviewed_at < NOW() - INTERVAL '90 days';
+
+  -- Purge character practice events older than 90 days
+  DELETE FROM public.character_practice_events
+  WHERE practiced_at < NOW() - INTERVAL '90 days';
+END;
+$$;
+
+-- 3. Schedule the cron job to run every Sunday at midnight (0 0 * * 0)
+SELECT cron.schedule(
+  'purge-old-analytics-events',
+  '0 0 * * 0',
+  $$SELECT public.cleanup_old_analytics_events()$$
+);
+
+
+-- Example SQL view ready for Phase 1.5/2 optimization
+CREATE OR REPLACE VIEW public.user_30day_accuracy_summary AS
+SELECT
+  user_id,
+  COUNT(*) AS total_reviews,
+  COUNT(*) FILTER (WHERE rating >= 2) AS correct_reviews,
+  ROUND((COUNT(*) FILTER (WHERE rating >= 2)::NUMERIC / NULLIF(COUNT(*), 0)) * 100) AS overall_accuracy,
+  COUNT(*) FILTER (WHERE study_mode = 'A') AS total_flashcards,
+  COUNT(*) FILTER (WHERE study_mode = 'A' AND rating >= 2) AS correct_flashcards,
+  COUNT(*) FILTER (WHERE study_mode = 'C') AS total_character,
+  COUNT(*) FILTER (WHERE study_mode = 'C' AND rating >= 2) AS correct_character
+FROM public.card_review_events
+WHERE reviewed_at >= (NOW() - INTERVAL '30 days')
+GROUP BY user_id;

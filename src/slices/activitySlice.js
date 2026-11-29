@@ -55,7 +55,7 @@ export const fetchDailyActivity = createAsyncThunk(
       const { data, error } = await supabase
         .from("daily_user_stats")
         .select(
-          "date, cards_reviewed, cards_learned, time_studied_seconds, total_xp, has_practiced_character",
+          "date, cards_reviewed, cards_learned, time_studied_seconds, total_xp, has_practiced_character, sessions_completed",
         )
         .eq("user_id", userId)
         .gte("date", cutoffStr);
@@ -104,6 +104,8 @@ export const activitySlice = createSlice({
         cardsStudied:
           (existing.cardsStudied || 0) + cardsReviewed + cardsLearned,
 
+        sessionsCompleted: (existing.sessionsCompleted || 0) + 1,
+
         // Character LEARN mode triggers the daily flag lock
         hasPracticedCharacter:
           Boolean(existing.hasPracticedCharacter) || Boolean(isCharacterLearn),
@@ -127,6 +129,7 @@ export const activitySlice = createSlice({
         time_studied_seconds,
         total_xp,
         has_practiced_character,
+        sessions_completed,
       } = action.payload;
 
       state.days[date] = {
@@ -136,7 +139,7 @@ export const activitySlice = createSlice({
         timeStudiedSeconds: time_studied_seconds || 0,
         totalXP: total_xp || 0,
         cardsStudied: (cards_reviewed || 0) + (cards_learned || 0),
-
+        sessionsCompleted: sessions_completed || 0,
         hasPracticedCharacter: Boolean(has_practiced_character),
       };
 
@@ -168,6 +171,8 @@ export const activitySlice = createSlice({
             totalXP: d.total_xp || 0,
 
             cardsStudied: (d.cards_reviewed || 0) + (d.cards_learned || 0),
+
+            sessionsCompleted: d.sessions_completed || 0,
 
             hasPracticedCharacter: Boolean(d.has_practiced_character),
           };
@@ -226,6 +231,7 @@ export const selectTodayActivity = createSelector(
         timeStudiedSeconds: 0,
         cardsStudied: 0,
         totalXP: 0,
+        sessionsCompleted: 0,
         hasPracticedCharacter: false,
       }
     );
@@ -245,6 +251,15 @@ export const selectHasPracticedCharacterToday = createSelector(
 export const selectCharacterSessionsToday = createSelector(
   [selectHasPracticedCharacterToday],
   (hasPracticed) => (hasPracticed ? 1 : 0),
+);
+
+/* -------------------------------------------
+   Sessions Completed Selectors
+-------------------------------------------- */
+
+export const selectTodaySessionsCompleted = createSelector(
+  [selectTodayActivity],
+  (todayActivity) => todayActivity.sessionsCompleted || 0,
 );
 
 /* -------------------------------------------
@@ -283,6 +298,7 @@ export const selectActivityByDate = (date) =>
         timeStudiedSeconds: 0,
         cardsStudied: 0,
         totalXP: 0,
+        sessionsCompleted: 0,
         hasPracticedCharacter: false,
       }
     );
@@ -308,6 +324,8 @@ export const selectTotalActivity = createSelector(
 
         totalXP: acc.totalXP + (day.totalXP || 0),
 
+        sessionsCompleted: acc.sessionsCompleted + (day.sessionsCompleted || 0),
+
         totalDays: acc.totalDays + 1,
       }),
       {
@@ -316,6 +334,7 @@ export const selectTotalActivity = createSelector(
         timeStudiedSeconds: 0,
         cardsStudied: 0,
         totalXP: 0,
+        sessionsCompleted: 0,
         totalDays: 0,
       },
     );
