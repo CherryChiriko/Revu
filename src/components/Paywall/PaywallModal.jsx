@@ -10,6 +10,11 @@ export default function PaywallModal({
   description,
   badgeText,
   activeTheme,
+  features = [
+    "Unlimited daily Character Practice sessions",
+    "Custom batch sizes (up to 30+ characters per batch)",
+    "Full mastery tracking & analytics",
+  ],
 }) {
   if (!isOpen) return null;
 
@@ -72,18 +77,12 @@ export default function PaywallModal({
             activeTheme.text.secondary
           }`}
         >
-          <div className="flex items-center gap-2">
-            <span className={`${activeTheme.text.ok} font-bold`}>✓</span>
-            <span>Unlimited daily Character Practice sessions</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className={`${activeTheme.text.ok} font-bold`}>✓</span>
-            <span>Custom batch sizes (up to 30+ characters per batch)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className={`${activeTheme.text.ok} font-bold`}>✓</span>
-            <span>Full mastery tracking & analytics</span>
-          </div>
+          {features.map((f) => (
+            <div key={f} className="flex items-center gap-2">
+              <span className={`${activeTheme.text.ok} font-bold`}>✓</span>
+              <span>{f}</span>
+            </div>
+          ))}
         </div>
 
         {/* Action Buttons */}

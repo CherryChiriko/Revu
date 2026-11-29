@@ -4,13 +4,11 @@
   "2": "deckSlice.js",
   "3": "dependencies",
   "4": "constants.js",
-  "5": "useStudySession.js",
   "6": "SettingsPage.jsx",
   "7": "settingsSlice.js",
   "8": "userSlice.js",
   "9": "CompactVariant.jsx",
   "10": "ImportView.jsx",
-  "11": "CardRenderer.jsx",
   "12": "CardGridSection.jsx",
   "13": "Learn More",
   "14": "manifest.json",
@@ -32,9 +30,6 @@
   "30": "README.md",
   "31": "capacitor.config.ts",
   "32": "useCharacter.js",
-  "33": "useAuth.js",
-  "34": "demoMode.js",
-  "35": "store.js",
   "36": "browserslist",
   "37": "README.md"
 }

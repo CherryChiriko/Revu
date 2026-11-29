@@ -31,5 +31,10 @@
   "29": "tailwind.config.js",
   "30": "README.md",
   "31": "capacitor.config.ts",
-  "32": "useCharacter.js"
+  "32": "useCharacter.js",
+  "33": "useAuth.js",
+  "34": "demoMode.js",
+  "35": "store.js",
+  "36": "browserslist",
+  "37": "README.md"
 }

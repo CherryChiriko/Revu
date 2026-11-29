@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { isDemoModeEnabled } from "../utils/demoMode";
+import { detectLanguage } from "../i18n";
 
 export const SETTINGS_STORAGE_KEY = "revuSettings";
 
@@ -28,6 +29,8 @@ const defaultSettings = {
   // ── Display ───────────────────────────────────────────────
   dateFormat: "monday",
   defaultDeckView: "large",
+  // Per-device UI language; starts from the system language.
+  uiLanguage: detectLanguage(),
 };
 
 const loadPersistedSettings = () => {

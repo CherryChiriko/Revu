@@ -17,8 +17,8 @@ export function normalizeSubscription(profile) {
     };
   }
 
-  // 🔑 Match database field 'plan_tier'
-  const rawPlanId = profile.plan_tier || profile.subscription_tier || "free";
+  // DB column is plan_id
+  const rawPlanId = profile.plan_id || "free";
   const planId = rawPlanId.toLowerCase();
 
   // Find corresponding plan config from plans data array

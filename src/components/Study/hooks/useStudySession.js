@@ -39,10 +39,23 @@ const shuffleArray = (array) => {
   return shuffled;
 };
 
+// Pro "Weak cards" session: studied, unsuspended cards with the lowest ease, weakest first.
+export const WEAK_EASE_THRESHOLD = 2.3;
+export const selectWeakCards = (cards) =>
+  cards
+    .filter(
+      (c) =>
+        c.repetitions > 0 &&
+        !c.suspended &&
+        (c.ease_factor ?? 2.5) < WEAK_EASE_THRESHOLD,
+    )
+    .sort((a, b) => a.ease_factor - b.ease_factor);
+
 const selectFilteredCardsForDeck = createSelector(
   [selectCards, (_, deckId) => deckId, (_, __, sessionMode) => sessionMode],
   (allCards, deckId, sessionMode) => {
     const deckCards = allCards.filter((c) => c.deck_id === deckId);
+    if (sessionMode === "weak") return selectWeakCards(deckCards);
     if (sessionMode === "learn") {
       return deckCards.filter(
         (c) => c.repetitions === 0 || c.status === "new" || !c.last_reviewed,
@@ -58,7 +71,10 @@ export default function useStudySession({ deck, navMode, userId }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const isReviewMode = navMode === "review";
+  const isPro = useSelector(selectIsProUser);
+  const isWeakMode = navMode === "weak" && isPro;
+  // weak sessions behave like reviews (quiz phase, logged as review)
+  const isReviewMode = navMode === "review" || isWeakMode;
   const sessionMode = isReviewMode ? "review" : "learn";
 
   const [startIndex, setStartIndex] = useState(0);
@@ -77,7 +93,6 @@ export default function useStudySession({ deck, navMode, userId }) {
   const userIdRef = useRef(userId || null);
   const fetchedKeyRef = useRef(null);
 
-  const isPro = useSelector(selectIsProUser);
   const reviewLimit = useSelector(selectReviewLimit);
   const learnLimit = useSelector(selectLearnLimit);
 
@@ -97,7 +112,7 @@ export default function useStudySession({ deck, navMode, userId }) {
   useEffect(() => {
     if (!deck?.id || !userId) return;
 
-    const fetchKey = `${deck.id}:${sessionMode}`;
+    const fetchKey = `${deck.id}:${navMode}`;
     if (fetchedKeyRef.current === fetchKey) return;
     fetchedKeyRef.current = fetchKey;
 
@@ -106,14 +121,19 @@ export default function useStudySession({ deck, navMode, userId }) {
         deck_id: deck.id,
         study_mode: deck.study_mode,
         user_id: userId,
-        sessionMode,
-        page: 0,
+        // weak: load every card (not just due ones); page null skips pagination
+        sessionMode: isWeakMode ? undefined : sessionMode,
+        page: isWeakMode ? null : 0,
       }),
     );
-  }, [deck?.id, sessionMode, userId, dispatch]);
+  }, [deck?.id, sessionMode, isWeakMode, navMode, userId, dispatch]);
 
   const allFilteredCards = useSelector((state) =>
-    selectFilteredCardsForDeck(state, deck?.id || -1, sessionMode),
+    selectFilteredCardsForDeck(
+      state,
+      deck?.id || -1,
+      isWeakMode ? "weak" : sessionMode,
+    ),
   );
   const cardsStatus = useSelector(selectCardsStatus);
 

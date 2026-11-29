@@ -4,8 +4,14 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { supabase } from "../../../utils/supabaseClient";
 import { updateDeckLocally } from "../../../slices/deckSlice";
+import { useSelector } from "react-redux";
+import { selectIsProUser } from "../../../slices/userSlice";
+import { getDeckCover } from "../../../utils/deckCover";
 
 const C_LANGUAGES = ["Chinese"];
+
+const firstGrapheme = (v) =>
+  new Intl.Segmenter().segment(v)[Symbol.iterator]().next().value?.segment ?? "";
 
 // Shared class styles for clean, uniform input boxes
 const inputCls =
@@ -29,6 +35,10 @@ export default function DeckMetaEditor({
   const [editTags, setEditTags] = useState(deck?.tags ?? []);
   const [editLanguage, setEditLanguage] = useState(deck?.language ?? "");
   const [tagInput, setTagInput] = useState("");
+  const [editPublic, setEditPublic] = useState(deck?.is_public ?? false);
+  const isImported = Boolean(deck?.source_deck_id);
+  const isPro = useSelector(selectIsProUser);
+  const [editCover, setEditCover] = useState(deck?.cover ?? "");
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState(null);
   const [languageSuggestions, setLanguageSuggestions] = useState([]);
@@ -81,6 +91,8 @@ export default function DeckMetaEditor({
           description: editDescription.trim(),
           tags: editTags,
           language: formattedLang,
+          is_public: editPublic && !isImported,
+          ...(isPro && { cover: editCover || null }),
         })
         .eq("id", deckId);
 
@@ -93,6 +105,8 @@ export default function DeckMetaEditor({
           description: editDescription.trim(),
           tags: editTags,
           language: formattedLang,
+          is_public: editPublic && !isImported,
+          ...(isPro && { cover: editCover || null }),
         }),
       );
       onSaved();
@@ -221,6 +235,45 @@ export default function DeckMetaEditor({
           />
         </div>
       </div>
+
+      {/* Cover */}
+      <div>
+        <label
+          className={`text-[10px] font-bold uppercase tracking-wider ${activeTheme.text.muted}`}
+        >
+          Cover {!isPro && "(Pro)"}
+        </label>
+        <div className="mt-1 flex items-center gap-2">
+          <span className="text-2xl" aria-hidden="true">
+            {getDeckCover({ ...deck, cover: editCover, language: editLanguage })}
+          </span>
+          <input
+            type="text"
+            value={editCover}
+            disabled={!isPro}
+            // keep one grapheme (flags/emoji are several code points); empty = language flag
+            onChange={(e) => setEditCover(firstGrapheme(e.target.value.trim()))}
+            placeholder={isPro ? "Paste an emoji" : "Upgrade to Pro for custom covers"}
+            aria-label="Deck cover emoji"
+            className={`${inputCls} ${inputThemeCls} disabled:opacity-50`}
+          />
+        </div>
+      </div>
+
+      {/* Marketplace */}
+      <label
+        className={`flex items-center gap-2 text-xs ${isImported ? activeTheme.text.muted : activeTheme.text.primary}`}
+      >
+        <input
+          type="checkbox"
+          checked={editPublic && !isImported}
+          disabled={isImported}
+          onChange={(e) => setEditPublic(e.target.checked)}
+        />
+        {isImported
+          ? "Imported from the marketplace — can't be published"
+          : "Publish to marketplace (free)"}
+      </label>
 
       {saveError && <p className="text-xs text-red-400">{saveError}</p>}
 

@@ -16,11 +16,12 @@ export function AddCardMenu({
   totalCardCount,
   activeTheme,
   onSuccess,
+  language,
 }) {
   const firstInputRef = useRef(null);
 
   const { fields, setField, isValid, isSubmitting, error, submit, reset } =
-    useAddCard({ deckId, studyMode, totalCardCount, onSuccess, onClose });
+    useAddCard({ deckId, studyMode, totalCardCount, onSuccess, onClose, language });
   // Reset and focus when modal opens
   useEffect(() => {
     if (isOpen) {

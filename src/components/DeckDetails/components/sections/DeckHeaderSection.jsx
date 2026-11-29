@@ -1,5 +1,6 @@
 // src/components/DeckDetails/components/sections/DeckHeaderSection.jsx
 import React, { useState } from "react";
+import { getDeckCover } from "../../../../utils/deckCover";
 import { useDispatch } from "react-redux";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTags } from "@fortawesome/free-solid-svg-icons";
@@ -72,6 +73,9 @@ export default function DeckHeaderSection({
               <h1
                 className={`text-xl md:text-2xl lg:text-4xl font-extrabold text-balance leading-tight tracking-tight break-words ${activeTheme.text.primary}`}
               >
+                <span aria-hidden="true" className="mr-2">
+                  {getDeckCover(deck)}
+                </span>
                 {deck?.name ?? "Deck Details"}
               </h1>
 

@@ -1,4 +1,5 @@
 import React, { memo } from "react";
+import { getDeckCover } from "../../../../utils/deckCover";
 import { ProgressBar } from "../ProgressBar";
 import { DeckActions } from "../DeckActions";
 import { DeckBadges } from "../DeckBadges";
@@ -26,6 +27,9 @@ const FullVariant = ({ deck, activeTheme, logic, onOpenPlans }) => {
             className={`text-xl font-bold ${activeTheme.text.primary} truncate mb-1`}
             title={deck.name}
           >
+            <span aria-hidden="true" className="mr-1.5">
+              {getDeckCover(deck)}
+            </span>
             {deck.name}
           </h3>
 

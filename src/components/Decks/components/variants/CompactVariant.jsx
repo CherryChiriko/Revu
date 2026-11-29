@@ -1,5 +1,6 @@
 // src/components/CompactVariant.jsx
 import { ProgressBar } from "../ProgressBar";
+import { getDeckCover } from "../../../../utils/deckCover";
 import { DeckActions } from "../DeckActions";
 import { DeckBadges } from "../DeckBadges";
 import { DeckMenu } from "../../../DeckMenu/components/DeckMenu";
@@ -30,6 +31,9 @@ export default function CompactVariant({
             className={`text-sm font-bold block truncate ${activeTheme.text.primary}`}
             title={deck.name}
           >
+            <span aria-hidden="true" className="mr-1.5">
+              {getDeckCover(deck)}
+            </span>
             {deck.name}
           </span>
         </div>

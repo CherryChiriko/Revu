@@ -7,8 +7,10 @@ import { updateLocalProfile } from "../../../slices/userSlice";
 import { supabase } from "../../../utils/supabaseClient";
 import { useSettingSave } from "../hooks/useSettingsSave";
 import { isDemoUserId } from "../../../utils/demoMode";
+import { LANGUAGES, useT } from "../../../i18n";
 import {
   faCalendarDays,
+  faGlobe,
   faLayerGroup,
   faRotate,
 } from "@fortawesome/free-solid-svg-icons";
@@ -20,6 +22,7 @@ export function DisplaySection({
   dispatch,
   isMobile,
 }) {
+  const t = useT();
   const set = (key, value) => dispatch(updateSettings({ [key]: value }));
 
   const { handleSave, saveState } = useSettingSave(async () => {
@@ -61,18 +64,40 @@ export function DisplaySection({
   return (
     <SettingCard
       icon={faLayerGroup}
-      title="Display"
+      title={t("settings.display.title")}
       activeTheme={activeTheme}
       onSave={handleSave}
       saveState={saveState}
       isMobile={isMobile}
       isSettings={true}
     >
+      {/* UI language — applies immediately, stored on this device only */}
+      <div>
+        <div className="font-semibold mb-2 text-sm md:text-base">
+          <FontAwesomeIcon icon={faGlobe} className="mr-2" />
+          {t("settings.display.language")}
+        </div>
+        <div
+          className={`p-1 rounded-xl ${activeTheme.background.canvas} flex gap-1`}
+        >
+          {Object.entries(LANGUAGES).map(([code, { label }]) => (
+            <SegmentButton
+              key={code}
+              active={settings.uiLanguage === code}
+              onClick={() => set("uiLanguage", code)}
+              activeTheme={activeTheme}
+            >
+              {label}
+            </SegmentButton>
+          ))}
+        </div>
+      </div>
+
       {/* Week start */}
       <div>
         <div className="font-semibold mb-2 text-sm md:text-base ">
           <FontAwesomeIcon icon={faCalendarDays} className="mr-2" />
-          Week starts on
+          {t("settings.display.weekStart")}
         </div>
         <div
           className={`p-1 rounded-xl ${activeTheme.background.canvas} flex gap-1`}
@@ -82,14 +107,14 @@ export function DisplaySection({
             onClick={() => set("dateFormat", "monday")}
             activeTheme={activeTheme}
           >
-            Monday
+            {t("settings.display.monday")}
           </SegmentButton>
           <SegmentButton
             active={settings.dateFormat === "sunday"}
             onClick={() => set("dateFormat", "sunday")}
             activeTheme={activeTheme}
           >
-            Sunday
+            {t("settings.display.sunday")}
           </SegmentButton>
         </div>
       </div>
@@ -98,7 +123,7 @@ export function DisplaySection({
       <div>
         <div className="font-semibold mb-2 text-sm md:text-base">
           <FontAwesomeIcon icon={faRotate} className="mr-2" />
-          Default deck view
+          {t("settings.display.deckView")}
         </div>
         <div
           className={`p-1 rounded-xl ${activeTheme.background.canvas} flex gap-1`}
@@ -108,14 +133,14 @@ export function DisplaySection({
             onClick={() => set("defaultDeckView", "large")}
             activeTheme={activeTheme}
           >
-            Large card
+            {t("settings.display.largeCard")}
           </SegmentButton>
           <SegmentButton
             active={settings.defaultDeckView === "compact"}
             onClick={() => set("defaultDeckView", "compact")}
             activeTheme={activeTheme}
           >
-            Compact list
+            {t("settings.display.compactList")}
           </SegmentButton>
         </div>
       </div>

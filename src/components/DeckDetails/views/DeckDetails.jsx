@@ -237,6 +237,7 @@ export default function DeckDetails({ activeTheme }) {
         totalCardCount={state.totalCardCount}
         activeTheme={activeTheme}
         onSuccess={state.handleCardUpdate}
+        language={state.deck.language}
       />
 
       {showSpotlight && (

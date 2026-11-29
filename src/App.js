@@ -1,11 +1,12 @@
 import React, { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
-import { selectActiveTheme } from "./slices/themeSlice";
+import { selectActiveTheme, setTheme } from "./slices/themeSlice";
 import {
   clearUser,
   fetchUserProfile,
   selectUserProfile,
+  selectIsProUser,
   completeTutorial, // 🌟 Updated to use our new single async thunk
 } from "./slices/userSlice";
 import { selectSettings } from "./slices/settingsSlice";
@@ -107,6 +108,14 @@ function App() {
   const settings = useSelector(selectSettings);
   const allThemes = useSelector((state) => state.theme.allThemes);
   const currentThemeName = useSelector((state) => state.theme.currentThemeName);
+  const isPro = useSelector(selectIsProUser);
+
+  // Pro themes fall back to the default once Pro lapses (wait for the profile to load).
+  useEffect(() => {
+    if (profile && !isPro && allThemes[currentThemeName]?.pro) {
+      dispatch(setTheme("dark"));
+    }
+  }, [profile, isPro, allThemes, currentThemeName, dispatch]);
 
   const { session, loading: authLoading } = useAuthContext();
   const demoMode = isDemoSession(session);

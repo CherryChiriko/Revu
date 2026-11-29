@@ -1,12 +1,16 @@
 import React, { useRef, useState, useCallback } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faUpload,
   faXmark,
   faCheck,
   faTrash,
+  faLock,
 } from "@fortawesome/free-solid-svg-icons";
+import { selectIsProUser } from "../../../slices/userSlice";
+import { useUpgradeToPro } from "../../../hooks/useUpgradeToPro";
+import PaywallModal from "../../Paywall/PaywallModal";
 import { supabase } from "../../../utils/supabaseClient";
 import { updateSettings } from "../../../slices/settingsSlice";
 import { updateLocalProfile } from "../../../slices/userSlice";
@@ -30,6 +34,10 @@ const PALETTE = [
   "#e11d48", // rose
   "#f59e0b", // amber
 ];
+
+// Free users get the first few presets; the rest plus photo upload are Pro.
+// shortcut: enforced in the UI only (storage policy still allows uploads), add a storage check if abused.
+const FREE_PRESET_COUNT = 3;
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
 const MAX_HISTORY = 5;
@@ -62,6 +70,9 @@ export function AvatarPick({
   activeTheme,
 }) {
   const dispatch = useDispatch();
+  const isPro = useSelector(selectIsProUser);
+  const { startCheckout } = useUpgradeToPro();
+  const [showPaywall, setShowPaywall] = useState(false);
   const fileRef = useRef(null);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState(null);
@@ -337,10 +348,13 @@ export function AvatarPick({
         <div>
           <SectionTitle activeTheme={activeTheme}>Preset avatars</SectionTitle>
           <div className="grid grid-cols-5 gap-2">
-            {PRESET_AVATARS.map((url) => (
+            {PRESET_AVATARS.map((url, i) => {
+              const locked = !isPro && i >= FREE_PRESET_COUNT;
+              return (
               <button
                 key={url}
-                onClick={() => selectPreset(url)}
+                onClick={() => (locked ? setShowPaywall(true) : selectPreset(url))}
+                aria-label={locked ? "Pro avatar" : undefined}
                 className="relative aspect-square rounded-xl overflow-hidden focus:outline-none hover:opacity-90 transition-opacity"
                 style={{ backgroundColor: activeColor }}
               >
@@ -349,8 +363,14 @@ export function AvatarPick({
                   active={isPresetMode && activeIcon === url}
                   activeTheme={activeTheme}
                 />
+                {locked && (
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/40 text-white text-xs">
+                    <FontAwesomeIcon icon={faLock} />
+                  </span>
+                )}
               </button>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -360,12 +380,15 @@ export function AvatarPick({
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => fileRef.current?.click()}
+              onClick={() =>
+                isPro ? fileRef.current?.click() : setShowPaywall(true)
+              }
               disabled={uploading}
               className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-50 ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`}
             >
               <FontAwesomeIcon icon={faUpload} className="text-[10px]" />
               {uploading ? "Uploading…" : "Upload image"}
+              {!isPro && <FontAwesomeIcon icon={faLock} className="text-[10px]" />}
             </button>
             {uploadError && (
               <p className="text-xs text-red-400">{uploadError}</p>
@@ -411,6 +434,15 @@ export function AvatarPick({
           )}
         </div>
       </div>
+      <PaywallModal
+        isOpen={showPaywall}
+        onClose={() => setShowPaywall(false)}
+        onUpgrade={() => startCheckout("pro", "monthly")}
+        activeTheme={activeTheme}
+        title="Unlock all avatars"
+        description="Pick any preset avatar or upload your own photo."
+        features={["All preset avatars", "Photo upload with history", "Extra themes & deck covers"]}
+      />
     </ModalTemplate>
   );
 }

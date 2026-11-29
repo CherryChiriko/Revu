@@ -83,7 +83,7 @@ export default function useDeckLogic(id, cards_count, { toast, activeTheme }) {
       if (e && e.stopPropagation) e.stopPropagation();
       dispatch(setActiveDeck(id));
 
-      if (type === "learn" || type === "review") {
+      if (type === "learn" || type === "review" || type === "weak") {
         navigate(`/study?mode=${type}`);
         return;
       }

@@ -13,6 +13,7 @@ export const useAddCard = ({
   totalCardCount,
   onSuccess,
   onClose,
+  language,
 }) => {
   const [fields, setFields] = useState(INITIAL_FIELDS);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -51,17 +52,21 @@ export const useAddCard = ({
       const targetTable = TABLES[studyMode];
       const progressTable = PROGRESS[studyMode];
 
+      const uploadAudio = async (blob, name) => {
+        const path = `${user.id}/${Date.now()}-${name.replace(/[^\w.-]/g, "_")}`;
+        const { error: upErr } = await supabase.storage
+          .from("card-audio")
+          .upload(path, blob, { contentType: blob.type || "audio/mpeg" });
+        if (upErr) throw upErr;
+        return supabase.storage.from("card-audio").getPublicUrl(path).data.publicUrl;
+      };
+
       let audioUrl = fields.audioUrl.trim() || null;
       if (fields.audioFile) {
         const file = fields.audioFile;
         if (!file.type.startsWith("audio/")) throw new Error("Please choose an audio file.");
         if (file.size > MAX_AUDIO_BYTES) throw new Error("Audio file must be under 2 MB.");
-        const path = `${user.id}/${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`;
-        const { error: upErr } = await supabase.storage
-          .from("card-audio")
-          .upload(path, file, { contentType: file.type });
-        if (upErr) throw upErr;
-        audioUrl = supabase.storage.from("card-audio").getPublicUrl(path).data.publicUrl;
+        audioUrl = await uploadAudio(file, file.name);
       }
 
       let cardPayload = {

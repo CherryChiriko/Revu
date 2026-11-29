@@ -307,6 +307,8 @@ export function useQuickCreate(onClose) {
             active_cards_count: cardPayload.length,
             status: "learning",
             created_at: new Date(),
+            // copies of a marketplace deck stay unpublishable
+            source_deck_id: selectedDeck.source_deck_id ?? null,
           },
         ])
         .select()

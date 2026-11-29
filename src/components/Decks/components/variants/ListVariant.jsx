@@ -1,5 +1,6 @@
 // ListVariant.jsx
 import React from "react";
+import { getDeckCover } from "../../../../utils/deckCover";
 import { ProgressBar } from "../ProgressBar";
 import { DeckActions } from "../DeckActions";
 import { DeckBadges } from "../DeckBadges";
@@ -86,6 +87,9 @@ export default function ListVariant({ deck, activeTheme, logic, onOpenPlans }) {
             className={`text-sm font-semibold truncate leading-tight ${titleClass}`}
             title={deck?.name}
           >
+            <span aria-hidden="true" className="mr-1.5">
+              {getDeckCover(deck)}
+            </span>
             {deck?.name}
           </h3>
 
