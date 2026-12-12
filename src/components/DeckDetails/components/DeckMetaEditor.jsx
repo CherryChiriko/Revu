@@ -8,7 +8,7 @@ import { useSelector } from "react-redux";
 import { selectIsProUser } from "../../../slices/userSlice";
 import { getDeckCover } from "../../../utils/deckCover";
 
-const C_LANGUAGES = ["Chinese"];
+const C_LANGUAGES = ["Chinese", "Japanese"];
 
 const firstGrapheme = (v) =>
   new Intl.Segmenter().segment(v)[Symbol.iterator]().next().value?.segment ?? "";

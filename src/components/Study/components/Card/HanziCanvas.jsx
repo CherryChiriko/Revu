@@ -3,6 +3,7 @@ import { useHanziWriter } from "../../hooks/useHanziWriter";
 
 const HanziCanvas = ({
   character,
+  language,
   displayState,
   onQuizComplete,
   activeTheme,
@@ -18,6 +19,7 @@ const HanziCanvas = ({
 
   const { containerRef } = useHanziWriter({
     character,
+    language,
     displayState,
     onQuizComplete,
     activeTheme,

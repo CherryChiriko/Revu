@@ -5,8 +5,21 @@ const BASE_WRITER_CONFIG = {
   drawingColor: "rgba(0,0,0,0)",
   highlightWrongColor: "#ff4d4d",
 };
+const getJson = (url) =>
+  fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+// Kana come from a bundled AnimCJK file (fetched once); kanji from hanzi-writer-data-jp.
+let kanaPromise;
+const isKana = (c) => /[぀-ヿ]/.test(c);
+const japaneseLoader = (char, onLoad, onError) =>
+  (isKana(char)
+    ? (kanaPromise ??= getJson(`${process.env.PUBLIC_URL}/data/kana-strokes.json`)).then(
+        (m) => m[char] ?? Promise.reject(404),
+      )
+    : getJson(`https://cdn.jsdelivr.net/npm/hanzi-writer-data-jp@0/${char}.json`)
+  ).then(onLoad, onError);
 export function useHanziWriter({
   character,
+  language,
   displayState,
   onQuizComplete,
   activeTheme,
@@ -46,6 +59,7 @@ export function useHanziWriter({
       highlightColor: strokeColor,
       width,
       height,
+      ...(language === "Japanese" && { charDataLoader: japaneseLoader }),
     });
     writerRef.current = writer;
     return () => {
@@ -56,6 +70,7 @@ export function useHanziWriter({
     };
   }, [
     character,
+    language,
     strokeColor,
     outlineColor,
     strokeAnimationSpeed,

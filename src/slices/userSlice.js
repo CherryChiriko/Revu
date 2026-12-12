@@ -193,7 +193,7 @@ export const selectSubscription = (state) =>
 
 export const selectIsProUser = (state) => {
   const sub = normalizeSubscription(state.users?.profile);
-  return sub?.planId !== "free" || false;
+  return sub.planId !== "free" && sub.status !== "expired";
 };
 
 export default userSlice.reducer;

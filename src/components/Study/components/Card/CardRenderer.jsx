@@ -24,6 +24,8 @@ const CardRenderer = ({
   autoFlipDelay = 3000,
   strokeAnimationSpeed = 1,
   language,
+  answerMode,
+  quizPool,
 }) => {
   switch (study_mode) {
     case "A":
@@ -39,6 +41,8 @@ const CardRenderer = ({
           autoFlipDelay={autoFlipDelay}
           variant="standard"
           language={language}
+          answerMode={answerMode}
+          quizPool={quizPool}
         />
       );
     case "C":

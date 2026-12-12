@@ -109,7 +109,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
       case 1:
         return [...logic.existingLanguages, "Add new language..."];
       case 2:
-        return ["Chinese"];
+        return ["Chinese", "Japanese"];
       default:
         return ["Add new language..."];
     }

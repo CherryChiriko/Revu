@@ -80,7 +80,7 @@ export const useAddCard = ({
       if (studyMode === "C") {
         const { reading, strokeColors, tones } = generateReading(
           cardPayload.front,
-          "Chinese",
+          language,
           fields.reading.trim() || null,
         );
         cardPayload = {

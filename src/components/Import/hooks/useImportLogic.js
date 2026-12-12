@@ -356,7 +356,7 @@ export const useImportLogic = () => {
         };
         const { reading, strokeColors, tones } = generateReading(
           card.front,
-          "Chinese",
+          deckSettings.language,
           card.reading,
         );
         return { ...card, reading, strokeColors, tones };

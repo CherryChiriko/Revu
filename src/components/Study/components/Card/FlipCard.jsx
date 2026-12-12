@@ -1,6 +1,8 @@
 // src/components/Study/components/Card/FlipCard.jsx
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import RatingButtons from "../Controls/RatingButtons";
+import AnswerInput from "./AnswerInput";
+import { isCorrectAnswer, pickChoices } from "../../../../utils/answerCheck";
 import RevealButton from "../Controls/RevealButton";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFastForward, faVolumeHigh } from "@fortawesome/free-solid-svg-icons";
@@ -19,9 +21,26 @@ const FlipCard = ({
   autoFlipDelay = 3000,
   variant = "standard",
   language,
+  answerMode = "flip",
+  quizPool = [],
 }) => {
   const [showAnswer, setShowAnswer] = useState(false);
+  const [response, setResponse] = useState(null);
   const timerRef = useRef(null);
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- pick once per card, not on every pool change
+  const choices = useMemo(() => pickChoices(card, quizPool), [card?.id]);
+  // answer modes only apply to the rated pass; quiz needs at least one wrong option
+  const mode =
+    displayState !== "quiz" || variant === "demo"
+      ? "flip"
+      : answerMode === "quiz" && choices.length < 2
+        ? "text"
+        : answerMode;
+  const isCorrect =
+    (mode === "text" || mode === "quiz") && response != null
+      ? isCorrectAnswer(response, card?.back)
+      : null;
 
   const isDemo = variant === "demo";
   const { autoPlayAudio } = useSelector(selectSettings);
@@ -41,6 +60,7 @@ const FlipCard = ({
   useEffect(() => {
     clearTimer();
     setShowAnswer(false);
+    setResponse(null);
   }, [card?.id]);
 
   useEffect(() => {
@@ -121,7 +141,7 @@ const FlipCard = ({
             </div>
 
             {/* Main Content Area */}
-            <div className="flex-1 flex items-center justify-center w-full px-2 pt-4 overflow-y-auto">
+            <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-3 w-full px-2 pt-4 overflow-y-auto">
               <p
                 className={`font-bold ${activeTheme.text.primary} text-center break-words leading-snug ${
                   isDemo ? "text-lg md:text-xl" : "text-2xl md:text-5xl"
@@ -129,6 +149,18 @@ const FlipCard = ({
               >
                 {card?.front}
               </p>
+              {mode !== "flip" && !showAnswer && (
+                <AnswerInput
+                  key={card?.id}
+                  mode={mode}
+                  choices={choices}
+                  activeTheme={activeTheme}
+                  onSubmit={(value) => {
+                    setResponse(value);
+                    handleReveal();
+                  }}
+                />
+              )}
             </div>
 
             {/* Controls */}
@@ -142,7 +174,7 @@ const FlipCard = ({
                 </button>
               )}
 
-              {!showAnswer && displayState === "quiz" && (
+              {!showAnswer && displayState === "quiz" && mode === "flip" && (
                 <RevealButton
                   onReveal={handleReveal}
                   activeTheme={activeTheme}
@@ -180,7 +212,7 @@ const FlipCard = ({
             </div>
 
             {/* Main Content Area */}
-            <div className="flex-1 flex items-center justify-center w-full px-2 pt-4 overflow-y-auto">
+            <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-3 w-full px-2 pt-4 overflow-y-auto">
               {showAnswer && (
                 <p
                   className={`font-semibold ${activeTheme.text.primary} text-center break-words leading-snug ${
@@ -189,6 +221,29 @@ const FlipCard = ({
                 >
                   {card?.back}
                 </p>
+              )}
+              {showAnswer && response != null && (
+                <div className="w-full flex flex-col items-center gap-1 min-h-0">
+                  <span className={`text-[10px] uppercase tracking-[0.2em] font-bold ${activeTheme.text.muted}`}>
+                    Your answer
+                  </span>
+                  {mode === "freehand" ? (
+                    <img
+                      src={response}
+                      alt="Your handwritten answer"
+                      className="max-h-32 md:max-h-40 max-w-full object-contain"
+                    />
+                  ) : (
+                    <p
+                      className={`text-lg md:text-2xl font-semibold text-center break-words ${
+                        isCorrect ? "text-emerald-500" : "text-red-500"
+                      }`}
+                    >
+                      {isCorrect ? "✓ " : "✗ "}
+                      {response || "(blank)"}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
 

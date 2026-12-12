@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDispatch } from "react-redux"; // 🌟 ADDED to trigger counter dispatches
+import { useDispatch, useSelector } from "react-redux"; // 🌟 ADDED to trigger counter dispatches
 import { supabase } from "../../../utils/supabaseClient";
 import { generateReading } from "../../Import/hooks/generateReading";
 import { hasCJKCharacter } from "../../../utils/cjkValidation";
@@ -17,6 +17,9 @@ export const useCardDetails = ({
   onClose,
 }) => {
   const dispatch = useDispatch(); // 🌟 ADDED
+  const language = useSelector(
+    (s) => s.decks.decks.find((d) => d.deck_id === deckId)?.language ?? "Chinese",
+  );
   const [isToggling, setIsToggling] = useState(false);
   const [toggleError, setToggleError] = useState(null);
 
@@ -24,6 +27,9 @@ export const useCardDetails = ({
   const [editFront, setEditFront] = useState(card?.front ?? "");
   const [editBack, setEditBack] = useState(card?.back ?? "");
   const [editReading, setEditReading] = useState(card?.reading ?? "");
+  const [editQuizOptions, setEditQuizOptions] = useState(
+    (card?.quiz_options ?? []).join(", "),
+  );
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState(null);
 
@@ -37,6 +43,7 @@ export const useCardDetails = ({
     setEditFront(card?.front ?? "");
     setEditBack(card?.back ?? "");
     setEditReading(card?.reading ?? "");
+    setEditQuizOptions((card?.quiz_options ?? []).join(", "));
     setSaveError(null);
     setIsEditing(true);
   };
@@ -67,12 +74,19 @@ export const useCardDetails = ({
     try {
       let payload = { front, back };
 
+      if (!isC) {
+        const opts = editQuizOptions.split(",").map((o) => o.trim()).filter(Boolean);
+        // only send when changed, so saving still works before the quiz_options migration runs
+        if (opts.join(",") !== (card?.quiz_options ?? []).join(","))
+          payload.quiz_options = opts.length ? opts : null;
+      }
+
       if (isC) {
         const frontChanged = front !== card.front;
         const readingHint = editReading.trim() || null;
 
         if (frontChanged || readingHint !== card.reading) {
-          const derived = generateReading(front, "Chinese", readingHint);
+          const derived = generateReading(front, language, readingHint);
           payload = {
             ...payload,
             reading: derived.reading ?? readingHint,
@@ -264,6 +278,8 @@ export const useCardDetails = ({
     setEditBack,
     editReading,
     setEditReading,
+    editQuizOptions,
+    setEditQuizOptions,
     isSaving,
     saveError,
     isToggling,

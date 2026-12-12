@@ -234,7 +234,7 @@ export function useQuickCreate(onClose) {
 
           const { reading, strokeColors, tones } = generateReading(
             character,
-            "Chinese",
+            selectedDeck.language,
             null,
           );
 

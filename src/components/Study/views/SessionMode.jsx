@@ -1,4 +1,5 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
+import { selectCards } from "../../../slices/cardSlice";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import CardRenderer from "../../Study/components/Card/CardRenderer";
@@ -23,6 +24,12 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
   const autoFlipEnabled = settings.autoflipModeA ?? false;
   const autoFlipDelay = (settings.autoflipSpeed ?? 3) * 1000;
   const strokeAnimationSpeed = settings.characterAnimationSpeed ?? 1;
+  const allCards = useSelector(selectCards);
+  const quizPool = useMemo(
+    () =>
+      allCards.filter((c) => c.deck_id === activeDeck?.id).map((c) => c.back),
+    [allCards, activeDeck?.id],
+  );
 
   const [showTutorial, setShowTutorial] = useState(false);
 
@@ -223,6 +230,8 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
             autoFlipDelay={autoFlipDelay}
             strokeAnimationSpeed={strokeAnimationSpeed}
             language={activeDeck.language}
+            answerMode={settings.answerMode}
+            quizPool={quizPool}
           />
         </div>
       </div>

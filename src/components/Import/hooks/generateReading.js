@@ -76,11 +76,12 @@ export const generateReading = (
       return result;
 
     case "Japanese":
-      // preferences could be 'kana' or 'romaji'
-      result.reading =
-        preferences === "romaji"
-          ? wanakana.toRomaji(char)
-          : wanakana.toKana(char);
+      // wanakana can't read kanji, so convert the user's reading (kana/romaji), not the character
+      if (reading)
+        result.reading =
+          preferences === "romaji"
+            ? wanakana.toRomaji(reading)
+            : wanakana.toKana(reading);
 
       result.strokeColors = null; // No stroke colors for Japanese
       result.tones = null; // No tones for Japanese

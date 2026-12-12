@@ -1,5 +1,16 @@
 import { useState } from "react";
+import { Browser } from "@capacitor/browser";
 import { supabase } from "../utils/supabaseClient";
+import { PLAN_IDS } from "../data/plans";
+import {
+  isNativeBilling,
+  purchaseNative,
+  restoreNative,
+  PLAY_SUBSCRIPTIONS_URL,
+} from "../utils/nativeBilling";
+
+// Plans that can actually be bought. Blocks unreleased ids such as "ai".
+const PURCHASABLE = PLAN_IDS.filter((id) => id !== "free");
 
 export function useUpgradeToPro() {
   const [status, setStatus] = useState("idle"); // idle | redirecting | error
@@ -18,7 +29,31 @@ export function useUpgradeToPro() {
   };
 
   const startCheckout = async (planId, billingCycle = "monthly") => {
+    if (!PURCHASABLE.includes(planId)) {
+      console.error(`Checkout refused for unknown plan "${planId}"`);
+      setStatus("error");
+      return;
+    }
     setStatus("redirecting");
+
+    // Android: Google Play billing (Play policy forbids Stripe for digital goods).
+    if (isNativeBilling()) {
+      try {
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user) throw new Error("You must be logged in to upgrade.");
+        const result = await purchaseNative(user.id, planId, billingCycle);
+        if (result === "cancelled") return setStatus("idle");
+        // The webhook updates the profile; reload so the new plan is picked up.
+        setTimeout(() => window.location.reload(), 2500);
+      } catch (err) {
+        console.error("Play purchase error:", err);
+        setStatus("error");
+      }
+      return;
+    }
+
     try {
       const token = await getValidToken();
 
@@ -48,6 +83,11 @@ export function useUpgradeToPro() {
   };
 
   const openBillingPortal = async () => {
+    // Android: subscriptions are managed in the Play Store.
+    if (isNativeBilling()) {
+      await Browser.open({ url: PLAY_SUBSCRIPTIONS_URL });
+      return;
+    }
     setStatus("redirecting");
     try {
       const token = await getValidToken();
@@ -73,5 +113,26 @@ export function useUpgradeToPro() {
     }
   };
 
-  return { startCheckout, openBillingPortal, status };
+  const restorePurchases = async () => {
+    if (!isNativeBilling()) return;
+    try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) return;
+      await restoreNative(user.id);
+      setTimeout(() => window.location.reload(), 2500);
+    } catch (err) {
+      console.error("Restore error:", err);
+      setStatus("error");
+    }
+  };
+
+  return {
+    startCheckout,
+    openBillingPortal,
+    restorePurchases,
+    status,
+    isNativeBilling: isNativeBilling(),
+  };
 }

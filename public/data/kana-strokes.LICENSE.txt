@@ -1,0 +1,3 @@
+kana-strokes.json: converted from graphicsJaKana.txt of AnimCJK (https://github.com/parsimonhi/animCJK).
+Licensed under the Arphic Public License: https://github.com/parsimonhi/animCJK/blob/master/licenses/APL/
+Modified: stroke pieces that AnimCJK splits at loops are merged back into a single stroke.

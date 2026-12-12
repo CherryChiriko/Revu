@@ -85,6 +85,7 @@ const CharacterCard = ({
       <div className="relative flex justify-center items-center w-full flex-1 min-h-0 my-1 px-1 md:px-0">
         <HanziCanvas
           character={currentCharacter}
+          language={language}
           displayState={displayState}
           strokeColor={strokeColor}
           activeTheme={activeTheme}

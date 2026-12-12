@@ -9,6 +9,8 @@ export function CardEdit({
   setEditBack,
   editReading,
   setEditReading,
+  editQuizOptions,
+  setEditQuizOptions,
   isC,
   activeTheme,
   inputCls,
@@ -44,6 +46,23 @@ export function CardEdit({
           className={`${baseInputCls} resize-none text-base md:text-sm`}
         />
       </FormField>
+
+      {!isC && (
+        <FormField
+          label="Quiz options (optional)"
+          hint="Wrong answers for quiz mode, comma-separated. Leave blank to use similar words from the deck."
+          activeTheme={activeTheme}
+        >
+          <input
+            type="text"
+            value={editQuizOptions}
+            onChange={(e) => setEditQuizOptions(e.target.value)}
+            placeholder="e.g. to drink, to sleep, to walk"
+            className={`${baseInputCls} resize-none text-base md:text-sm`}
+            autoComplete="off"
+          />
+        </FormField>
+      )}
 
       {isC && (
         <FormField

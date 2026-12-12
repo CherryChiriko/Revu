@@ -35,6 +35,8 @@ export default function CardDetails(props) {
     setEditBack,
     editReading,
     setEditReading,
+    editQuizOptions,
+    setEditQuizOptions,
     isSaving,
     saveError,
     isToggling,
@@ -102,6 +104,8 @@ export default function CardDetails(props) {
             setEditBack={setEditBack}
             editReading={editReading}
             setEditReading={setEditReading}
+            editQuizOptions={editQuizOptions}
+            setEditQuizOptions={setEditQuizOptions}
             isC={isC}
             activeTheme={activeTheme}
             inputCls={inputCls}

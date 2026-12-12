@@ -5,21 +5,25 @@ import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { plans } from "../../data/plans";
 import { ModalTemplate } from "../General/ui/ModalTemplate";
 import { useUpgradeToPro } from "../../hooks/useUpgradeToPro";
+import { selectSubscription } from "../../slices/userSlice";
 
 export default function PlansModal({
   activeTheme,
   isOpenOverride,
   onCloseOverride,
 }) {
-  const profile = useSelector((state) => state.user?.profile);
+  const currentPlanId = useSelector((s) => selectSubscription(s).planId);
   const [billingCycle, setBillingCycle] = useState("monthly");
-  const { startCheckout, openBillingPortal, status } = useUpgradeToPro();
+  const {
+    startCheckout,
+    openBillingPortal,
+    restorePurchases,
+    status,
+    isNativeBilling,
+  } = useUpgradeToPro();
 
   // Control visibility via passed prop (default to false if omitted)
   const isOpen = isOpenOverride ?? false;
-
-  // Handle plan normalization / current subscription status
-  const currentPlanId = profile?.subscription?.plan_id || "free";
 
   const handleClose = () => {
     onCloseOverride?.();
@@ -48,7 +52,7 @@ export default function PlansModal({
       isOpen={isOpen}
       onClose={handleClose}
       title="Choose a plan"
-      subtitle="Upgrade paths are synced live through Stripe."
+      subtitle="Your plan syncs across web and Android."
       activeTheme={activeTheme}
       maxWidth="max-w-5xl"
     >
@@ -161,6 +165,16 @@ export default function PlansModal({
             );
           })}
         </div>
+
+        {isNativeBilling && (
+          <button
+            type="button"
+            onClick={restorePurchases}
+            className={`text-sm font-bold underline ${activeTheme.text.secondary}`}
+          >
+            Restore purchases
+          </button>
+        )}
 
         {status === "error" && (
           <p className={`text-sm font-bold ${activeTheme.text.danger}`}>

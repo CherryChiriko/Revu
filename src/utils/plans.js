@@ -28,7 +28,11 @@ export function normalizeSubscription(profile) {
     planId,
     status: profile.subscription_status || "active",
     plan: matchedPlan,
-    importedCardsThisMonth: profile.imported_cards_this_month || 0,
+    // counter from a previous month no longer applies
+    importedCardsThisMonth:
+      profile.import_usage_month === getCurrentBillingMonth()
+        ? profile.imported_cards_this_month || 0
+        : 0,
     importUsageMonth: profile.import_usage_month || null,
   };
 }
@@ -51,7 +55,7 @@ export const getImportLimitMessage = (profile, requestedCount) => {
   const remaining = getRemainingImports(profile);
   if (requestedCount <= remaining) return null;
 
-  return `Free imports are limited to ${subscription.plan.importLimit} cards per month. You have ${remaining} remaining for ${subscription.importUsageMonth}.`;
+  return `Free imports are limited to ${subscription.plan.importLimit} cards per month. You have ${remaining} remaining this month.`;
 };
 
 export function getExpiryStatus(profile) {

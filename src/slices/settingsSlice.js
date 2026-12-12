@@ -26,6 +26,8 @@ const defaultSettings = {
   autoflipSpeed: 3.0,
   characterAnimationSpeed: 1.0,
   autoPlayAudio: true,
+  // How word cards (mode A) are answered when rated: flip | freehand | text | quiz
+  answerMode: "flip",
   // ── Display ───────────────────────────────────────────────
   dateFormat: "monday",
   defaultDeckView: "large",
