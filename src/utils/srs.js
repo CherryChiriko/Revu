@@ -1,41 +1,98 @@
-export const computeSM2 = (card, rating) => {
-  let EF = card.ease_factor ?? 2.5;
-  let interval = card.review_interval ?? 0;
-  let reps = card.repetitions ?? 0;
-  // const studyCount = (card.study_count ?? card.repetitions ?? 0) + 1;
+// Spaced repetition scheduling with FSRS (https://github.com/open-spaced-repetition/ts-fsrs),
+// the same open-source scheduler Anki ships. Cards are scheduled so the predicted
+// chance of recalling them is ~90% when they come back.
+//
+// Progress rows still carry the legacy SM-2 fields (ease_factor, review_interval,
+// repetitions) so mastery, stats and older code keep working. Cards reviewed only
+// under SM-2 have no `stability` yet; they are converted the first time they are
+// reviewed here (see fromLegacy).
+import { createEmptyCard, fsrs, generatorParameters, Rating, State } from "ts-fsrs";
 
-  if (rating === "again") {
-    reps = 0;
-    interval = 1;
-    EF = Math.max(1.3, EF - 0.2);
-  } else {
-    reps += 1;
+export const TARGET_RETENTION = 0.9;
 
-    if (reps === 1) interval = 1;
-    else if (reps === 2) interval = 6;
-    else interval = Math.round(interval * EF);
+const scheduler = fsrs(
+  generatorParameters({
+    request_retention: TARGET_RETENTION,
+    enable_fuzz: true,
+    // Day-based intervals only, like the previous scheduler: no same-session
+    // minute steps, so "again" brings the card back tomorrow.
+    enable_short_term: false,
+  }),
+);
 
-    if (rating === "hard") {
-      EF = Math.max(1.3, EF - 0.15);
-    }
-    if (rating === "good") {
-      EF = Math.min(3.0, EF + 0.0);
-    }
-    if (rating === "easy") {
-      EF = Math.min(3.0, EF + 0.15);
-      interval = Math.round(interval * 1.3);
-    }
-  }
+const RATINGS = {
+  again: Rating.Again,
+  hard: Rating.Hard,
+  good: Rating.Good,
+  easy: Rating.Easy,
+};
 
-  const now = new Date();
-  const due_date = new Date(now.getTime() + interval * 86400 * 1000);
+const DAY_MS = 86400 * 1000;
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+// SM-2 ease 1.3 (hardest) .. 3.0 (easiest)  ->  FSRS difficulty 10 .. 2.
+export const easeToDifficulty = (ease) =>
+  clamp(11 - ((ease - 1.3) / 1.7) * 9, 1, 10);
+
+// Build an FSRS card from a progress row that has only SM-2 history.
+export function fromLegacy(card, now) {
+  const interval = card.review_interval ?? 0;
+  const reps = card.repetitions ?? 0;
+  if (reps === 0 && interval === 0) return createEmptyCard(now);
+
+  const lastReview = card.last_studied
+    ? new Date(card.last_studied)
+    : new Date(now.getTime() - interval * DAY_MS);
+  return {
+    ...createEmptyCard(now),
+    due: card.due_date ? new Date(card.due_date) : now,
+    // At ~90% retention FSRS stability is roughly the interval in days.
+    stability: Math.max(interval, 1),
+    difficulty: easeToDifficulty(card.ease_factor ?? 2.5),
+    scheduled_days: interval,
+    reps,
+    lapses: card.lapses ?? 0,
+    state: State.Review,
+    last_review: lastReview,
+  };
+}
+
+const toFsrsCard = (card, now) =>
+  card.stability == null
+    ? fromLegacy(card, now)
+    : {
+        ...createEmptyCard(now),
+        due: card.due_date ? new Date(card.due_date) : now,
+        stability: card.stability,
+        difficulty: card.difficulty,
+        scheduled_days: card.review_interval ?? 0,
+        reps: card.repetitions ?? 0,
+        lapses: card.lapses ?? 0,
+        state: card.fsrs_state ?? State.Review,
+        last_review: card.last_studied ? new Date(card.last_studied) : undefined,
+      };
+
+// Returns the progress-row fields to save after rating a card.
+export const computeReview = (card, rating, now = new Date()) => {
+  const grade = RATINGS[rating];
+  if (!grade) throw new Error(`Unknown rating "${rating}"`);
+
+  const { card: next } = scheduler.next(toFsrsCard(card, now), now, grade);
 
   return {
-    ease_factor: EF,
-    review_interval: interval,
-    repetitions: reps,
-    // study_count: studyCount,
-    due_date: due_date.toISOString(),
+    ease_factor: card.ease_factor ?? 2.5, // legacy, no longer updated
+    review_interval: next.scheduled_days,
+    repetitions: next.reps,
+    due_date: next.due.toISOString(),
     last_studied: now.toISOString(),
+    stability: next.stability,
+    difficulty: next.difficulty,
+    fsrs_state: next.state,
+    lapses: next.lapses,
   };
 };
+
+// Weak cards: highest FSRS difficulty (or lowest legacy ease if never reviewed with FSRS).
+export const WEAK_DIFFICULTY_THRESHOLD = 7;
+export const cardDifficulty = (card) =>
+  card.difficulty ?? easeToDifficulty(card.ease_factor ?? 2.5);

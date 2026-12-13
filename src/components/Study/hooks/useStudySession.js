@@ -18,7 +18,11 @@ import {
   selectReviewLimit,
   selectLearnLimit,
 } from "../../../slices/settingsSlice";
-import { computeSM2 } from "../../../utils/srs";
+import {
+  computeReview,
+  cardDifficulty,
+  WEAK_DIFFICULTY_THRESHOLD,
+} from "../../../utils/srs";
 import { getMasteryStage } from "../../../utils/cardMastery";
 import { getReviewXP } from "../../../utils/xp";
 import { supabase } from "../../../utils/supabaseClient";
@@ -39,17 +43,16 @@ const shuffleArray = (array) => {
   return shuffled;
 };
 
-// Pro "Weak cards" session: studied, unsuspended cards with the lowest ease, weakest first.
-export const WEAK_EASE_THRESHOLD = 2.3;
+// Pro "Weak cards" session: studied, unsuspended cards with the highest FSRS difficulty, weakest first.
 export const selectWeakCards = (cards) =>
   cards
     .filter(
       (c) =>
         c.repetitions > 0 &&
         !c.suspended &&
-        (c.ease_factor ?? 2.5) < WEAK_EASE_THRESHOLD,
+        cardDifficulty(c) >= WEAK_DIFFICULTY_THRESHOLD,
     )
-    .sort((a, b) => a.ease_factor - b.ease_factor);
+    .sort((a, b) => cardDifficulty(b) - cardDifficulty(a));
 
 const selectFilteredCardsForDeck = createSelector(
   [selectCards, (_, deckId) => deckId, (_, __, sessionMode) => sessionMode],
@@ -250,7 +253,7 @@ export default function useStudySession({ deck, navMode, userId }) {
         });
       }
 
-      const updates = computeSM2(currentCard, rating);
+      const updates = computeReview(currentCard, rating);
       const prevStage = getMasteryStage(currentCard);
       const newStage = getMasteryStage({ ...currentCard, ...updates });
       const updatedCard = {
