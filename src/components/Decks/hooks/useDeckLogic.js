@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchDecks, setActiveDeck } from "../../../slices/deckSlice";
 import { selectDeckStreakById } from "../../../slices/streakSlice";
 import { supabase } from "../../../utils/supabaseClient";
+import { ANSWER_SESSION_MODES } from "../../../utils/constants";
 
 const DEFAULT_COUNTS = {
   new: 0,
@@ -83,7 +84,9 @@ export default function useDeckLogic(id, cards_count, { toast, activeTheme }) {
       if (e && e.stopPropagation) e.stopPropagation();
       dispatch(setActiveDeck(id));
 
-      if (type === "learn" || type === "review" || type === "weak") {
+      if (
+        ["learn", "review", "weak", ...ANSWER_SESSION_MODES].includes(type)
+      ) {
         navigate(`/study?mode=${type}`);
         return;
       }

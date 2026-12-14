@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import { selectCards } from "../../../slices/cardSlice";
+import { ANSWER_SESSION_MODES } from "../../../utils/constants";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import CardRenderer from "../../Study/components/Card/CardRenderer";
@@ -230,7 +231,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
             autoFlipDelay={autoFlipDelay}
             strokeAnimationSpeed={strokeAnimationSpeed}
             language={activeDeck.language}
-            answerMode={settings.answerMode}
+            answerMode={ANSWER_SESSION_MODES.includes(mode) ? mode : "flip"}
             quizPool={quizPool}
           />
         </div>

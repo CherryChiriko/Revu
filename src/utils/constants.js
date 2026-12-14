@@ -50,3 +50,6 @@ export const STATUS_COLOR = {
   mastered: "accent3",
   suspended: "muted",
 };
+
+// Review-style sessions where you answer before the card flips (word decks only).
+export const ANSWER_SESSION_MODES = ["freehand", "text", "quiz"];

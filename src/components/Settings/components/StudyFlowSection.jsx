@@ -1,11 +1,6 @@
 import React from "react";
 import { supabase } from "../../../utils/supabaseClient";
-import {
-  Toggle,
-  LabelledSlider,
-  SegmentButton,
-  RowLabel,
-} from "../SettingsTemplates";
+import { Toggle, LabelledSlider } from "../SettingsTemplates";
 import { SettingCard } from "../../General/ui/SettingCard";
 import { updateSettings } from "../../../slices/settingsSlice";
 import { updateLocalProfile } from "../../../slices/userSlice"; // If keeping track in user state too
@@ -16,13 +11,6 @@ import {
   faClock,
   faGaugeHigh,
 } from "@fortawesome/free-solid-svg-icons";
-
-const ANSWER_MODES = [
-  ["flip", "Flip"],
-  ["freehand", "Freehand"],
-  ["text", "Type"],
-  ["quiz", "Quiz"],
-];
 
 export function StudyFlowSection({
   profile,
@@ -85,26 +73,6 @@ export function StudyFlowSection({
       isSettings={true}
     >
       <div className="space-y-6">
-        <div>
-          <RowLabel activeTheme={activeTheme}>Word card answer mode</RowLabel>
-          <div className="flex flex-wrap gap-2">
-            {ANSWER_MODES.map(([id, label]) => (
-              <SegmentButton
-                key={id}
-                active={(settings.answerMode ?? "flip") === id}
-                onClick={() => set("answerMode", id)}
-                activeTheme={activeTheme}
-              >
-                {label}
-              </SegmentButton>
-            ))}
-          </div>
-          <p className={`${activeTheme.text.muted} text-[11px] md:text-xs mt-2`}>
-            Freehand: draw your answer. Type: typed answer is checked. Quiz:
-            multiple choice from your deck or the card's custom options.
-          </p>
-        </div>
-
         {/* Audio auto-play toggle */}
         <Toggle
           checked={settings.autoPlayAudio}

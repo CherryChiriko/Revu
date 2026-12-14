@@ -5,7 +5,16 @@ import {
   faGraduationCap,
   faRedo,
   faBullseye,
+  faPenNib,
+  faKeyboard,
+  faListCheck,
 } from "@fortawesome/free-solid-svg-icons";
+
+const ANSWER_MODE_BUTTONS = [
+  ["freehand", faPenNib, "Freehand: write your answer, then compare"],
+  ["text", faKeyboard, "Type: type your answer, then it's checked"],
+  ["quiz", faListCheck, "Quiz: multiple choice"],
+];
 import { useCharacterPracticeAccess } from "../../../hooks/useCharacterPracticeAccess";
 import PaywallModal from "../../Paywall/PaywallModal";
 
@@ -94,6 +103,20 @@ export function DeckActions({
             <FontAwesomeIcon icon={faBullseye} />
           </button>
         )}
+        {large &&
+          showReview &&
+          !isCharacterMode &&
+          ANSWER_MODE_BUTTONS.map(([type, icon, label]) => (
+            <button
+              key={type}
+              onClick={(e) => onButtonClick(e, type)}
+              title={label}
+              aria-label={label}
+              className={`px-3 rounded-lg font-semibold flex items-center justify-center border ${activeTheme.border.secondary} ${activeTheme.text.secondary}`}
+            >
+              <FontAwesomeIcon icon={icon} />
+            </button>
+          ))}
       </div>
 
       <PaywallModal

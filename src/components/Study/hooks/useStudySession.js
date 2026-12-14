@@ -27,7 +27,7 @@ import { getMasteryStage } from "../../../utils/cardMastery";
 import { getReviewXP } from "../../../utils/xp";
 import { supabase } from "../../../utils/supabaseClient";
 import { getTodayISO, getUserTimezone } from "../../../utils/dateHelper";
-import { PHASES } from "../../../utils/constants";
+import { PHASES, ANSWER_SESSION_MODES } from "../../../utils/constants";
 import { fetchUserProfile, selectIsProUser } from "../../../slices/userSlice";
 import { isDemoUserId } from "../../../utils/demoMode";
 import { TIER_LIMITS } from "../../../utils/tierLimits";
@@ -77,7 +77,11 @@ export default function useStudySession({ deck, navMode, userId }) {
   const isPro = useSelector(selectIsProUser);
   const isWeakMode = navMode === "weak" && isPro;
   // weak sessions behave like reviews (quiz phase, logged as review)
-  const isReviewMode = navMode === "review" || isWeakMode;
+  // freehand / text / quiz sessions are reviews answered a different way
+  const isReviewMode =
+    navMode === "review" ||
+    isWeakMode ||
+    ANSWER_SESSION_MODES.includes(navMode);
   const sessionMode = isReviewMode ? "review" : "learn";
 
   const [startIndex, setStartIndex] = useState(0);
