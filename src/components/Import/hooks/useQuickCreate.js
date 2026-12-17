@@ -5,49 +5,51 @@ import { selectDecks, fetchDecks } from "../../../slices/deckSlice";
 import { generateReading } from "../hooks/generateReading";
 import { hasCJKCharacter } from "../../../utils/cjkValidation";
 import { PROGRESS, TABLES } from "../../../utils/constants";
+import { useTranslation } from "react-i18next";
 
 // ─── Clone type definitions ───────────────────────────────────────────────────
 
 export const ACTION_TYPES = [
   {
     id: "simple",
-    label: "Copy deck",
-    description: "Make an exact copy of this deck.",
+    label: "import.types.simple",
+    description: "import.types.simpleDesc",
     compatibleModes: ["A", "C"],
     outputMode: null,
   },
   {
     id: "swap",
-    label: "Swap front & back",
-    description: "Reverse recall direction.",
+    label: "import.types.swap",
+    description: "import.types.swapDesc",
     compatibleModes: ["A"],
     outputMode: "A",
   },
   {
     id: "merge",
-    label: "Normal + reversed",
-    description: "Both language directions in one deck.",
+    label: "import.types.merge",
+    description: "import.types.mergeDesc",
     compatibleModes: ["A"],
     outputMode: "A",
   },
   {
     id: "convert",
-    label: "Convert card type",
-    description: "Switch between standard and character cards.",
+    label: "import.types.convert",
+    description: "import.types.convertDesc",
     compatibleModes: ["A", "C"],
     outputMode: null,
   },
 ];
 
 export const C_FIELDS = [
-  { value: "front", label: "Character" },
-  { value: "back", label: "Meaning" },
-  { value: "reading", label: "Reading (Pinyin)" },
+  { value: "front", label: "addCard.character" },
+  { value: "back", label: "addCard.meaning" },
+  { value: "reading", label: "cardEdit.reading" },
 ];
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
 export function useQuickCreate(onClose) {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const decks = useSelector(selectDecks);
 
@@ -122,10 +124,10 @@ export function useQuickCreate(onClose) {
     if (!selectedDeck) return;
     const base = selectedDeck.name;
     const suggestions = {
-      simple: `${base} (Copy)`,
-      swap: `${base} (Reversed)`,
-      convert: `${base} (Converted)`,
-      merge: `${base} (Both directions)`,
+      simple: t("import.suffix.copy", { name: base }),
+      swap: t("import.suffix.reversed", { name: base }),
+      convert: t("import.suffix.converted", { name: base }),
+      merge: t("import.suffix.both", { name: base }),
     };
     setNewDeckName(suggestions[id] ?? base);
   };
@@ -269,10 +271,10 @@ export function useQuickCreate(onClose) {
         data: { user },
         error: userErr,
       } = await supabase.auth.getUser();
-      if (userErr || !user) throw new Error("Not authenticated.");
+      if (userErr || !user) throw new Error(t("errors.notAuthenticated"));
 
       const sourceCards = await fetchAllSourceCards(selectedDeckId, studyMode);
-      if (!sourceCards.length) throw new Error("No cards found in this deck.");
+      if (!sourceCards.length) throw new Error(t("import.errors.noCards"));
 
       const { cards: cardPayload, skipped } = buildInsertPayload(
         sourceCards,
@@ -282,8 +284,7 @@ export function useQuickCreate(onClose) {
 
       setSkippedCount(skipped);
 
-      if (!cardPayload.length)
-        throw new Error("No valid cards to clone with the selected options.");
+      if (!cardPayload.length) throw new Error(t("import.errors.noValidCards"));
 
       const targetTable = TABLES[resolvedOutputMode];
       const progressTable = PROGRESS[resolvedOutputMode];
@@ -356,7 +357,7 @@ export function useQuickCreate(onClose) {
       setSuccess(true);
     } catch (err) {
       console.error("Clone failed:", err);
-      setError(err.message ?? "Something went wrong.");
+      setError(err.message ?? t("errors.generic"));
     } finally {
       setIsSubmitting(false);
     }

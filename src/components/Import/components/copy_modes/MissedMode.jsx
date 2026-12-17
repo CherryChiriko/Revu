@@ -1,16 +1,18 @@
+import { useTranslation } from "react-i18next";
 export function MissedMode({ logic, activeTheme }) {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
         <p
           className={`text-sm sm:text-xs font-semibold uppercase tracking-wider ${activeTheme.text.muted}`}
         >
-          Card limit
+          {t("import.missed.limit")}
         </p>
         <span
           className={`text-base sm:text-sm font-bold ${activeTheme.text.primary}`}
         >
-          {logic.missedLimit} cards
+          {t("common.cardCount", { count: logic.missedLimit })}
         </span>
       </div>
       <input
@@ -23,8 +25,7 @@ export function MissedMode({ logic, activeTheme }) {
         className="w-full accent-indigo-500 h-6 sm:h-auto"
       />
       <p className={`text-sm sm:text-xs ${activeTheme.text.muted} mt-1`}>
-        Selects your {logic.missedLimit} cards with the lowest score — the ones
-        the model considers hardest.
+        {t("import.missed.body", { count: logic.missedLimit })}
       </p>
     </div>
   );

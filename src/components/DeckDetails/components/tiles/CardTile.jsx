@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { STATUS_TILE } from "../SharedStyles";
+import { useTranslation } from "react-i18next";
 
 const LONG_PRESS_MS = 450;
 
@@ -12,6 +13,7 @@ export function CardTile({
   onToggleSelect,
   onLongPress,
 }) {
+  const { t } = useTranslation();
   const status = card.suspended ? "suspended" : card.status;
   const tile = STATUS_TILE[status] ?? STATUS_TILE.new;
 
@@ -56,7 +58,9 @@ export function CardTile({
       onPointerUp={handlePointerUp}
       onPointerLeave={handlePointerLeave}
       onPointerCancel={handlePointerUp}
-      className={`relative group flex flex-col justify-between gap-1.5 md:gap-2 min-h-[72px] md:min-h-[84px] rounded-xl border px-2.5 py-2 md:px-3 md:py-2.5 text-left text-[11px] md:text-xs font-medium transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 ${activeTheme.ring.focus} focus:ring-offset-1 ${activeTheme.background.secondary} ${
+      className={`relative group flex flex-col justify-between gap-1.5 md:gap-2 min-h-[72px] md:min-h-[84px] rounded-xl border px-2.5 py-2 md:px-3 md:py-2.5 text-left text-[11px] md:text-xs font-medium transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 ${
+        activeTheme.ring.focus
+      } focus:ring-offset-1 ${activeTheme.background.secondary} ${
         isSelected ? "ring-2 ring-offset-1 " + activeTheme.ring.focus : ""
       } ${activeTheme.border.secondary}`}
     >
@@ -95,7 +99,7 @@ export function CardTile({
         <span
           className={`text-[8px] md:text-[9px] font-bold uppercase ${tile.text}`}
         >
-          {tile.label}
+          {t(`statusLabel.${tile.label}`, { defaultValue: tile.label })}
         </span>
       </span>
     </button>

@@ -36,6 +36,15 @@ const syncHtmlLang = (lng) => {
 syncHtmlLang(i18n.resolvedLanguage || "en");
 i18n.on("languageChanged", (lng) => syncHtmlLang(i18n.resolvedLanguage || lng));
 
+// Device language, ignoring any saved choice: what profiles.language = NULL means.
+export const systemLanguage = () => {
+  const codes = SUPPORTED_LANGUAGES.map((l) => l.code);
+  const match = (navigator.languages ?? [navigator.language])
+    .map((l) => l?.slice(0, 2).toLowerCase())
+    .find((l) => codes.includes(l));
+  return match ?? "en";
+};
+
 // Current UI locale for Intl helpers used outside React components.
 export const currentLocale = () => i18n.resolvedLanguage || "en";
 

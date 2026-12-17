@@ -3,8 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { ModalTemplate } from "../../General/ui/ModalTemplate";
 import { NewDeck } from "../components/NewDeck";
 import { CopyDeck } from "../components/CopyDeck";
+import { useTranslation } from "react-i18next";
 
 export default function QuickCreateView({ activeTheme, mode, onClose }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   if (mode !== "new" && mode !== "clone") return null;
@@ -20,11 +22,9 @@ export default function QuickCreateView({ activeTheme, mode, onClose }) {
     <ModalTemplate
       isOpen={true}
       onClose={onClose}
-      title={isNew ? "New Deck" : "Create from deck"}
+      title={isNew ? t("import.quick.new") : t("import.quick.fromDeck")}
       subtitle={
-        isNew
-          ? "Create an empty deck and add cards later."
-          : "Select a deck and configure your copy options."
+        isNew ? t("import.quick.newDesc") : t("import.quick.fromDeckDesc")
       }
       activeTheme={activeTheme}
     >

@@ -15,11 +15,13 @@ import { CardInfo } from "../components/CardInfo";
 import { ModalTemplate } from "../../General/ui/ModalTemplate";
 import { inputCls } from "../../General/ui/FormField";
 import ConfirmationDialog from "../../General/ui/ConfirmationDialog";
+import { useTranslation } from "react-i18next";
 
 export default function CardDetails(props) {
   const { studyMode, activeTheme, onClose, userId } = props;
 
   const [currentCard, setCurrentCard] = useState(props.card);
+  const { t } = useTranslation();
   const [confirmTarget, setConfirmTarget] = useState(null);
   const [isProcessingConfirm, setIsProcessingConfirm] = useState(false);
 
@@ -81,16 +83,18 @@ export default function CardDetails(props) {
 
   const getConfirmButtonText = () => {
     if (isProcessingConfirm) {
-      return confirmTarget === "delete" ? "Deleting..." : "Resetting...";
+      return confirmTarget === "delete"
+        ? t("cardDetails.deleting")
+        : t("cardDetails.resetting");
     }
-    return "Confirm";
+    return t("common.confirm");
   };
 
   return (
     <ModalTemplate
       isOpen={true}
       onClose={isEditing ? cancelEditing : onClose}
-      title="Card Details"
+      title={t("cardDetails.title")}
       subtitle=""
       activeTheme={activeTheme}
       maxWidth="max-w-md"
@@ -122,7 +126,7 @@ export default function CardDetails(props) {
                 className={`flex-1 py-2.5 px-3 rounded-xl border text-sm font-semibold flex items-center justify-center gap-2 transition-colors ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`}
               >
                 <FontAwesomeIcon icon={faPencil} className="text-xs" />
-                Edit
+                {t("common.edit")}
               </button>
 
               <button
@@ -140,10 +144,10 @@ export default function CardDetails(props) {
                   className="text-xs"
                 />
                 {isToggling
-                  ? "Updating…"
+                  ? t("cardDetails.updating")
                   : currentCard.suspended
-                    ? "Reactivate"
-                    : "Suspend"}
+                  ? t("cardDetails.reactivate")
+                  : t("cardDetails.suspend")}
               </button>
             </div>
 
@@ -152,7 +156,7 @@ export default function CardDetails(props) {
               <p
                 className={`text-[10px] md:text-xs uppercase tracking-wider mb-3 ${activeTheme.text.danger}`}
               >
-                Danger Zone
+                {t("cardDetails.dangerZone")}
               </p>
               <div className="flex flex-col md:flex-row justify-center gap-2 md:gap-3 text-xs">
                 <button
@@ -164,7 +168,7 @@ export default function CardDetails(props) {
                     icon={faArrowRotateLeft}
                     className={activeTheme.text.activeButton}
                   />
-                  Reset Progress
+                  {t("cardDetails.resetProgress")}
                 </button>
                 <button
                   type="button"
@@ -172,7 +176,7 @@ export default function CardDetails(props) {
                   className={`py-2.5 px-3 rounded-xl ${activeTheme.button.danger} font-bold flex items-center justify-center gap-1.5`}
                 >
                   <FontAwesomeIcon icon={faTrashCan} />
-                  Delete Card
+                  {t("cardDetails.deleteCard")}
                 </button>
               </div>
             </div>
@@ -194,7 +198,7 @@ export default function CardDetails(props) {
               className={`w-full py-3 md:py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all bg-gradient-to-r ${activeTheme.gradients.from} ${activeTheme.gradients.to} text-white active:scale-[0.98]`}
             >
               <FontAwesomeIcon icon={faCheck} />
-              {isSaving ? "Saving Changes…" : "Save Changes"}
+              {isSaving ? t("common.saving") : t("common.saveChanges")}
             </button>
           )}
         </div>
@@ -207,16 +211,16 @@ export default function CardDetails(props) {
             variant={confirmTarget === "delete" ? "danger" : "warning"}
             title={
               confirmTarget === "delete"
-                ? "Delete Card Permanently?"
-                : "Reset Spaced Repetition?"
+                ? t("cardDetails.deleteTitle")
+                : t("cardDetails.resetTitle")
             }
             description={
               confirmTarget === "delete"
-                ? "This completely removes the card and its historical memory weight scores from this deck. This action cannot be reversed."
-                : "This will wipe out current scheduler patterns, intervals, and history, reverting the card back into a fresh 'New' deck status state."
+                ? t("cardDetails.deleteBody")
+                : t("cardDetails.resetBody")
             }
             confirmText={getConfirmButtonText()}
-            cancelText="Cancel"
+            cancelText={t("common.cancel")}
             isConfirmDisabled={isProcessingConfirm}
             onCancel={() => !isProcessingConfirm && setConfirmTarget(null)}
             onConfirm={handleConfirmAction}

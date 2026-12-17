@@ -9,6 +9,7 @@ import { faFastForward, faVolumeHigh } from "@fortawesome/free-solid-svg-icons";
 import { useSelector } from "react-redux";
 import { selectSettings } from "../../../../slices/settingsSlice";
 import { useCardAudio } from "../../../../hooks/useCardAudio";
+import { useTranslation } from "react-i18next";
 
 const FlipCard = ({
   card,
@@ -24,6 +25,7 @@ const FlipCard = ({
   answerMode = "flip",
   quizPool = [],
 }) => {
+  const { t } = useTranslation();
   const [showAnswer, setShowAnswer] = useState(false);
   const [response, setResponse] = useState(null);
   const timerRef = useRef(null);
@@ -35,8 +37,8 @@ const FlipCard = ({
     displayState !== "quiz" || variant === "demo"
       ? "flip"
       : answerMode === "quiz" && choices.length < 2
-        ? "text"
-        : answerMode;
+      ? "text"
+      : answerMode;
   const isCorrect =
     (mode === "text" || mode === "quiz") && response != null
       ? isCorrectAnswer(response, card?.back)
@@ -125,17 +127,22 @@ const FlipCard = ({
                     ? "text-[10px]"
                     : "text-[10px] md:text-md px-3 py-1 rounded-full " +
                       (activeTheme.background.canvas || "bg-black/5")
-                } uppercase tracking-[0.2em] font-bold ${activeTheme.text.muted}`}
+                } uppercase tracking-[0.2em] font-bold ${
+                  activeTheme.text.muted
+                }`}
               >
-                Question
+                {t("study.question")}
               </span>
               {!isDemo && (
                 <button
                   onClick={playAudio}
                   className="absolute right-0 p-1.5 md:p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"
-                  aria-label="Play audio"
+                  aria-label={t("study.playAudio")}
                 >
-                  <FontAwesomeIcon icon={faVolumeHigh} className="w-4 h-4 md:w-5 md:h-5" />
+                  <FontAwesomeIcon
+                    icon={faVolumeHigh}
+                    className="w-4 h-4 md:w-5 md:h-5"
+                  />
                 </button>
               )}
             </div>
@@ -143,7 +150,9 @@ const FlipCard = ({
             {/* Main Content Area */}
             <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-3 w-full px-2 pt-4 overflow-y-auto">
               <p
-                className={`font-bold ${activeTheme.text.primary} text-center break-words leading-snug ${
+                className={`font-bold ${
+                  activeTheme.text.primary
+                } text-center break-words leading-snug ${
                   isDemo ? "text-lg md:text-xl" : "text-2xl md:text-5xl"
                 }`}
               >
@@ -170,7 +179,7 @@ const FlipCard = ({
                   onClick={handleReveal}
                   className={`rounded-full font-semibold ${activeTheme.button.primary} ${activeTheme.text.activeButton} transition-all duration-300 shadow-md active:scale-95 px-5 py-2.5 text-xs md:px-6 md:py-3 md:text-base`}
                 >
-                  Show Answer
+                  {t("study.showAnswer")}
                 </button>
               )}
 
@@ -205,9 +214,11 @@ const FlipCard = ({
                     ? "text-[10px]"
                     : "text-[10px] md:text-md px-3 py-1 rounded-full " +
                       (activeTheme.background.canvas || "bg-black/5")
-                } uppercase tracking-[0.2em] font-bold ${activeTheme.text.muted}`}
+                } uppercase tracking-[0.2em] font-bold ${
+                  activeTheme.text.muted
+                }`}
               >
-                Answer
+                {t("study.answerLabel")}
               </span>
             </div>
 
@@ -215,7 +226,9 @@ const FlipCard = ({
             <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-3 w-full px-2 pt-4 overflow-y-auto">
               {showAnswer && (
                 <p
-                  className={`font-semibold ${activeTheme.text.primary} text-center break-words leading-snug ${
+                  className={`font-semibold ${
+                    activeTheme.text.primary
+                  } text-center break-words leading-snug ${
                     isDemo ? "text-lg md:text-xl" : "text-2xl md:text-5xl"
                   }`}
                 >
@@ -224,13 +237,15 @@ const FlipCard = ({
               )}
               {showAnswer && response != null && (
                 <div className="w-full flex flex-col items-center gap-1 min-h-0">
-                  <span className={`text-[10px] uppercase tracking-[0.2em] font-bold ${activeTheme.text.muted}`}>
-                    Your answer
+                  <span
+                    className={`text-[10px] uppercase tracking-[0.2em] font-bold ${activeTheme.text.muted}`}
+                  >
+                    {t("study.answer.yours")}
                   </span>
                   {mode === "freehand" ? (
                     <img
                       src={response}
-                      alt="Your handwritten answer"
+                      alt={t("study.answer.handwritten")}
                       className="max-h-32 md:max-h-40 max-w-full object-contain"
                     />
                   ) : (
@@ -240,7 +255,7 @@ const FlipCard = ({
                       }`}
                     >
                       {isCorrect ? "✓ " : "✗ "}
-                      {response || "(blank)"}
+                      {response || t("study.answer.blank")}
                     </p>
                   )}
                 </div>
@@ -257,7 +272,7 @@ const FlipCard = ({
                     onClick={handleNext}
                     className={`inline-flex items-center rounded-full font-semibold ${activeTheme.button.secondary} ${activeTheme.text.secondary} transition-all duration-300 hover:shadow-md active:scale-95 px-5 py-2.5 text-xs md:px-6 md:py-3 md:text-base`}
                   >
-                    Next
+                    {t("study.next")}
                     <FontAwesomeIcon
                       icon={faFastForward}
                       className="w-3.5 h-3.5 ml-1.5 md:w-4 md:h-4 md:ml-2"

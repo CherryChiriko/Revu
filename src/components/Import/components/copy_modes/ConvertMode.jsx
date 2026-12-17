@@ -6,8 +6,10 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { C_FIELDS } from "../../hooks/useQuickCreate";
 import { selectCls } from "../../../General/ui/FormField";
+import { useTranslation } from "react-i18next";
 
 export function ConvertMode({ logic, activeTheme }) {
+  const { t } = useTranslation();
   const hasConflict = logic.frontField === logic.backField;
 
   return (
@@ -15,10 +17,10 @@ export function ConvertMode({ logic, activeTheme }) {
       <p
         className={`text-sm sm:text-xs font-semibold uppercase tracking-wider ${activeTheme.text.muted}`}
       >
-        Assign fields
+        {t("import.convert.title")}
       </p>
       <span className={`text-sm sm:text-xs ${activeTheme.text.muted} mb-2`}>
-        Choose what should be the front and back of the new cards.
+        {t("import.convert.body")}
       </span>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -27,18 +29,20 @@ export function ConvertMode({ logic, activeTheme }) {
             htmlFor="convert-front"
             className={`text-xs sm:text-[10px] font-bold uppercase tracking-wider ${activeTheme.text.muted}`}
           >
-            Front
+            {t("cardInfo.front")}
           </label>
           <div className="relative w-full">
             <select
               id="convert-front"
               value={logic.frontField}
               onChange={(e) => logic.setFrontField(e.target.value)}
-              className={`${selectCls(activeTheme)} ${hasConflict ? activeTheme.ring.error : ""} text-base`}
+              className={`${selectCls(activeTheme)} ${
+                hasConflict ? activeTheme.ring.error : ""
+              } text-base`}
             >
               {C_FIELDS.map((f) => (
                 <option key={f.value} value={f.value}>
-                  {f.label}
+                  {t(f.label)}
                 </option>
               ))}
             </select>
@@ -55,18 +59,20 @@ export function ConvertMode({ logic, activeTheme }) {
             htmlFor="convert-back"
             className={`text-xs sm:text-[10px] font-bold uppercase tracking-wider ${activeTheme.text.muted}`}
           >
-            Back
+            {t("import.back")}
           </label>
           <div className="relative w-full">
             <select
               id="convert-back"
               value={logic.backField}
               onChange={(e) => logic.setBackField(e.target.value)}
-              className={`${selectCls(activeTheme)} ${hasConflict ? activeTheme.ring.error : ""} text-base`}
+              className={`${selectCls(activeTheme)} ${
+                hasConflict ? activeTheme.ring.error : ""
+              } text-base`}
             >
               {C_FIELDS.map((f) => (
                 <option key={f.value} value={f.value}>
-                  {f.label}
+                  {t(f.label)}
                 </option>
               ))}
             </select>
@@ -86,7 +92,7 @@ export function ConvertMode({ logic, activeTheme }) {
             className="mt-0.5 shrink-0"
           />
           <span className="text-sm sm:text-[11px] mt-1 font-medium">
-            "Front" and "Back" fields must be different.
+            {t("import.convert.mustDiffer")}
           </span>
         </div>
       )}

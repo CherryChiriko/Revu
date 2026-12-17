@@ -4,14 +4,15 @@ import { faGaugeHigh, faSeedling } from "@fortawesome/free-solid-svg-icons";
 
 import { STATUS_TILE } from "../../DeckDetails/components/SharedStyles";
 import { getMasterySummary } from "../../../utils/cardMastery";
+import { useTranslation } from "react-i18next";
 
 const getCardStrengthLabel = (easeFactor, status) => {
-  if (status === "new") return "New card";
+  if (status === "new") return "cardInfo.strength.new";
   const ef = Number(easeFactor);
-  if (ef < 1.7) return "Challenging";
-  if (ef < 2.2) return "Getting there";
-  if (ef <= 2.6) return "Good";
-  return "Excellent";
+  if (ef < 1.7) return "cardInfo.strength.challenging";
+  if (ef < 2.2) return "cardInfo.strength.gettingThere";
+  if (ef <= 2.6) return "cardInfo.strength.good";
+  return "cardInfo.strength.excellent";
 };
 
 const MetaRow = ({ icon, label, value, activeTheme }) => {
@@ -33,6 +34,7 @@ const MetaRow = ({ icon, label, value, activeTheme }) => {
 };
 
 export function CardInfo({ card, isC, activeTheme }) {
+  const { t } = useTranslation();
   const tile = STATUS_TILE[card.status] ?? STATUS_TILE.new;
   const mastery = getMasterySummary(card);
 
@@ -42,7 +44,7 @@ export function CardInfo({ card, isC, activeTheme }) {
         <label
           className={`text-[10px] font-black uppercase tracking-widest ${activeTheme.text.accent3}`}
         >
-          Front
+          {t("cardInfo.front")}
         </label>
         <p
           className={`text-xl md:text-2xl font-extrabold leading-snug ${activeTheme.text.primary}`}
@@ -57,14 +59,14 @@ export function CardInfo({ card, isC, activeTheme }) {
         <label
           className={`text-[10px] font-black uppercase tracking-widest ${activeTheme.text.accent3}`}
         >
-          Back / Meaning
+          {t("cardInfo.back")}
         </label>
         <p
           className={`text-sm md:text-base leading-relaxed ${activeTheme.text.secondary}`}
         >
           {card.back || (
             <span className={activeTheme.text.muted}>
-              No definition provided.
+              {t("cardInfo.noDefinition")}
             </span>
           )}
         </p>
@@ -77,7 +79,7 @@ export function CardInfo({ card, isC, activeTheme }) {
             <label
               className={`text-[10px] font-black uppercase tracking-widest ${activeTheme.text.accent3}`}
             >
-              Reading
+              {t("cardInfo.reading")}
             </label>
             <p className={`text-sm md:text-base ${activeTheme.text.secondary}`}>
               {card.reading}
@@ -92,7 +94,7 @@ export function CardInfo({ card, isC, activeTheme }) {
         <div className="flex items-center gap-1.5">
           <span className={`size-1.5 rounded-full ${tile.dot}`} />
           <span className={`text-xs font-bold uppercase ${tile.text}`}>
-            {tile.label}
+            {t(`statusLabel.${tile.label}`, { defaultValue: tile.label })}
           </span>
         </div>
 
@@ -100,15 +102,15 @@ export function CardInfo({ card, isC, activeTheme }) {
           {card.ease_factor != null && (
             <MetaRow
               icon={faGaugeHigh}
-              label="Recall score"
-              value={getCardStrengthLabel(card.ease_factor, card.status)}
+              label={t("cardInfo.recall")}
+              value={t(getCardStrengthLabel(card.ease_factor, card.status))}
               activeTheme={activeTheme}
             />
           )}
           <MetaRow
             icon={faSeedling}
-            label="Completeness"
-            value={`${mastery.label} (${mastery.progress}%)`}
+            label={t("cardInfo.completeness")}
+            value={`${t(`mastery.${mastery.stage}`)} (${mastery.progress}%)`}
             activeTheme={activeTheme}
           />
         </div>

@@ -26,3 +26,10 @@ export function useSettingSave(saveFunction) {
 
   return { handleSave, saveState, saveLabel };
 }
+
+// Local copy of some settings: toggles edit the draft, Save applies it.
+export function useSettingsDraft(source) {
+  const [draft, setDraft] = useState(source);
+  const set = (key, value) => setDraft((d) => ({ ...d, [key]: value }));
+  return { draft, set };
+}

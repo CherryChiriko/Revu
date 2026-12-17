@@ -7,8 +7,10 @@ import {
   faRightLeft,
   faTriangleExclamation,
 } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 const Step3 = ({ activeTheme, logic, onNext, onBack }) => {
+  const { t } = useTranslation();
   const rows = logic.fileContent || [];
   const firstRow = rows[0] || {};
 
@@ -36,11 +38,13 @@ const Step3 = ({ activeTheme, logic, onNext, onBack }) => {
 
   const columnOptions = Object.keys(firstRow).map((key) => {
     const sample = firstRow[key];
-    const label = logic.hasHeaders ? key : `Column ${Number(key) + 1}`;
+    const label = logic.hasHeaders
+      ? key
+      : t("import.step3.column", { n: Number(key) + 1 });
 
     return {
       value: key,
-      label: `${label} (e.g. "${sample}")`,
+      label: t("import.step3.columnSample", { label, sample }),
     };
   });
 
@@ -52,10 +56,10 @@ const Step3 = ({ activeTheme, logic, onNext, onBack }) => {
             className={`text-xl sm:text-2xl font-bold flex items-center gap-2 ${activeTheme.text.primary}`}
           >
             <FontAwesomeIcon icon={faEye} className="w-5 h-5 shrink-0" />
-            Step 3: Map Columns
+            {t("import.step3.title")}
           </h2>
           <p className={`${activeTheme.text.secondary} text-sm mt-2`}>
-            Assign a column from your file to each flashcard field
+            {t("import.step3.body")}
           </p>
         </div>
 
@@ -65,12 +69,12 @@ const Step3 = ({ activeTheme, logic, onNext, onBack }) => {
           className={`shrink-0 text-xs font-bold uppercase tracking-wider px-3 py-2.5 sm:py-1.5 rounded-md border ${activeTheme.border.default} ${activeTheme.text.secondary} hover:bg-gray-500/10 transition-colors flex items-center gap-2 min-h-10 active:scale-95`}
         >
           <FontAwesomeIcon icon={faRightLeft} />
-          Swap Front & Back
+          {t("import.step3.swap")}
         </button>
       </div>
 
       <p className={`${activeTheme.text.secondary} text-sm`}>
-        Match each field to a column from your uploaded file.
+        {t("import.step3.hint")}
       </p>
 
       {/* Mapping */}
@@ -81,7 +85,7 @@ const Step3 = ({ activeTheme, logic, onNext, onBack }) => {
               htmlFor={`map-${field.key}`}
               className={`block text-sm font-medium ${activeTheme.text.primary}`}
             >
-              {field.label}{" "}
+              {t(field.label)}{" "}
               {field.required && <span className="text-red-500">*</span>}
             </label>
 
@@ -120,14 +124,8 @@ const Step3 = ({ activeTheme, logic, onNext, onBack }) => {
             className="text-red-500 mt-0.5 shrink-0"
           />
           <div className="text-sm text-red-500 flex flex-col">
-            <span>
-              The front column you selected does not contain any valid
-              characters.
-            </span>{" "}
-            <span>
-              Double-check your column mapping, or make sure your file actually
-              contains Chinese characters.
-            </span>
+            <span>{t("import.step3.noCJK")}</span>{" "}
+            <span>{t("import.step3.noCJKHint")}</span>
           </div>
         </div>
       )}
@@ -156,7 +154,7 @@ const Step3 = ({ activeTheme, logic, onNext, onBack }) => {
           <div
             className={`px-4 py-2 text-xs font-bold uppercase tracking-wider ${activeTheme.background.secondary} ${activeTheme.text.muted}`}
           >
-            Preview · First 3 cards
+            {t("import.step3.preview")}
           </div>
 
           <div className="divide-y">
@@ -169,7 +167,7 @@ const Step3 = ({ activeTheme, logic, onNext, onBack }) => {
                   className={`rounded-lg p-3 border ${activeTheme.border.default}`}
                 >
                   <div className="text-[10px] font-bold uppercase tracking-wide text-gray-400 mb-1">
-                    Front
+                    {t("cardInfo.front")}
                   </div>
                   <div
                     className={`text-base font-semibold ${activeTheme.text.primary} break-words`}
@@ -182,7 +180,7 @@ const Step3 = ({ activeTheme, logic, onNext, onBack }) => {
                   className={`rounded-lg p-3 border ${activeTheme.border.default}`}
                 >
                   <div className="text-[10px] font-bold uppercase tracking-wide text-gray-400 mb-1">
-                    Back
+                    {t("import.back")}
                   </div>
                   <div
                     className={`text-sm ${activeTheme.text.primary} break-words`}
@@ -203,14 +201,14 @@ const Step3 = ({ activeTheme, logic, onNext, onBack }) => {
           className={`px-4 py-3.5 sm:py-2 rounded-lg font-semibold min-h-12 sm:min-h-0 text-base sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform`}
         >
           <FontAwesomeIcon icon={faArrowLeft} />
-          Back : Choose Type
+          {t("import.backToType")}
         </button>
         <button
           onClick={onNext}
           disabled={!isReady}
           className={`px-4 py-3.5 sm:py-2 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed min-h-12 sm:min-h-0 text-base sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform`}
         >
-          Next : Finalize Deck
+          {t("import.nextFinalize")}
           <FontAwesomeIcon icon={faArrowRight} />
         </button>
       </div>

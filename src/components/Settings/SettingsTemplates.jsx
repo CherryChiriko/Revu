@@ -65,7 +65,6 @@ export function LabelledSlider({
   format,
   onChange,
   activeTheme,
-  isMobile,
 }) {
   return (
     <label className="block">
@@ -130,8 +129,8 @@ export function FieldRow({
             status === "saved"
               ? "bg-emerald-600/20 text-emerald-400"
               : status === "error"
-                ? "bg-red-600/20 text-red-400"
-                : activeTheme.button.accent2
+              ? "bg-red-600/20 text-red-400"
+              : activeTheme.button.accent2
           } disabled:opacity-50`}
         >
           {status === "saved" && (
@@ -170,16 +169,20 @@ export function AvatarThumb({
   active,
   onClick,
   onRemove,
-  activeTheme,
 }) {
+  const { t } = useTranslation();
   return (
     <div className="relative group">
       <button
         type="button"
         onClick={onClick}
         className={`w-full aspect-square rounded-xl overflow-hidden flex items-center justify-center font-black text-white transition-all
-          ${active ? "ring-2 ring-sky-400 scale-105 shadow-lg" : "opacity-70 hover:opacity-100 hover:scale-105"}`}
-        style={{ backgroundColor: url ? "transparent" : (color ?? "#6366f1") }}
+          ${
+            active
+              ? "ring-2 ring-sky-400 scale-105 shadow-lg"
+              : "opacity-70 hover:opacity-100 hover:scale-105"
+          }`}
+        style={{ backgroundColor: url ? "transparent" : color ?? "#6366f1" }}
       >
         {url ? (
           <img src={url} alt="" className="w-full h-full object-cover" />

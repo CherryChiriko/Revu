@@ -8,18 +8,20 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 import { CharacterDemo } from "../../General/ui/CharacterDemo";
+import { useTranslation } from "react-i18next";
 
 const Step1 = ({ activeTheme, logic, onNext }) => {
+  const { t } = useTranslation();
   const CARD_TYPES = [
     {
       id: 1,
-      title: "Standard",
-      description: "Basic flashcards with front and back",
+      title: t("studyMode.A"),
+      description: t("import.step1.standardDesc"),
     },
     {
       id: 2,
-      title: "Chinese writing",
-      description: "Flashcards with Chinese characters and pinyin",
+      title: t("import.step1.chinese"),
+      description: t("import.step1.chineseDesc"),
     },
   ];
 
@@ -39,7 +41,7 @@ const Step1 = ({ activeTheme, logic, onNext }) => {
               <span
                 className={`text-[10px] uppercase tracking-wider font-semibold ${activeTheme.text.muted}`}
               >
-                Front
+                {t("cardInfo.front")}
               </span>
             </div>
 
@@ -61,7 +63,7 @@ const Step1 = ({ activeTheme, logic, onNext }) => {
               <span
                 className={`text-[10px] uppercase tracking-wider font-semibold ${activeTheme.text.muted}`}
               >
-                Back
+                {t("import.back")}
               </span>
             </div>
           </div>
@@ -88,10 +90,10 @@ const Step1 = ({ activeTheme, logic, onNext }) => {
           className={`text-xl sm:text-2xl font-bold flex items-center gap-2 ${activeTheme.text.primary}`}
         >
           <FontAwesomeIcon icon={faSquarePlus} className="w-5 h-5" />
-          Step 1: Choose your flashcard type
+          {t("import.step1.title")}
         </h2>
         <p className={`${activeTheme.text.secondary} text-sm mt-2`}>
-          Select the flashcard structure that matches your learning content
+          {t("import.step1.body")}
         </p>
       </div>
 
@@ -153,7 +155,7 @@ const Step1 = ({ activeTheme, logic, onNext }) => {
           disabled={!logic.selectedStudyType}
           className={`px-4 py-3.5 sm:py-2 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed min-h-12 sm:min-h-0 text-base sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform`}
         >
-          Next: Upload File
+          {t("import.nextUpload")}
           <FontAwesomeIcon icon={faArrowRight} />
         </button>
       </div>

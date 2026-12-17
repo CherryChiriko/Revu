@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import HanziCanvas from "../../Study/components/Card/HanziCanvas";
+import { useTranslation } from "react-i18next";
 
 export function TutorialCharDemo({ activeTheme }) {
+  const { t } = useTranslation();
   const [displayState, setDisplayState] = useState("animation");
   const [canvasKey, setCanvasKey] = useState(0);
   const [complete, setComplete] = useState(false);
@@ -81,13 +83,10 @@ export function TutorialCharDemo({ activeTheme }) {
       {/* Context banner */}
       <div className="h-5 flex items-center justify-center mt-1">
         <span className={`text-xs ${activeTheme.text.secondary}`}>
-          {displayState === "animation" && "Watching stroke animation order…"}
-          {displayState === "outline" &&
-            "Trace the character over the outline."}
-          {displayState === "quiz" &&
-            !complete &&
-            "Draw the character on the canvas."}
-          {displayState === "quiz" && complete && "Great job! Resetting…"}
+          {displayState === "animation" && t("tour.demo.animation")}
+          {displayState === "outline" && t("tour.demo.outline")}
+          {displayState === "quiz" && !complete && t("tour.demo.draw")}
+          {displayState === "quiz" && complete && t("tour.demo.done")}
         </span>
       </div>
     </div>

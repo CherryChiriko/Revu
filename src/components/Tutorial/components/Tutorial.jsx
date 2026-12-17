@@ -4,8 +4,10 @@ import { ONBOARDING_STEPS } from "../constants/steps";
 import TourModal from "../../General/ui/TourModal";
 import { TutorialCharDemo } from "./TutorialCharDemo";
 import { TutorialFlipCardDemo } from "./TutorialFlipDemo";
+import { useTranslation } from "react-i18next";
 
 export default function Tutorial({ activeTheme, onClose }) {
+  const { t } = useTranslation();
   const tour = useTutorial(ONBOARDING_STEPS.length, "general", onClose);
 
   const renderDemo = (step) => {
@@ -22,7 +24,7 @@ export default function Tutorial({ activeTheme, onClose }) {
       onClose={onClose}
       renderDemo={renderDemo}
       finishedContent={{
-        body: "Tutorial closed. Time to build your first deck.",
+        body: t("tour.onboardingDone"),
       }}
     />
   );

@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { useCharacterPracticeAccess } from "../../../../hooks/useCharacterPracticeAccess";
 import PaywallModal from "../../../Paywall/PaywallModal";
+import { useTranslation, Trans } from "react-i18next";
 
 export default function SessionComplete({
   isOpen,
@@ -15,6 +16,7 @@ export default function SessionComplete({
   isCharacterLearn = false,
 }) {
   const [showPaywall, setShowPaywall] = useState(false);
+  const { t } = useTranslation();
 
   // Destructure canStartPractice directly from the hook
   const { canStartPractice } = useCharacterPracticeAccess();
@@ -61,15 +63,17 @@ export default function SessionComplete({
               <h1
                 className={`${activeTheme.text.primary} text-xl sm:text-2xl font-bold mb-2`}
               >
-                Session Complete!
+                {t("study.complete.title")}
               </h1>
 
               <p
                 className={`${activeTheme.text.secondary} text-base sm:text-lg mb-6`}
               >
-                You learned <span className="font-bold">{learnedCount}</span>{" "}
-                word
-                {learnedCount > 1 ? "s" : ""} today.
+                <Trans
+                  i18nKey="study.complete.learned"
+                  count={learnedCount}
+                  components={{ b: <span className="font-bold" /> }}
+                />
               </p>
 
               <div className="flex flex-col gap-3">
@@ -93,10 +97,10 @@ export default function SessionComplete({
                         icon={faSpinner}
                         className="animate-spin w-4 h-4"
                       />
-                      Loading cards...
+                      {t("study.loadingCards")}
                     </span>
                   ) : (
-                    "Learn More"
+                    t("study.complete.learnMore")
                   )}
                 </motion.button>
 
@@ -109,7 +113,7 @@ export default function SessionComplete({
                     icon={faArrowLeft}
                     className="w-4 h-4 mr-2"
                   />
-                  Go back
+                  {t("common.goBack")}
                 </button>
               </div>
             </motion.div>
@@ -121,8 +125,8 @@ export default function SessionComplete({
         isOpen={showPaywall}
         onClose={() => setShowPaywall(false)}
         activeTheme={activeTheme}
-        title="Daily Limit Reached"
-        description="You've used your free Character Practice session for today. Upgrade to Pro for unlimited sessions and larger practice batches."
+        title={t("study.complete.limitTitle")}
+        description={t("study.complete.limitDescription")}
       />
     </>
   );

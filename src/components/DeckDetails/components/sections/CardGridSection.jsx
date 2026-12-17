@@ -5,6 +5,7 @@ import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { EmptyTile } from "../tiles/EmptyTile";
 import { CardTile } from "../tiles/CardTile";
 import { AddCardTile } from "../tiles/AddCardTile";
+import { useTranslation } from "react-i18next";
 
 export default function CardGridSection({
   cards,
@@ -22,6 +23,7 @@ export default function CardGridSection({
   onToggleSelect,
   onLongPressCard,
 }) {
+  const { t } = useTranslation();
   if (totalCount === 0 && !isLoading) {
     return (
       <div className="space-y-3">
@@ -31,7 +33,7 @@ export default function CardGridSection({
           </div>
         </div>
         <p className={`text-xs ${activeTheme.text.muted} text-center`}>
-          No cards yet — add your first one above.
+          {t("deckDetails.noCards")}
         </p>
       </div>
     );
@@ -58,7 +60,7 @@ export default function CardGridSection({
             <p
               className={`col-span-full text-xs md:text-sm ${activeTheme.text.muted} py-6 md:py-8 text-center`}
             >
-              No matching cards found.
+              {t("deckDetails.noMatches")}
             </p>
           ) : (
             cards.map((card, index) => (
@@ -99,7 +101,7 @@ export default function CardGridSection({
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs md:text-sm font-semibold border transition-colors ${activeTheme.border.secondary} ${activeTheme.text.secondary} ${activeTheme.background.secondary} hover:${activeTheme.background.canvas}`}
           >
             <FontAwesomeIcon icon={faChevronDown} className="text-xs" />
-            Load more
+            {t("deckDetails.loadMore")}
           </button>
         </div>
       )}

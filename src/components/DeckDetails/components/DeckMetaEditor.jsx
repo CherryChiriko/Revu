@@ -7,11 +7,13 @@ import { updateDeckLocally } from "../../../slices/deckSlice";
 import { useSelector } from "react-redux";
 import { selectIsProUser } from "../../../slices/userSlice";
 import { getDeckCover } from "../../../utils/deckCover";
+import { useTranslation } from "react-i18next";
 
 const C_LANGUAGES = ["Chinese", "Japanese"];
 
 const firstGrapheme = (v) =>
-  new Intl.Segmenter().segment(v)[Symbol.iterator]().next().value?.segment ?? "";
+  new Intl.Segmenter().segment(v)[Symbol.iterator]().next().value?.segment ??
+  "";
 
 // Shared class styles for clean, uniform input boxes
 const inputCls =
@@ -25,6 +27,7 @@ export default function DeckMetaEditor({
   onCancel,
   dispatch,
 }) {
+  const { t } = useTranslation();
   const studyMode = deck?.study_mode ?? "A";
   const isCharacterMode = studyMode === "C";
 
@@ -112,7 +115,7 @@ export default function DeckMetaEditor({
       onSaved();
     } catch (err) {
       console.error(err);
-      setSaveError("Could not save — please try again.");
+      setSaveError(t("cardEdit.saveFailed"));
     } finally {
       setIsSaving(false);
     }
@@ -128,14 +131,14 @@ export default function DeckMetaEditor({
         <label
           className={`text-[10px] font-bold uppercase tracking-wider ${activeTheme.text.muted}`}
         >
-          Deck Name
+          {t("deckMeta.name")}
         </label>
         <input
           type="text"
           value={editName}
           onChange={(e) => setEditName(e.target.value)}
           className={`mt-1 ${inputCls} ${inputThemeCls}`}
-          placeholder="Deck name…"
+          placeholder={t("deckMeta.namePlaceholder")}
           autoFocus
         />
       </div>
@@ -145,7 +148,7 @@ export default function DeckMetaEditor({
         <label
           className={`text-[10px] font-bold uppercase tracking-wider ${activeTheme.text.muted}`}
         >
-          Language
+          {t("deckMeta.language")}
         </label>
         {isCharacterMode ? (
           <select
@@ -154,7 +157,7 @@ export default function DeckMetaEditor({
             className={`mt-1 ${inputCls} ${inputThemeCls} ${activeTheme.background.canvas}`}
           >
             <option value="" disabled>
-              Select language
+              {t("deckMeta.selectLanguage")}
             </option>
             {C_LANGUAGES.map((l) => (
               <option key={l} value={l}>
@@ -170,7 +173,7 @@ export default function DeckMetaEditor({
               value={editLanguage}
               onChange={(e) => setEditLanguage(e.target.value)}
               className={`mt-1 ${inputCls} ${inputThemeCls}`}
-              placeholder="e.g. Japanese, Spanish…"
+              placeholder={t("deckMeta.languagePlaceholder")}
             />
             <datalist id="language-suggestions">
               {languageSuggestions.map((l) => (
@@ -186,14 +189,14 @@ export default function DeckMetaEditor({
         <label
           className={`text-[10px] font-bold uppercase tracking-wider ${activeTheme.text.muted}`}
         >
-          Description
+          {t("deckMeta.description")}
         </label>
         <textarea
           value={editDescription}
           onChange={(e) => setEditDescription(e.target.value)}
           rows={2}
           className={`mt-1 ${inputCls} ${inputThemeCls} resize-none`}
-          placeholder="Brief description…"
+          placeholder={t("deckMeta.descriptionPlaceholder")}
         />
       </div>
 
@@ -202,7 +205,7 @@ export default function DeckMetaEditor({
         <label
           className={`text-[10px] font-bold uppercase tracking-wider ${activeTheme.text.muted}`}
         >
-          Tags (Press Enter)
+          {t("deckMeta.tags")}
         </label>
         <div
           className={`mt-1 flex flex-wrap gap-1.5 p-2 rounded-xl border min-h-[40px] ${activeTheme.background.canvas} ${activeTheme.border.secondary}`}
@@ -216,7 +219,7 @@ export default function DeckMetaEditor({
               <button
                 type="button"
                 onClick={() => setEditTags(editTags.filter((t) => t !== tag))}
-                aria-label={`Remove tag ${tag}`}
+                aria-label={t("deckMeta.removeTag", { tag })}
               >
                 <FontAwesomeIcon
                   icon={faXmark}
@@ -230,7 +233,7 @@ export default function DeckMetaEditor({
             value={tagInput}
             onChange={(e) => setTagInput(e.target.value)}
             onKeyDown={handleAddTag}
-            placeholder={editTags.length === 0 ? "Add tags…" : ""}
+            placeholder={editTags.length === 0 ? t("deckMeta.addTags") : ""}
             className="flex-1 bg-transparent text-xs px-1 min-w-[60px] focus:outline-none"
           />
         </div>
@@ -241,11 +244,15 @@ export default function DeckMetaEditor({
         <label
           className={`text-[10px] font-bold uppercase tracking-wider ${activeTheme.text.muted}`}
         >
-          Cover {!isPro && "(Pro)"}
+          {t("deckMeta.cover")} {!isPro && `(${t("common.pro")})`}
         </label>
         <div className="mt-1 flex items-center gap-2">
           <span className="text-2xl" aria-hidden="true">
-            {getDeckCover({ ...deck, cover: editCover, language: editLanguage })}
+            {getDeckCover({
+              ...deck,
+              cover: editCover,
+              language: editLanguage,
+            })}
           </span>
           <input
             type="text"
@@ -253,8 +260,10 @@ export default function DeckMetaEditor({
             disabled={!isPro}
             // keep one grapheme (flags/emoji are several code points); empty = language flag
             onChange={(e) => setEditCover(firstGrapheme(e.target.value.trim()))}
-            placeholder={isPro ? "Paste an emoji" : "Upgrade to Pro for custom covers"}
-            aria-label="Deck cover emoji"
+            placeholder={
+              isPro ? t("deckMeta.coverPlaceholder") : t("deckMeta.coverLocked")
+            }
+            aria-label={t("deckMeta.coverLabel")}
             className={`${inputCls} ${inputThemeCls} disabled:opacity-50`}
           />
         </div>
@@ -262,7 +271,9 @@ export default function DeckMetaEditor({
 
       {/* Marketplace */}
       <label
-        className={`flex items-center gap-2 text-xs ${isImported ? activeTheme.text.muted : activeTheme.text.primary}`}
+        className={`flex items-center gap-2 text-xs ${
+          isImported ? activeTheme.text.muted : activeTheme.text.primary
+        }`}
       >
         <input
           type="checkbox"
@@ -270,9 +281,7 @@ export default function DeckMetaEditor({
           disabled={isImported}
           onChange={(e) => setEditPublic(e.target.checked)}
         />
-        {isImported
-          ? "Imported from the marketplace — can't be published"
-          : "Publish to marketplace (free)"}
+        {isImported ? t("deckMeta.cantPublish") : t("deckMeta.publish")}
       </label>
 
       {saveError && <p className="text-xs text-red-400">{saveError}</p>}
@@ -285,7 +294,7 @@ export default function DeckMetaEditor({
           disabled={isSaving}
           className={`w-32 py-1.5 text-xs font-semibold rounded-xl border transition-colors ${activeTheme.border.secondary} ${activeTheme.text.secondary} disabled:opacity-50`}
         >
-          Cancel
+          {t("common.cancel")}
         </button>
         <button
           type="button"
@@ -293,7 +302,7 @@ export default function DeckMetaEditor({
           disabled={isSaving || !editName.trim()}
           className={`w-32 py-1.5 text-xs font-semibold text-white rounded-xl transition-all disabled:opacity-50 bg-gradient-to-r ${activeTheme.gradients.from} ${activeTheme.gradients.to}`}
         >
-          {isSaving ? "Saving…" : "Save"}
+          {isSaving ? t("common.saving") : t("common.save")}
         </button>
       </div>
     </div>

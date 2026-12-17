@@ -8,8 +8,10 @@ import { inputCls } from "../../../General/ui/FormField";
 import { ConvertMode } from "../copy_modes/ConvertMode";
 import { ConvertModeToC } from "../copy_modes/ConvertModeToC";
 import { TYPE_ICONS } from "../../../../utils/constants";
+import { useTranslation, Trans } from "react-i18next";
 
 export function StepCopy2({ logic, activeTheme }) {
+  const { t } = useTranslation();
   const ConditionalLayout = (() => {
     if (logic.cloneTypeId !== "convert") return null;
     if (logic.studyMode === "C") {
@@ -19,7 +21,7 @@ export function StepCopy2({ logic, activeTheme }) {
   })();
 
   const targetModeLabel =
-    logic.resolvedOutputMode === "C" ? "Character" : "Standard";
+    logic.resolvedOutputMode === "C" ? t("studyMode.C") : t("studyMode.A");
 
   return (
     <div className="space-y-5 sm:space-y-4">
@@ -29,14 +31,14 @@ export function StepCopy2({ logic, activeTheme }) {
           htmlFor="new-deck-name"
           className={`text-sm sm:text-xs font-semibold uppercase tracking-wider ${activeTheme.text.muted}`}
         >
-          New deck name
+          {t("import.copy.newName")}
         </label>
         <input
           type="text"
           id="new-deck-name"
           value={logic.newDeckName}
           onChange={(e) => logic.setNewDeckName(e.target.value)}
-          placeholder="Enter a name…"
+          placeholder={t("import.copy.namePlaceholder")}
           className={`${inputCls(activeTheme)} text-base`}
           autoFocus
           autoComplete="off"
@@ -48,7 +50,11 @@ export function StepCopy2({ logic, activeTheme }) {
 
       {logic.skippedCount > 0 && (
         <div
-          className={`flex items-start gap-2 text-sm sm:text-xs px-3 py-3 sm:py-2.5 rounded-xl border ${activeTheme.border.secondary} ${activeTheme.background.canvas} ${activeTheme.text.warning ?? "text-amber-500"}`}
+          className={`flex items-start gap-2 text-sm sm:text-xs px-3 py-3 sm:py-2.5 rounded-xl border ${
+            activeTheme.border.secondary
+          } ${activeTheme.background.canvas} ${
+            activeTheme.text.warning ?? "text-amber-500"
+          }`}
           role="alert"
         >
           <FontAwesomeIcon
@@ -83,11 +89,21 @@ export function StepCopy2({ logic, activeTheme }) {
             </span>
           </span>
           <span>
-            {logic.cloneTypeId === "convert" ? "Converting to " : ""}
-            <span className={`font-semibold ${activeTheme.text.primary}`}>
-              {targetModeLabel}
-            </span>{" "}
-            Mode
+            <Trans
+              i18nKey={
+                logic.cloneTypeId === "convert"
+                  ? "import.copy.convertingTo"
+                  : "deckDetails.mode"
+              }
+              values={{ mode: targetModeLabel }}
+              components={{
+                b: (
+                  <span
+                    className={`font-semibold ${activeTheme.text.primary}`}
+                  />
+                ),
+              }}
+            />
           </span>
         </div>
       </div>

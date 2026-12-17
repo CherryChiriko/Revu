@@ -3,8 +3,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLayerGroup, faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { selectCls } from "../../../General/ui/FormField";
 import { TYPE_ICONS, STUDY_MODES } from "../../../../utils/constants";
+import { useTranslation } from "react-i18next";
 
 export function StepCopy1({ logic, activeTheme }) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-5 sm:space-y-4">
       <div className="flex flex-col gap-1.5">
@@ -12,7 +14,7 @@ export function StepCopy1({ logic, activeTheme }) {
           htmlFor="original-deck"
           className={`text-sm sm:text-xs font-semibold uppercase tracking-wider ${activeTheme.text.muted}`}
         >
-          Original deck
+          {t("import.copy.original")}
         </label>
         <div className="relative w-full">
           <FontAwesomeIcon
@@ -29,7 +31,7 @@ export function StepCopy1({ logic, activeTheme }) {
             className={`${selectCls(activeTheme)} pl-10 sm:pl-9 text-base`}
           >
             <option value="" disabled>
-              Choose a deck…
+              {t("import.chooseDeck")}
             </option>
             {logic.decks.map((d) => (
               <option key={d.deck_id} value={d.deck_id}>
@@ -51,7 +53,7 @@ export function StepCopy1({ logic, activeTheme }) {
           <p
             className={`text-sm sm:text-xs font-semibold uppercase tracking-wider ${activeTheme.text.muted}`}
           >
-            Copy type
+            {t("import.copy.type")}
           </p>
           <div className="space-y-2.5">
             {logic.availableTypes.map((type) => {
@@ -76,12 +78,12 @@ export function StepCopy1({ logic, activeTheme }) {
                     <span
                       className={`text-base sm:text-sm font-semibold ${activeTheme.text.primary}`}
                     >
-                      {type.label}
+                      {t(type.label)}
                     </span>
                     <span
                       className={`mt-0.5 text-sm sm:text-xs ${activeTheme.text.muted}`}
                     >
-                      {type.description}
+                      {t(type.description)}
                     </span>
                   </div>
                 </button>

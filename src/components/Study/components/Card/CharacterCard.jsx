@@ -9,6 +9,7 @@ import { faVolumeHigh } from "@fortawesome/free-solid-svg-icons";
 import RevealButton from "../Controls/RevealButton";
 import ContinueButton from "../Controls/ContinueButton";
 import { useCharacterFlow } from "../../hooks/useCharacterFlow";
+import { useTranslation } from "react-i18next";
 
 const CharacterCard = ({
   card,
@@ -22,6 +23,7 @@ const CharacterCard = ({
   language,
 }) => {
   const { autoPlayAudio } = useSelector(selectSettings);
+  const { t } = useTranslation();
   const triggerAudio = useCardAudio(card, language);
 
   // Automated playback hook handler — gated by autoPlayAudio toggle
@@ -73,7 +75,7 @@ const CharacterCard = ({
         <button
           onClick={handleManualPlay}
           className="absolute right-0 p-1.5 md:p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"
-          aria-label="Play audio"
+          aria-label={t("study.playAudio")}
         >
           <FontAwesomeIcon
             icon={faVolumeHigh}
@@ -119,7 +121,6 @@ const CharacterCard = ({
           )}
         </div>
       </div>
-
     </div>
   );
 };

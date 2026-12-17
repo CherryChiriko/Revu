@@ -9,6 +9,7 @@ import DeckDelete from "../../../DeckMenu/components/DeckDelete";
 import DeckMetaEditor from "../DeckMetaEditor";
 import { supabase } from "../../../../utils/supabaseClient";
 import { STUDY_MODES } from "../../../../utils/constants";
+import { useTranslation, Trans } from "react-i18next";
 
 export default function DeckHeaderSection({
   deck,
@@ -16,6 +17,7 @@ export default function DeckHeaderSection({
   activeTheme,
   onDeckDeleted,
 }) {
+  const { t } = useTranslation();
   const gradientFrom = activeTheme?.gradients?.from || "from-indigo-500";
   const gradientTo = activeTheme?.gradients?.to || "to-purple-500";
 
@@ -55,7 +57,7 @@ export default function DeckHeaderSection({
             <p
               className={`${activeTheme.text.accent1} font-semibold text-[10px] md:text-xs uppercase tracking-wider`}
             >
-              Deck details
+              {t("deckDetails.title")}
             </p>
           )}
 
@@ -76,7 +78,7 @@ export default function DeckHeaderSection({
                 <span aria-hidden="true" className="mr-2">
                   {getDeckCover(deck)}
                 </span>
-                {deck?.name ?? "Deck Details"}
+                {deck?.name ?? t("deckDetails.title")}
               </h1>
 
               {deck?.description && (
@@ -107,14 +109,20 @@ export default function DeckHeaderSection({
               <p
                 className={`text-[11px] md:text-xs md:pl-2 ${activeTheme.text.muted}`}
               >
-                <span className="font-bold">
-                  {STUDY_MODES[studyMode] || studyMode}
-                </span>{" "}
-                mode
+                <Trans
+                  i18nKey="deckDetails.mode"
+                  values={{
+                    mode: t(`studyMode.${studyMode}`, {
+                      defaultValue: STUDY_MODES[studyMode] || studyMode,
+                    }),
+                  }}
+                  components={{ b: <span className="font-bold" /> }}
+                />
                 {deck?.language && <>&nbsp;·&nbsp;{deck.language}</>}
                 &nbsp;·&nbsp;
-                <span className="tabular-nums">{totalCardCount}</span> card
-                {totalCardCount !== 1 ? "s" : ""}
+                <span className="tabular-nums">
+                  {t("common.cardCount", { count: totalCardCount })}
+                </span>
               </p>
             </div>
           )}

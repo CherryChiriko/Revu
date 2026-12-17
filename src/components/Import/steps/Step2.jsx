@@ -9,18 +9,21 @@ import {
   faCheckCircle,
   faFileExcel,
 } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 const Step2 = ({ activeTheme, logic, onNext, onBack }) => {
+  const { t } = useTranslation();
   const Format = () => {
     switch (logic.selectedStudyType) {
       case 1:
         return (
           <div className={`text-sm ${activeTheme.text.muted} space-y-1`}>
             <p>
-              • <strong>Front</strong>: The word to learn
+              • <strong>{t("cardInfo.front")}</strong>:{" "}
+              {t("import.format.front")}
             </p>
             <p>
-              • <strong>Back</strong>: The definition or translation
+              • <strong>{t("import.back")}</strong>: {t("import.format.back")}
             </p>
           </div>
         );
@@ -28,13 +31,16 @@ const Step2 = ({ activeTheme, logic, onNext, onBack }) => {
         return (
           <div className={`text-sm ${activeTheme.text.muted} space-y-1`}>
             <p>
-              • <strong>Character</strong>: The character to learn
+              • <strong>{t("addCard.character")}</strong>:{" "}
+              {t("import.format.character")}
             </p>
             <p>
-              • <strong>Meaning</strong>: The definition or translation
+              • <strong>{t("addCard.meaning")}</strong>:{" "}
+              {t("import.format.back")}
             </p>
             <p>
-              • <strong>(optional) Reading</strong>: Pronunciation (pinyin)
+              • <strong>{t("import.format.readingLabel")}</strong>:{" "}
+              {t("import.format.reading")}
             </p>
           </div>
         );
@@ -50,10 +56,10 @@ const Step2 = ({ activeTheme, logic, onNext, onBack }) => {
           className={`text-xl sm:text-2xl font-bold flex items-center gap-2 ${activeTheme.text.primary}`}
         >
           <FontAwesomeIcon icon={faFileExcel} className="w-5 h-5" />
-          Step 2: Upload Your File
+          {t("import.step2.title")}
         </h2>
         <p className={`${activeTheme.text.secondary} text-sm mt-2`}>
-          Select a CSV or Excel file containing your flashcard data
+          {t("import.step2.body")}
         </p>
       </div>
 
@@ -79,7 +85,7 @@ const Step2 = ({ activeTheme, logic, onNext, onBack }) => {
             <div
               className={`text-lg font-bold ${activeTheme.text.primary} animate-bounce`}
             >
-              Drop to upload!
+              {t("import.step2.drop")}
             </div>
           </div>
         )}
@@ -106,14 +112,14 @@ const Step2 = ({ activeTheme, logic, onNext, onBack }) => {
               className={`text-lg sm:text-xl font-semibold mb-2 ${activeTheme.text.primary}`}
             >
               {logic.selectedFile && !logic.uploadError
-                ? "File Ready"
-                : "Upload your file"}
+                ? t("import.step2.ready")
+                : t("import.step2.upload")}
             </h3>
             {(!logic.selectedFile || logic.uploadError) && (
               <p
                 className={`${activeTheme.text.muted} max-w-xs mx-auto text-sm`}
               >
-                Drag and drop your CSV/Excel here or use the button below
+                {t("import.step2.dragHint")}
               </p>
             )}
           </div>
@@ -126,7 +132,7 @@ const Step2 = ({ activeTheme, logic, onNext, onBack }) => {
                 hover:shadow-lg active:scale-95
               `}
             >
-              Browse Files
+              {t("import.step2.browse")}
               <input
                 type="file"
                 className="hidden"
@@ -180,7 +186,7 @@ const Step2 = ({ activeTheme, logic, onNext, onBack }) => {
           <span
             className={`ml-3 text-sm font-medium ${activeTheme.text.primary}`}
           >
-            My file has headers (Column names)
+            {t("import.step2.headers")}
           </span>
         </label>
       </div>
@@ -200,7 +206,7 @@ const Step2 = ({ activeTheme, logic, onNext, onBack }) => {
             className={`flex items-center px-3 py-2 sm:py-1.5 rounded-md text-sm font-semibold ${activeTheme.button.outline} transition-colors duration-200 min-h-10 sm:min-h-0 active:scale-95`}
           >
             <FontAwesomeIcon icon={faDownload} className="w-4 h-4 mr-2" />
-            Download Template
+            {t("import.step2.template")}
           </button>
         </div>
       </div>
@@ -210,7 +216,7 @@ const Step2 = ({ activeTheme, logic, onNext, onBack }) => {
         className={`${activeTheme.background.secondary} rounded-lg p-4 border ${activeTheme.border.bottom}`}
       >
         <h4 className={`font-semibold mb-3 ${activeTheme.text.primary}`}>
-          Expected Format:
+          {t("import.step2.format")}
         </h4>
         <Format />
       </div>
@@ -221,14 +227,14 @@ const Step2 = ({ activeTheme, logic, onNext, onBack }) => {
           className={`px-4 py-3.5 sm:py-2 rounded-lg font-semibold min-h-12 sm:min-h-0 text-base sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform`}
         >
           <FontAwesomeIcon icon={faArrowLeft} />
-          Back : Choose Type
+          {t("import.backToType")}
         </button>
         <button
           onClick={onNext}
           disabled={!logic.selectedFile}
           className={`px-4 py-3.5 sm:py-2 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed min-h-12 sm:min-h-0 text-base sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform`}
         >
-          Next : Map Columns
+          {t("import.nextMap")}
           <FontAwesomeIcon icon={faArrowRight} />
         </button>
       </div>

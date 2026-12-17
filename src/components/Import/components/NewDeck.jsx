@@ -7,13 +7,15 @@ import {
 import { useCreateNew } from "../hooks/useCreateNew";
 import { inputCls, selectCls } from "../../General/ui/FormField";
 import { FormField } from "../../General/ui/FormField";
+import { useTranslation } from "react-i18next";
 
 const STUDY_MODES = [
-  { value: "A", label: "Standard" },
-  { value: "C", label: "Character" },
+  { value: "A", label: "studyMode.A" },
+  { value: "C", label: "studyMode.C" },
 ];
 
 export function NewDeck({ activeTheme, onCreated }) {
+  const { t } = useTranslation();
   const state = useCreateNew(onCreated);
   const baseInputCls = inputCls(activeTheme);
   const isButtonDisabled = !state.isValid || state.isSaving;
@@ -21,13 +23,17 @@ export function NewDeck({ activeTheme, onCreated }) {
   return (
     <div className="space-y-5 sm:space-y-4">
       {/* Name */}
-      <FormField label="Deck name" required activeTheme={activeTheme}>
+      <FormField
+        label={t("import.deckName")}
+        required
+        activeTheme={activeTheme}
+      >
         <input
           type="text"
           id="deck-name"
           value={state.name}
           onChange={(e) => state.setName(e.target.value)}
-          placeholder="Enter deck name"
+          placeholder={t("import.deckNamePlaceholder")}
           className={`${baseInputCls} text-base`}
           autoFocus
           autoComplete="off"
@@ -38,13 +44,17 @@ export function NewDeck({ activeTheme, onCreated }) {
       {/* Language + Card Type — stack on mobile, row on desktop */}
       <div className="flex flex-col sm:flex-row gap-3 w-full">
         <div className="flex-1 min-w-0">
-          <FormField label="Language" required activeTheme={activeTheme}>
+          <FormField
+            label={t("deckMeta.language")}
+            required
+            activeTheme={activeTheme}
+          >
             <input
               type="text"
               id="deck-language"
               value={state.language}
               onChange={(e) => state.setLanguage(e.target.value)}
-              placeholder="Enter target language"
+              placeholder={t("import.languagePlaceholder")}
               className={`${baseInputCls} text-base`}
               autoComplete="off"
               autoCapitalize="off"
@@ -55,7 +65,7 @@ export function NewDeck({ activeTheme, onCreated }) {
         </div>
 
         <div className="flex-1 min-w-0">
-          <FormField label="Card type" activeTheme={activeTheme}>
+          <FormField label={t("import.cardType")} activeTheme={activeTheme}>
             <div className="relative w-full">
               <select
                 id="deck-study-mode"
@@ -65,7 +75,7 @@ export function NewDeck({ activeTheme, onCreated }) {
               >
                 {STUDY_MODES.map((m) => (
                   <option key={m.value} value={m.value}>
-                    {m.label}
+                    {t(m.label)}
                   </option>
                 ))}
               </select>
@@ -80,19 +90,19 @@ export function NewDeck({ activeTheme, onCreated }) {
       </div>
 
       {/* Description */}
-      <FormField label="Description" activeTheme={activeTheme}>
+      <FormField label={t("deckMeta.description")} activeTheme={activeTheme}>
         <textarea
           id="deck-description"
           value={state.description}
           onChange={(e) => state.setDescription(e.target.value)}
-          placeholder="Optional description…"
+          placeholder={t("import.descriptionPlaceholder")}
           rows={3}
           className={`${baseInputCls} resize-none text-base`}
         />
       </FormField>
 
       {/* Tags */}
-      <FormField label="Tags" activeTheme={activeTheme}>
+      <FormField label={t("import.tags")} activeTheme={activeTheme}>
         <input
           type="text"
           id="deck-tags"
@@ -130,7 +140,7 @@ export function NewDeck({ activeTheme, onCreated }) {
               : `bg-gradient-to-r ${activeTheme.gradients.from} ${activeTheme.gradients.to} ${activeTheme.text.activeButton} opacity-100 hover:brightness-110`
           }`}
       >
-        {state.isSaving ? "Creating…" : "Create deck"}
+        {state.isSaving ? t("import.creating") : t("import.createDeck")}
       </button>
     </div>
   );

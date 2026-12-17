@@ -22,8 +22,10 @@ import {
   faTrashCan,
   faRotateLeft,
 } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 export default function DeckDetails({ activeTheme }) {
+  const { t } = useTranslation();
   const { deckId } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -166,8 +168,16 @@ export default function DeckDetails({ activeTheme }) {
               onClick={() =>
                 selectionMode ? exitSelectionMode() : setSelectionMode(true)
               }
-              title={selectionMode ? "Cancel selection" : "Select cards"}
-              aria-label={selectionMode ? "Cancel selection" : "Select cards"}
+              title={
+                selectionMode
+                  ? t("deckDetails.cancelSelection")
+                  : t("deckDetails.selectCards")
+              }
+              aria-label={
+                selectionMode
+                  ? t("deckDetails.cancelSelection")
+                  : t("deckDetails.selectCards")
+              }
               className={`flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full shrink-0 transition-colors ${
                 selectionMode
                   ? "bg-blue-600 text-white"
@@ -184,8 +194,8 @@ export default function DeckDetails({ activeTheme }) {
             <button
               type="button"
               onClick={handleManualReplayTour}
-              title="Show me around"
-              aria-label="Show me around"
+              title={t("study.showAround")}
+              aria-label={t("study.showAround")}
               className={`flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full shrink-0 transition-colors ${activeTheme.background.app} ${activeTheme.text.secondary}`}
             >
               <FontAwesomeIcon
@@ -258,7 +268,7 @@ export default function DeckDetails({ activeTheme }) {
             <button
               type="button"
               onClick={exitSelectionMode}
-              aria-label="Cancel selection"
+              aria-label={t("deckDetails.cancelSelection")}
               className={`flex items-center justify-center w-7 h-7 rounded-full shrink-0 ${activeTheme.text.secondary}`}
             >
               <FontAwesomeIcon icon={faXmark} className="w-3.5 h-3.5" />
@@ -266,7 +276,7 @@ export default function DeckDetails({ activeTheme }) {
             <span
               className={`text-xs md:text-sm font-semibold ${activeTheme.text.primary}`}
             >
-              {selectedCardIds.size} selected
+              {t("deckDetails.selected", { count: selectedCardIds.size })}
             </span>
           </div>
 
@@ -278,16 +288,18 @@ export default function DeckDetails({ activeTheme }) {
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-colors disabled:opacity-50 ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`}
             >
               <FontAwesomeIcon icon={faRotateLeft} className="w-3 h-3" />
-              Reset
+              {t("deckDetails.reset")}
             </button>
             <button
               type="button"
               disabled={isProcessing}
               onClick={() => setPendingBulkAction("delete")}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-colors disabled:opacity-50 ${activeTheme.button.danger ?? "bg-red-600 text-white"}`}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-colors disabled:opacity-50 ${
+                activeTheme.button.danger ?? "bg-red-600 text-white"
+              }`}
             >
               <FontAwesomeIcon icon={faTrashCan} className="w-3 h-3" />
-              Delete
+              {t("common.delete")}
             </button>
           </div>
         </div>
@@ -297,15 +309,21 @@ export default function DeckDetails({ activeTheme }) {
         <ConfirmationDialog
           title={
             pendingBulkAction === "reset"
-              ? `Reset ${selectedCardIds.size} card${selectedCardIds.size === 1 ? "" : "s"}?`
-              : `Delete ${selectedCardIds.size} card${selectedCardIds.size === 1 ? "" : "s"}?`
+              ? t("deckDetails.bulkResetTitle", { count: selectedCardIds.size })
+              : t("deckDetails.bulkDeleteTitle", {
+                  count: selectedCardIds.size,
+                })
           }
           description={
             pendingBulkAction === "reset"
-              ? "This clears all progress on the selected cards and returns them to New."
-              : "This permanently removes the selected cards and their progress. This can't be undone."
+              ? t("deckDetails.bulkResetBody")
+              : t("deckDetails.bulkDeleteBody")
           }
-          confirmText={pendingBulkAction === "reset" ? "Reset" : "Delete"}
+          confirmText={
+            pendingBulkAction === "reset"
+              ? t("deckDetails.reset")
+              : t("common.delete")
+          }
           variant={pendingBulkAction === "reset" ? "warning" : "danger"}
           onConfirm={handleConfirmBulkAction}
           onCancel={() => setPendingBulkAction(null)}

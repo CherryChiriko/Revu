@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { supabase } from "../../../utils/supabaseClient";
 import { fetchDecks } from "../../../slices/deckSlice";
+import { useTranslation } from "react-i18next";
 
 export function useCreateNew(onCreated) {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
 
   // Form State
@@ -30,7 +32,7 @@ export function useCreateNew(onCreated) {
         data: { user },
         error: userErr,
       } = await supabase.auth.getUser();
-      if (userErr || !user) throw new Error("Not authenticated.");
+      if (userErr || !user) throw new Error(t("errors.notAuthenticated"));
 
       const lang = language.trim();
       const formattedLang =
@@ -71,7 +73,7 @@ export function useCreateNew(onCreated) {
       onCreated(newDeck.id);
     } catch (err) {
       console.error("Failed to create deck:", err);
-      setError(err.message ?? "Something went wrong.");
+      setError(err.message ?? t("errors.generic"));
     } finally {
       setIsSaving(false);
     }

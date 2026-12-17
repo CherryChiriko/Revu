@@ -9,6 +9,9 @@ import {
   faKeyboard,
   faListCheck,
 } from "@fortawesome/free-solid-svg-icons";
+import { useCharacterPracticeAccess } from "../../../hooks/useCharacterPracticeAccess";
+import PaywallModal from "../../Paywall/PaywallModal";
+import { useTranslation } from "react-i18next";
 
 // Labels: decks.answerModes.<type>
 const ANSWER_MODE_BUTTONS = [
@@ -16,9 +19,6 @@ const ANSWER_MODE_BUTTONS = [
   ["text", faKeyboard],
   ["quiz", faListCheck],
 ];
-import { useCharacterPracticeAccess } from "../../../hooks/useCharacterPracticeAccess";
-import PaywallModal from "../../Paywall/PaywallModal";
-import { useTranslation } from "react-i18next";
 
 export function DeckActions({
   showLearn,
@@ -131,7 +131,9 @@ export function DeckActions({
           ? {
               title: t("decks.weakPaywall.title"),
               description: t("decks.weakPaywall.description"),
-              features: t("decks.weakPaywall.features", { returnObjects: true }),
+              features: t("decks.weakPaywall.features", {
+                returnObjects: true,
+              }),
             }
           : {
               title: t("decks.dailyLimit.title"),

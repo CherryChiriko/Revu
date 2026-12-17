@@ -1,8 +1,10 @@
 // src/components/Study/components/Card/AnswerInput.jsx
 // Front-of-card answer area for the freehand / text / quiz answer modes.
 import React, { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 function FreehandPad({ activeTheme, onSubmit, btnCls }) {
+  const { t } = useTranslation();
   const canvasRef = useRef(null);
   const drawingRef = useRef(false);
 
@@ -45,23 +47,29 @@ function FreehandPad({ activeTheme, onSubmit, btnCls }) {
     <div className="w-full flex flex-col gap-2 flex-1 min-h-0">
       <canvas
         ref={canvasRef}
-        aria-label="Draw or write your answer"
+        aria-label={t("study.answer.drawLabel")}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={up}
-        className={`w-full flex-1 min-h-[96px] rounded-xl border-2 border-dashed touch-none ${activeTheme.border?.secondary || "border-gray-300"} ${activeTheme.text.primary}`}
+        className={`w-full flex-1 min-h-[96px] rounded-xl border-2 border-dashed touch-none ${
+          activeTheme.border?.secondary || "border-gray-300"
+        } ${activeTheme.text.primary}`}
       />
       <div className="flex justify-center gap-2">
-        <button type="button" onClick={clear} className={`${btnCls} ${activeTheme.button.secondary} ${activeTheme.text.secondary}`}>
-          Clear
+        <button
+          type="button"
+          onClick={clear}
+          className={`${btnCls} ${activeTheme.button.secondary} ${activeTheme.text.secondary}`}
+        >
+          {t("study.answer.clear")}
         </button>
         <button
           type="button"
           onClick={() => onSubmit(canvasRef.current.toDataURL())}
           className={`${btnCls} ${activeTheme.button.primary} ${activeTheme.text.activeButton}`}
         >
-          Check
+          {t("study.answer.check")}
         </button>
       </div>
     </div>
@@ -69,12 +77,19 @@ function FreehandPad({ activeTheme, onSubmit, btnCls }) {
 }
 
 export default function AnswerInput({ mode, choices, activeTheme, onSubmit }) {
+  const { t } = useTranslation();
   const [text, setText] = useState("");
   const btnCls =
     "rounded-full font-semibold shadow-md active:scale-95 transition-all px-5 py-2 text-xs md:text-base";
 
   if (mode === "freehand")
-    return <FreehandPad activeTheme={activeTheme} onSubmit={onSubmit} btnCls={btnCls} />;
+    return (
+      <FreehandPad
+        activeTheme={activeTheme}
+        onSubmit={onSubmit}
+        btnCls={btnCls}
+      />
+    );
 
   if (mode === "text")
     return (
@@ -89,15 +104,22 @@ export default function AnswerInput({ mode, choices, activeTheme, onSubmit }) {
           autoFocus
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Type your answer"
-          aria-label="Your answer"
+          placeholder={t("study.answer.typePlaceholder")}
+          aria-label={t("study.answer.yours")}
           autoComplete="off"
           autoCapitalize="off"
           enterKeyHint="done"
-          className={`flex-1 min-w-0 rounded-xl px-3 py-2 text-base border ${activeTheme.border?.secondary || "border-gray-300"} ${activeTheme.background.canvas || ""} ${activeTheme.text.primary} focus:outline-none focus:ring-2 focus:ring-sky-500`}
+          className={`flex-1 min-w-0 rounded-xl px-3 py-2 text-base border ${
+            activeTheme.border?.secondary || "border-gray-300"
+          } ${activeTheme.background.canvas || ""} ${
+            activeTheme.text.primary
+          } focus:outline-none focus:ring-2 focus:ring-sky-500`}
         />
-        <button type="submit" className={`${btnCls} ${activeTheme.button.primary} ${activeTheme.text.activeButton}`}>
-          Check
+        <button
+          type="submit"
+          className={`${btnCls} ${activeTheme.button.primary} ${activeTheme.text.activeButton}`}
+        >
+          {t("study.answer.check")}
         </button>
       </form>
     );
@@ -110,7 +132,11 @@ export default function AnswerInput({ mode, choices, activeTheme, onSubmit }) {
           key={c}
           type="button"
           onClick={() => onSubmit(c)}
-          className={`rounded-xl px-3 py-2 text-sm md:text-base font-semibold border break-words ${activeTheme.border?.secondary || "border-gray-300"} ${activeTheme.text.primary} hover:shadow-md active:scale-[0.98] transition`}
+          className={`rounded-xl px-3 py-2 text-sm md:text-base font-semibold border break-words ${
+            activeTheme.border?.secondary || "border-gray-300"
+          } ${
+            activeTheme.text.primary
+          } hover:shadow-md active:scale-[0.98] transition`}
         >
           {c}
         </button>

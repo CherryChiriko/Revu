@@ -15,8 +15,10 @@ import { selectSettings } from "../../../slices/settingsSlice";
 import { selectUserProfile, completeTutorial } from "../../../slices/userSlice";
 import LoadingSpinner from "../../General/ui/LoadingSpinner";
 import StudyTutorial from "../../Tutorial/components/StudyTutorial";
+import { useTranslation } from "react-i18next";
 
 const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -106,7 +108,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
         <div className="relative p-2 md:p-3 min-w-0">
           <button
             onClick={exitSession}
-            aria-label="Exit session"
+            aria-label={t("study.exit")}
             className={`absolute left-3 md:left-4 top-1/2 -translate-y-1/2 group inline-flex items-center justify-center shrink-0 w-10 h-10 md:w-auto md:h-9 md:px-3 rounded-xl border transition-all ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas} active:scale-95`}
           >
             <FontAwesomeIcon
@@ -114,7 +116,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
               className="text-sm md:text-xs transition-transform group-hover:-translate-x-0.5"
             />
             <span className="hidden md:inline ml-2 text-sm font-semibold">
-              Back
+              {t("study.back")}
             </span>
           </button>
 
@@ -128,7 +130,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
               <p
                 className={`text-xs ${activeTheme.text.muted} truncate capitalize`}
               >
-                {mode} Session
+                {t(`study.modes.${mode}`, { defaultValue: mode })}
               </p>
             )}
             {progress && (
@@ -147,8 +149,8 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
         <button
           type="button"
           onClick={() => setShowTutorial(true)}
-          title="Show me around"
-          aria-label="Show me around"
+          title={t("study.showAround")}
+          aria-label={t("study.showAround")}
           className={`absolute right-3 md:right-4 top-1/2 -translate-y-1/2 group inline-flex items-center justify-center w-10 h-10 ${activeTheme.text.secondary}`}
         >
           <FontAwesomeIcon icon={faCircleQuestion} className="w-4 h-4" />
@@ -182,7 +184,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
       >
         <div className="max-w-screen-xl mx-auto h-full flex flex-col justify-center space-y-4 md:space-y-6">
           <SessionHeader title={activeDeck?.name || "Session"} />
-          <LoadingSpinner label="Loading cards…" />
+          <LoadingSpinner label={t("study.loadingCards")} />
         </div>
       </div>
     );
@@ -196,13 +198,13 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
         <h3
           className={`text-xl md:text-2xl font-semibold mb-3 ${activeTheme.text.primary}`}
         >
-          No cards available for this session.
+          {t("study.noCards")}
         </h3>
         <button
           onClick={() => navigate("/decks")}
           className={`flex items-center py-2 ${activeTheme.text.muted} hover:${activeTheme.text.primary} transition-colors duration-200`}
         >
-          Return to decks
+          {t("study.returnToDecks")}
         </button>
       </div>
     );

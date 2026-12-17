@@ -64,7 +64,9 @@ export default function TourModal({
         <div className="px-4 sm:px-6 pt-4 sm:pt-5 shrink-0">
           <div className="flex items-center justify-between mb-3">
             <span className={`text-sm ${activeTheme.text.secondary}`}>
-              {finished ? t("tour.allSet") : t("tour.stepOf", { step: step + 1, total: steps.length })}
+              {finished
+                ? t("tour.allSet")
+                : t("tour.stepOf", { step: step + 1, total: steps.length })}
             </span>
             {!finished && (
               <button
@@ -119,7 +121,7 @@ export default function TourModal({
                     id="tour-title"
                     className={`text-sm sm:text-base font-medium ${activeTheme.text.primary} truncate`}
                   >
-                    {current.title}
+                    {t(current.title)}
                   </h2>
                 </div>
 
@@ -148,7 +150,7 @@ export default function TourModal({
                   <p
                     className={`text-sm text-left leading-relaxed whitespace-pre-line w-full ${activeTheme.text.secondary}`}
                   >
-                    {current.body}
+                    {t(current.body)}
                   </p>
                 )}
               </div>
@@ -166,7 +168,7 @@ export default function TourModal({
               <p
                 className={`text-sm sm:text-[15px] ${activeTheme.text.secondary}`}
               >
-                {finishedContent?.body ?? "You're all set."}
+                {finishedContent?.body ?? t("tour.allSetBody")}
               </p>
             </div>
           )}

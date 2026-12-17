@@ -8,8 +8,13 @@ import {
   faLayerGroup,
   faTriangleExclamation,
 } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
+
+// sentinel option value; its label is translated
+const ADD_LANGUAGE = "Add new language...";
 
 const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
+  const { t } = useTranslation();
   if (logic.importMode === "existing") {
     return (
       <div className="space-y-5 sm:space-y-4">
@@ -18,10 +23,10 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
             className={`text-xl sm:text-2xl font-bold flex items-center gap-2 ${activeTheme.text.primary}`}
           >
             <FontAwesomeIcon icon={faEye} className="w-5 h-5" />
-            Step 3: Confirm import
+            {t("import.step4.confirmTitle")}
           </h2>
           <p className={`${activeTheme.text.secondary} text-sm mt-2`}>
-            Review what will be added before proceeding.
+            {t("import.step4.confirmBody")}
           </p>
         </div>
 
@@ -37,7 +42,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
               <p
                 className={`text-xs font-semibold uppercase tracking-wider ${activeTheme.text.muted}`}
               >
-                Target deck
+                {t("import.step4.target")}
               </p>
               <p
                 className={`font-semibold ${activeTheme.text.primary} truncate`}
@@ -45,8 +50,10 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
                 {logic.targetDeck?.name}
               </p>
               <p className={`text-xs ${activeTheme.text.muted}`}>
-                Mode {logic.targetDeck?.study_mode} ·{" "}
-                {logic.targetDeck?.cards_count ?? 0} cards currently
+                {t("import.step4.modeCount", {
+                  mode: logic.targetDeck?.study_mode,
+                  count: logic.targetDeck?.cards_count ?? 0,
+                })}
               </p>
             </div>
           </div>
@@ -54,7 +61,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
             <p
               className={`text-xs font-semibold uppercase tracking-wider ${activeTheme.text.muted}`}
             >
-              Cards to append
+              {t("import.step4.toAppend")}
             </p>
             <p
               className={`text-2xl font-extrabold mt-1 ${activeTheme.text.primary}`}
@@ -62,12 +69,12 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
               {logic.allCards.length}
             </p>
             <p className={`text-xs ${activeTheme.text.muted} mt-1`}>
-              from {logic.selectedFile?.name}
+              {t("import.step4.fromFile", { name: logic.selectedFile?.name })}
             </p>
           </div>
           <div className="px-4 sm:px-5 py-4">
             <p className={`text-xs ${activeTheme.text.muted}`}>
-              ✓ Existing cards and their study progress will not be affected.
+              ✓ {t("import.step4.safe")}
             </p>
           </div>
         </div>
@@ -88,11 +95,13 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
             className={`px-4 py-3.5 sm:py-2 rounded-lg font-semibold min-h-12 sm:min-h-0 text-base sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform`}
           >
             <FontAwesomeIcon icon={faArrowLeft} />
-            Back
+            {t("common.back")}
           </button>
           <button
             onClick={onNext}
-            disabled={logic.allCards.length === 0 || Boolean(logic.importLimitMessage)}
+            disabled={
+              logic.allCards.length === 0 || Boolean(logic.importLimitMessage)
+            }
             className={`px-4 py-3.5 sm:py-2 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed min-h-12 sm:min-h-0 text-base sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform
               bg-gradient-to-r ${activeTheme.gradients.from} ${activeTheme.gradients.to} text-white`}
           >
@@ -107,11 +116,11 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
   const getLanguageOptions = () => {
     switch (logic.selectedStudyType) {
       case 1:
-        return [...logic.existingLanguages, "Add new language..."];
+        return [...logic.existingLanguages, ADD_LANGUAGE];
       case 2:
         return ["Chinese", "Japanese"];
       default:
-        return ["Add new language..."];
+        return [ADD_LANGUAGE];
     }
   };
   const languageOptions = getLanguageOptions();
@@ -123,10 +132,10 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
           className={`text-xl sm:text-2xl font-bold flex items-center gap-2 ${activeTheme.text.primary}`}
         >
           <FontAwesomeIcon icon={faEye} className="w-5 h-5" />
-          Step 4: Finalize Deck
+          {t("import.step4.title")}
         </h2>
         <p className={`${activeTheme.text.secondary} text-sm mt-2`}>
-          Finalize and review your deck settings
+          {t("import.step4.body")}
         </p>
       </div>
 
@@ -150,7 +159,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
                 })
               }
               onBlur={logic.checkDeckNameExists}
-              placeholder="Enter deck name"
+              placeholder={t("import.deckNamePlaceholder")}
               className={`block w-full ${activeTheme.background.canvas} ${activeTheme.text.secondary} rounded-lg py-3 sm:py-2.5 px-3 focus:outline-none focus:ring-2 ${activeTheme.ring.input} text-base`}
               autoComplete="off"
               enterKeyHint="next"
@@ -188,7 +197,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
                       language: e.target.value,
                     })
                   }
-                  placeholder="Type a new language"
+                  placeholder={t("import.step4.newLanguage")}
                   className={`block w-full ${activeTheme.background.canvas} ${activeTheme.text.secondary} rounded-lg py-3 sm:py-2.5 px-3 focus:outline-none focus:ring-2 ${activeTheme.ring.input} text-base`}
                   autoComplete="off"
                 />
@@ -197,7 +206,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
                   onClick={() => logic.setIsAddingLanguage(false)}
                   className="absolute right-2 top-1/2 -translate-y-1/2 text-sm sm:text-xs text-blue-500 hover:underline px-2 py-1"
                 >
-                  Cancel
+                  {t("common.cancel")}
                 </button>
               </div>
             ) : (
@@ -207,8 +216,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
                   value={logic.deckSettings.language || ""}
                   onChange={(e) => {
                     const val = e.target.value;
-                    if (val === "Add new language...")
-                      logic.setIsAddingLanguage(true);
+                    if (val === ADD_LANGUAGE) logic.setIsAddingLanguage(true);
                     else
                       logic.setDeckSettings({
                         ...logic.deckSettings,
@@ -218,11 +226,13 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
                   className={`block w-full ${activeTheme.background.canvas} ${activeTheme.text.secondary} rounded-lg py-3 sm:py-2.5 px-3 focus:outline-none focus:ring-2 ${activeTheme.ring.input} text-base appearance-none`}
                 >
                   <option value="" disabled>
-                    Select a language
+                    {t("deckMeta.selectLanguage")}
                   </option>
                   {languageOptions.map((lang) => (
                     <option key={lang} value={lang}>
-                      {lang}
+                      {lang === ADD_LANGUAGE
+                        ? t("import.step4.addLanguage")
+                        : lang}
                     </option>
                   ))}
                 </select>
@@ -236,7 +246,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
             htmlFor="deck-description"
             className={`block ${activeTheme.text.primary} text-sm font-medium`}
           >
-            Description
+            {t("deckMeta.description")}
           </label>
           <textarea
             id="deck-description"
@@ -247,7 +257,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
                 description: e.target.value,
               })
             }
-            placeholder="Describe your deck"
+            placeholder={t("import.step4.descriptionPlaceholder")}
             rows={3}
             className={`block w-full ${activeTheme.background.canvas} ${activeTheme.text.secondary} rounded-lg py-3 sm:py-2.5 px-3 focus:outline-none focus:ring-2 ${activeTheme.ring.input} text-base resize-none`}
           />
@@ -258,7 +268,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
             htmlFor="deck-tags"
             className={`block ${activeTheme.text.primary} text-sm font-medium`}
           >
-            Tags
+            {t("import.tags")}
           </label>
           <input
             id="deck-tags"
@@ -294,7 +304,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
                 tags: uniqueTags.join(", "),
               });
             }}
-            placeholder="Enter tags separated by comma"
+            placeholder={t("import.step4.tagsPlaceholder")}
             className={`block w-full ${activeTheme.background.canvas} ${activeTheme.text.secondary} rounded-lg py-3 sm:py-2.5 px-3 focus:outline-none focus:ring-2 ${activeTheme.ring.input} text-base`}
             autoComplete="off"
             enterKeyHint="done"
@@ -305,11 +315,18 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
           className={`rounded-lg p-4 border ${activeTheme.border.card} ${activeTheme.background.canvas}`}
         >
           <h4 className={`font-semibold mb-3 ${activeTheme.text.primary}`}>
-            Import Summary
+            {t("import.step4.summary")}
           </h4>
           <div className={`text-sm ${activeTheme.text.secondary} space-y-1`}>
-            <p>• File: {logic.selectedFile?.name}</p>
-            <p>• Cards to import: {logic.allCards.length}</p>
+            <p>
+              • {t("import.step4.file", { name: logic.selectedFile?.name })}
+            </p>
+            <p>
+              •{" "}
+              {t("import.step4.cardsToImport", {
+                count: logic.allCards.length,
+              })}
+            </p>
           </div>
         </div>
 
@@ -329,7 +346,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
             className={`px-4 py-3.5 sm:py-2 rounded-lg font-semibold min-h-12 sm:min-h-0 text-base sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform`}
           >
             <FontAwesomeIcon icon={faArrowLeft} />
-            Back : Map Columns
+            {t("import.backToMap")}
           </button>
           <button
             onClick={onNext}
@@ -341,7 +358,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
             }
             className={`px-4 py-3.5 sm:py-2 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed min-h-12 sm:min-h-0 text-base sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform`}
           >
-            Confirm and continue
+            {t("import.step4.confirm")}
             <FontAwesomeIcon icon={faArrowRight} />
           </button>
         </div>

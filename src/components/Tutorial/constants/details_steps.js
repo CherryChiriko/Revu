@@ -14,28 +14,25 @@ export const DECK_DETAILS_TOUR_STEPS = [
   {
     target: "filter",
     icon: faSort,
-    title: "Filter by status",
-    body: `Quickly view your deck performance metrics by filtering flashcards based on their study schedules.
-    The numbers displayed refer only to the currently loaded cards.`,
+    title: "tour.details.s0.title",
+    body: "tour.details.s0.body",
   },
   {
     target: "help",
     icon: faCircleQuestion,
-    title: "Help",
-    body: `Click to see this tutorial again.`,
+    title: "tour.details.s1.title",
+    body: "tour.details.s1.body",
   },
   {
     target: "add",
     icon: faPlus,
-    title: "Grow your deck",
-    body: `Ready to expand? 
-    Click the add button to instantly add a new flashcard to this collection.`,
+    title: "tour.details.s2.title",
+    body: "tour.details.s2.body",
   },
   {
     target: "card",
     icon: faAddressCard,
-    title: "Manage your cards",
-    body: `Click any card tile to open its inspection panel. 
-    From there, you can view learning progress metrics, edit front/back contents, or delete the item.`,
+    title: "tour.details.s3.title",
+    body: "tour.details.s3.body",
   },
 ];

@@ -25,7 +25,8 @@
       "sunday": "Sunday",
       "deckView": "Default deck view",
       "largeCard": "Large card",
-      "compactList": "Compact list"
+      "compactList": "Compact list",
+      "systemLanguage": "System"
     },
     "account": {
       "title": "Account",
@@ -117,7 +118,8 @@
     "cancel": "Cancel",
     "confirm": "Confirm",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "back": "Back"
   },
   "tour": {
     "close": "Close tour",
@@ -128,7 +130,133 @@
     "allSet": "All set",
     "stepOf": "Step {{step}} of {{total}}",
     "skip": "Skip",
-    "getStarted": "Get started"
+    "getStarted": "Get started",
+    "study": {
+      "s0": {
+        "title": "How to study",
+        "body": "Welcome to your study session!\n\nYou'll see one card at a time. Read the prompt, recall the answer, then flip or reveal it to check yourself.\n\nAfter each card, rate how well you remembered it. The better your rating, the longer before you'll see it again — so you spend time on what actually needs practice."
+      },
+      "s1": {
+        "title": "Standard cards",
+        "body": "Standard cards display the word you want to learn on the front and a translation or answer on the back.\n\nAfter flipping, you'll rate how well you remembered it. Your self-assessment will allow the algorithm to calculate the optimal review schedule."
+      },
+      "s2": {
+        "title": "Character cards",
+        "body": "Designed specifically for Chinese, character cards guide you through a specialized three-step learning process:\n\n1. Animation: Visualize the character being drawn.\n2. Outline: Trace it yourself following the proper stroke order.\n3. Draw: Write it entirely from memory.\n\nIf you struggle, a hint will appear. Your rating is automatically calculated based on your precision!"
+      },
+      "s3": {
+        "title": "Help",
+        "body": "Click on the ? icon to see this tutorial again."
+      }
+    },
+    "onboarding": {
+      "s0": {
+        "title": "Welcome to Revu",
+        "body": "Revu is a flashcard app that uses a scientifically optimized system to supercharge your memory.\n\nInstead of cramming, you will review cards at the exact moment you're about to forget them — making your study sessions incredibly fast and highly effective."
+      },
+      "s1": {
+        "title": "Standard cards",
+        "body": "Standard cards display the word you want to learn on the front and a translation or answer on the back.\n\nAfter flipping, you'll rate how well you remembered it. Your self-assessment will allow the algorithm to calculate the optimal review schedule."
+      },
+      "s2": {
+        "title": "Character cards",
+        "body": "Designed specifically for Chinese, character cards guide you through a specialized three-step learning process:\n\n1. Animation: Visualize the character being drawn.\n2. Outline: Trace it yourself following the proper stroke order.\n3. Draw: Write it entirely from memory.\n\nIf you struggle, a hint will appear. Your rating is automatically calculated based on your precision!"
+      },
+      "s3": {
+        "title": "Decks",
+        "body": "Organize your study material by grouping related cards together into custom decks.\n\nYou can build a deck from scratch, from an existing one or seamlessly import an Excel or CSV file."
+      },
+      "s4": {
+        "title": "Card stages",
+        "body": "As your memory deepens, cards advance across three core proficiency milestones: Familiar, Solid, and Mastered.\n\nYour daily dashboard splits cards into actionable queues:\n• 'New' cards are waiting to be introduced in Learn Mode.\n• 'Due' cards have reached their review interval and are ready to test.\n• 'Waiting' cards don't need attention yet."
+      },
+      "s5": {
+        "title": "Streaks",
+        "body": "Keep your momentum high by tracking consistency.\n\nTailor daily requirements in your Settings panel to match your target goals."
+      },
+      "s6": {
+        "title": "You're ready to go",
+        "body": "Create your first deck, add your first cards and launch your first session whenever you feel ready."
+      }
+    },
+    "decks": {
+      "s0": {
+        "title": "Search & filter",
+        "body": "Use the search bar to quickly find a deck by name.\nThe language dropdown next to it narrows your list down to decks in a specific language."
+      },
+      "s1": {
+        "title": "Sorting",
+        "body": "The sort menu reorders your decks by last studied, name, or card count — ascending or descending.\n\"Last Studied\" is the default, keeping the decks you're actively working on near the top."
+      },
+      "s2": {
+        "title": "Grid & list view",
+        "body": "Toggle between two layouts:\n- Grid view — larger cards with more detail, great for browsing.\n- List view — a compact, information-dense layout, better when you have many decks.\nYou can change the default view in the Settings."
+      },
+      "s3": {
+        "title": "Import",
+        "body": "Build a deck from a CSV or Excel file. You can create a new deck from the import, or add cards to an existing one.\nYou will be guided step by step."
+      },
+      "s4": {
+        "title": "Quick Create",
+        "body": "Prefer to start fresh? Create an empty deck and add cards later.\nOr you can clone an existing deck — copy it as-is or build a variant (several options are proposed)."
+      },
+      "s5": {
+        "title": "Help",
+        "body": "Click to see this tutorial again."
+      },
+      "s6": {
+        "title": "Your deck",
+        "body": "Click any deck card to open it and manage its cards. Click on \"Learn\" or \"Study\" to either learn or review cards."
+      }
+    },
+    "details": {
+      "s0": {
+        "title": "Filter by status",
+        "body": "Quickly view your deck performance metrics by filtering flashcards based on their study schedules.\nThe numbers displayed refer only to the currently loaded cards."
+      },
+      "s1": {
+        "title": "Help",
+        "body": "Click to see this tutorial again."
+      },
+      "s2": {
+        "title": "Grow your deck",
+        "body": "Ready to expand?\nClick the add button to instantly add a new flashcard to this collection."
+      },
+      "s3": {
+        "title": "Manage your cards",
+        "body": "Click any card tile to open its inspection panel.\nFrom there, you can view learning progress metrics, edit front/back contents, or delete the item."
+      }
+    },
+    "dashboard": {
+      "s0": {
+        "title": "XP bar",
+        "body": "Fills as you complete sessions — a running total across all decks, not tied to any one deck.\nWant to change your daily streak requirement? Head to Settings."
+      },
+      "s1": {
+        "title": "Help",
+        "body": "Click to see this tutorial again."
+      },
+      "s2": {
+        "title": "Your stats at a glance",
+        "body": "These four cards track your daily study health:\n- Current Streak : consecutive days you've met your study goal.\n- Cards Due : cards ready to review right now.\n- Mastered : cards at the highest proficiency stage.\n- Decks : how many decks you have."
+      },
+      "s3": {
+        "title": "Deck view",
+        "body": "A selection of your decks — not the full list, just quick access to what you're actively studying.\nClick on a deck to see what cards are inside, choose \"Learn\" or \"Review\" to jump into a session, or use \"Browse decks\" for the full deck view."
+      },
+      "s4": {
+        "title": "Activity heatmap",
+        "body": "The squares change color depending on your daily activity. It's a quick way to spot gaps in your routine and stay accountable to your streak."
+      }
+    },
+    "allSetBody": "You're all set.",
+    "onboardingDone": "Tutorial closed. Time to build your first deck.",
+    "demo": {
+      "animation": "Watching stroke animation order…",
+      "outline": "Trace the character over the outline.",
+      "draw": "Draw the character on the canvas.",
+      "done": "Great job! Resetting…"
+    }
   },
   "plans": {
     "importLimitMessage_one": "Free imports are limited to {{limit, number}} cards per month. You have {{count, number}} remaining this month.",
@@ -488,5 +616,332 @@
     "newDeckHint": "Create an empty deck",
     "fromDeck": "Create from deck",
     "fromDeckHint": "Clone an existing deck"
+  },
+  "study": {
+    "answer": {
+      "drawLabel": "Draw or write your answer",
+      "clear": "Clear",
+      "check": "Check",
+      "typePlaceholder": "Type your answer",
+      "yours": "Your answer",
+      "handwritten": "Your handwritten answer",
+      "blank": "(blank)"
+    },
+    "playAudio": "Play audio",
+    "question": "Question",
+    "answerLabel": "Answer",
+    "showAnswer": "Show Answer",
+    "revealAnswer": "Reveal Answer",
+    "next": "Next",
+    "writingCanvas": "Character writing canvas",
+    "rating": {
+      "again": "Again",
+      "hard": "Hard",
+      "good": "Good",
+      "easy": "Easy"
+    },
+    "complete": {
+      "title": "Session Complete!",
+      "learned_one": "You learned <b>{{count}}</b> word today.",
+      "learned_other": "You learned <b>{{count}}</b> words today.",
+      "learnMore": "Learn More",
+      "limitTitle": "Daily Limit Reached",
+      "limitDescription": "You've used your free Character Practice session for today. Upgrade to Pro for unlimited sessions and larger practice batches."
+    },
+    "loadingCards": "Loading cards…",
+    "loadingDeck": "Loading cards for \"{{name}}\"…",
+    "exit": "Exit session",
+    "back": "Back",
+    "showAround": "Show me around",
+    "modes": {
+      "learn": "Learn session",
+      "review": "Review session",
+      "weak": "Weak cards session",
+      "freehand": "Freehand session",
+      "text": "Typing session",
+      "quiz": "Quiz session"
+    },
+    "noCards": "No cards available for this session.",
+    "returnToDecks": "Return to decks",
+    "empty": {
+      "title": "Your collection is empty",
+      "body": "Create your very first deck of study flashcards to kickstart your daily learning streak!",
+      "cta": "Create First Deck"
+    },
+    "noActiveDeck": "No active deck selected.",
+    "loadError": "Error: Could not load cards.",
+    "caughtUp": {
+      "title": "All caught up!",
+      "body": "\"{{name}}\" has no new or due cards."
+    }
+  },
+  "cardInfo": {
+    "front": "Front",
+    "back": "Back / Meaning",
+    "noDefinition": "No definition provided.",
+    "reading": "Reading",
+    "recall": "Recall score",
+    "completeness": "Completeness",
+    "strength": {
+      "new": "New card",
+      "challenging": "Challenging",
+      "gettingThere": "Getting there",
+      "good": "Good",
+      "excellent": "Excellent"
+    }
+  },
+  "cardEdit": {
+    "frontPlaceholderC": "Chinese character(s)",
+    "frontPlaceholder": "Word or phrase",
+    "needsCJK": "Front must contain at least one Chinese character.",
+    "backPlaceholder": "Meaning or translation",
+    "quizOptions": "Quiz options (optional)",
+    "quizOptionsHint": "Wrong answers for quiz mode, comma-separated. Leave blank to use similar words from the deck.",
+    "quizOptionsPlaceholder": "e.g. to drink, to sleep, to walk",
+    "reading": "Reading (Pinyin)",
+    "readingHint": "Changing the character will regenerate tones and stroke colours automatically.",
+    "readingPlaceholder": "e.g. nǐ hǎo  (auto-generated if blank)",
+    "empty": "Front and back cannot be empty.",
+    "saveFailed": "Could not save. Please try again."
+  },
+  "cardDetails": {
+    "title": "Card Details",
+    "deleting": "Deleting…",
+    "resetting": "Resetting…",
+    "updating": "Updating…",
+    "reactivate": "Reactivate",
+    "suspend": "Suspend",
+    "dangerZone": "Danger Zone",
+    "resetProgress": "Reset Progress",
+    "deleteCard": "Delete Card",
+    "deleteTitle": "Delete Card Permanently?",
+    "resetTitle": "Reset Spaced Repetition?",
+    "deleteBody": "This completely removes the card and its review history from this deck. This action cannot be reversed.",
+    "resetBody": "This clears the card's schedule, intervals and history, and makes it a new card again.",
+    "suspendFailed": "Could not update suspension status."
+  },
+  "studyMode": {
+    "A": "Standard",
+    "C": "Character"
+  },
+  "errors": {
+    "notAuthenticated": "Not signed in.",
+    "generic": "Something went wrong."
+  },
+  "addCard": {
+    "title": "Add a card",
+    "subtitleC": "Character, meaning and optional pinyin.",
+    "subtitle": "Front and back for your new flashcard.",
+    "character": "Character",
+    "characterPlaceholder": "e.g. 你好",
+    "needsCJK": "This field must contain at least one Chinese character.",
+    "meaning": "Meaning",
+    "readingPlaceholder": "e.g. nǐ hǎo",
+    "autoReading": "Auto-generated if left blank.",
+    "audio": "Audio",
+    "autoAudio": "Auto-generated from the front if left blank.",
+    "submit": "Add card",
+    "notAudio": "Please choose an audio file.",
+    "audioTooBig": "Audio file must be under 2 MB.",
+    "demo": "Demo mode does not save new cards."
+  },
+  "deckMeta": {
+    "name": "Deck Name",
+    "namePlaceholder": "Deck name…",
+    "language": "Language",
+    "selectLanguage": "Select language",
+    "languagePlaceholder": "e.g. Japanese, Spanish…",
+    "description": "Description",
+    "descriptionPlaceholder": "Brief description…",
+    "tags": "Tags (Press Enter)",
+    "removeTag": "Remove tag {{tag}}",
+    "addTags": "Add tags…",
+    "cover": "Cover",
+    "coverPlaceholder": "Paste an emoji",
+    "coverLocked": "Upgrade to Pro for custom covers",
+    "coverLabel": "Deck cover emoji",
+    "cantPublish": "Imported from the marketplace, can't be published",
+    "publish": "Publish to marketplace (free)"
+  },
+  "deckDetails": {
+    "title": "Deck details",
+    "mode": "<b>{{mode}}</b> mode",
+    "noCards": "No cards yet. Add your first one above.",
+    "noMatches": "No matching cards found.",
+    "loadMore": "Load more",
+    "cancelSelection": "Cancel selection",
+    "selectCards": "Select cards",
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "reset": "Reset",
+    "bulkResetTitle_one": "Reset {{count}} card?",
+    "bulkResetTitle_other": "Reset {{count}} cards?",
+    "bulkDeleteTitle_one": "Delete {{count}} card?",
+    "bulkDeleteTitle_other": "Delete {{count}} cards?",
+    "bulkResetBody": "This clears all progress on the selected cards and returns them to New.",
+    "bulkDeleteBody": "This permanently removes the selected cards and their progress. This can't be undone.",
+    "bulkResetFailed": "Could not reset the selected cards.",
+    "bulkDeleteFailed": "Could not delete the selected cards."
+  },
+  "import": {
+    "title": "Import Deck",
+    "subtitle": "Import flashcards from CSV/Excel files",
+    "addingTo": "Adding cards to \"{{name}}\"",
+    "creating": "Creating…",
+    "createDeck": "Create deck",
+    "deckName": "Deck name",
+    "deckNamePlaceholder": "Enter deck name",
+    "languagePlaceholder": "Enter target language",
+    "cardType": "Card type",
+    "descriptionPlaceholder": "Optional description…",
+    "tags": "Tags",
+    "back": "Back",
+    "mode": "Mode",
+    "chooseDeck": "Choose a deck…",
+    "nextUpload": "Next: Upload File",
+    "nextMap": "Next: Map Columns",
+    "nextFinalize": "Next: Finalize Deck",
+    "backToType": "Back: Choose Type",
+    "backToMap": "Back: Map Columns",
+    "convert": {
+      "title": "Assign fields",
+      "body": "Choose what should be the front and back of the new cards.",
+      "mustDiffer": "The front and back fields must be different."
+    },
+    "toC": {
+      "fields": "The <b>front</b> of each card will become the Chinese character and the <b>back</b> will become the meaning.",
+      "pinyin": "Pinyin will be generated automatically.",
+      "skipped": "Cards whose front doesn't contain a valid character will be skipped."
+    },
+    "missed": {
+      "limit": "Card limit",
+      "body_one": "Selects your {{count}} card with the lowest score, the one the model considers hardest.",
+      "body_other": "Selects your {{count}} cards with the lowest score, the ones the model considers hardest."
+    },
+    "copy": {
+      "original": "Original deck",
+      "type": "Copy type",
+      "newName": "New deck name",
+      "namePlaceholder": "Enter a name…",
+      "convertingTo": "Converting to <b>{{mode}}</b> mode",
+      "done": "Deck cloned!",
+      "another": "Clone another"
+    },
+    "types": {
+      "simple": "Copy deck",
+      "simpleDesc": "Make an exact copy of this deck.",
+      "swap": "Swap front & back",
+      "swapDesc": "Reverse recall direction.",
+      "merge": "Normal + reversed",
+      "mergeDesc": "Both language directions in one deck.",
+      "convert": "Convert card type",
+      "convertDesc": "Switch between standard and character cards."
+    },
+    "suffix": {
+      "copy": "{{name}} (Copy)",
+      "reversed": "{{name}} (Reversed)",
+      "converted": "{{name}} (Converted)",
+      "both": "{{name}} (Both directions)"
+    },
+    "fields": {
+      "frontWord": "Front (Word)",
+      "backMeaning": "Back (Meaning)",
+      "reading": "Reading (Pinyin/Kana)"
+    },
+    "errors": {
+      "emptyExcel": "Excel file is empty.",
+      "parseExcel": "Error parsing Excel file.",
+      "fileType": "Invalid file type. Please upload a CSV or Excel file.",
+      "nameTaken": "Deck name already in use.",
+      "cjkSkipped_one": "{{count}} row was skipped: no valid CJK character found in the Character column.",
+      "cjkSkipped_other": "{{count}} rows were skipped: no valid CJK character found in the Character column.",
+      "server": "Server unresponsive. Card insert aborted.",
+      "progress": "Cards were saved but their progress could not be created.",
+      "noCards": "No cards found in this deck.",
+      "noValidCards": "No valid cards to clone with the selected options."
+    },
+    "final": {
+      "processing": "Processing import…",
+      "writing": "Writing card records",
+      "failed": "Import failed",
+      "goBack": "Go back to previous view",
+      "complete": "Import complete!",
+      "processed_one": "Successfully processed <b>{{count}}</b> card.",
+      "processed_other": "Successfully processed <b>{{count}}</b> cards.",
+      "toDecks": "Go to my decks"
+    },
+    "step0": {
+      "title": "Import mode",
+      "body": "Choose whether to create a new deck or add cards to an existing one.",
+      "new": "New deck",
+      "newDesc": "Create a new deck and populate it from your file.",
+      "existing": "Add to existing deck",
+      "existingDesc": "The cards you import will be added to an existing deck without modifying what you already have.",
+      "appendInfo_one": "Cards will be appended to <b>{{name}}</b> (Mode {{mode}} · {{count}} card currently). New cards will use the same card format as this deck.",
+      "appendInfo_other": "Cards will be appended to <b>{{name}}</b> (Mode {{mode}} · {{count}} cards currently). New cards will use the same card format as this deck."
+    },
+    "step1": {
+      "title": "Step 1: Choose your flashcard type",
+      "body": "Select the flashcard structure that matches your learning content",
+      "standardDesc": "Basic flashcards with front and back",
+      "chinese": "Chinese writing",
+      "chineseDesc": "Flashcards with Chinese characters and pinyin"
+    },
+    "step2": {
+      "title": "Step 2: Upload your file",
+      "body": "Select a CSV or Excel file containing your flashcard data",
+      "drop": "Drop to upload!",
+      "ready": "File ready",
+      "upload": "Upload your file",
+      "dragHint": "Drag and drop your CSV/Excel here or use the button below",
+      "browse": "Browse files",
+      "headers": "My file has headers (column names)",
+      "template": "Download template",
+      "format": "Expected format:"
+    },
+    "format": {
+      "front": "The word to learn",
+      "back": "The definition or translation",
+      "character": "The character to learn",
+      "readingLabel": "(optional) Reading",
+      "reading": "Pronunciation (pinyin)"
+    },
+    "step3": {
+      "title": "Step 3: Map columns",
+      "body": "Assign a column from your file to each flashcard field",
+      "swap": "Swap front & back",
+      "hint": "Match each field to a column from your uploaded file.",
+      "column": "Column {{n}}",
+      "columnSample": "{{label}} (e.g. \"{{sample}}\")",
+      "noCJK": "The front column you selected does not contain any valid characters.",
+      "noCJKHint": "Double-check your column mapping, or make sure your file actually contains Chinese characters.",
+      "preview": "Preview · First 3 cards"
+    },
+    "step4": {
+      "confirmTitle": "Step 3: Confirm import",
+      "confirmBody": "Review what will be added before proceeding.",
+      "target": "Target deck",
+      "modeCount_one": "Mode {{mode}} · {{count}} card currently",
+      "modeCount_other": "Mode {{mode}} · {{count}} cards currently",
+      "toAppend": "Cards to append",
+      "fromFile": "from {{name}}",
+      "safe": "Existing cards and their study progress will not be affected.",
+      "title": "Step 4: Finalize deck",
+      "body": "Finalize and review your deck settings",
+      "newLanguage": "Type a new language",
+      "addLanguage": "Add new language…",
+      "descriptionPlaceholder": "Describe your deck",
+      "tagsPlaceholder": "Enter tags separated by commas",
+      "summary": "Import summary",
+      "file": "File: {{name}}",
+      "cardsToImport": "Cards to import: {{count}}",
+      "confirm": "Confirm and continue"
+    },
+    "quick": {
+      "new": "New Deck",
+      "fromDeck": "Create from deck",
+      "newDesc": "Create an empty deck and add cards later.",
+      "fromDeckDesc": "Select a deck and configure your copy options."
+    }
   }
 }

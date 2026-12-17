@@ -5,21 +5,22 @@ import {
   faLayerGroup,
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation, Trans } from "react-i18next";
 
 const Step0 = ({ activeTheme, logic, onSelectNew, onSelectExisting }) => {
+  const { t } = useTranslation();
   const MODES = [
     {
       id: "new",
       icon: faSquarePlus,
-      title: "New deck",
-      description: "Create a new deck and populate it from your file.",
+      title: t("import.step0.new"),
+      description: t("import.step0.newDesc"),
     },
     {
       id: "existing",
       icon: faLayerGroup,
-      title: "Add to existing deck",
-      description:
-        "The cards you import will be added to an existing deck without modifying what you already have.",
+      title: t("import.step0.existing"),
+      description: t("import.step0.existingDesc"),
     },
   ];
 
@@ -34,10 +35,10 @@ const Step0 = ({ activeTheme, logic, onSelectNew, onSelectExisting }) => {
           className={`text-xl sm:text-2xl font-bold flex items-center gap-2 ${activeTheme.text.primary}`}
         >
           <FontAwesomeIcon icon={faLayerGroup} className="w-5 h-5" />
-          Import mode
+          {t("import.step0.title")}
         </h2>
         <p className={`${activeTheme.text.secondary} text-sm mt-2`}>
-          Choose whether to create a new deck or add cards to an existing one.
+          {t("import.step0.body")}
         </p>
       </div>
 
@@ -101,7 +102,7 @@ const Step0 = ({ activeTheme, logic, onSelectNew, onSelectExisting }) => {
     ${activeTheme.border.secondary} ${activeTheme.ring}`}
             >
               <option value="" disabled>
-                Choose a deck…
+                {t("import.chooseDeck")}
               </option>
               {logic.allDecks.map((d) => (
                 <option key={d.deck_id} value={d.deck_id}>
@@ -112,13 +113,21 @@ const Step0 = ({ activeTheme, logic, onSelectNew, onSelectExisting }) => {
           </div>
           {logic.targetDeck && (
             <p className={`text-xs ${activeTheme.text.muted}`}>
-              Cards will be appended to{" "}
-              <span className={`font-semibold ${activeTheme.text.primary}`}>
-                {logic.targetDeck.name}
-              </span>{" "}
-              (Mode {logic.targetDeck.study_mode} ·{" "}
-              {logic.targetDeck.cards_count ?? 0} cards currently). New cards
-              will use the same card format as this deck.
+              <Trans
+                i18nKey="import.step0.appendInfo"
+                values={{
+                  name: logic.targetDeck.name,
+                  mode: logic.targetDeck.study_mode,
+                  count: logic.targetDeck.cards_count ?? 0,
+                }}
+                components={{
+                  b: (
+                    <span
+                      className={`font-semibold ${activeTheme.text.primary}`}
+                    />
+                  ),
+                }}
+              />
             </p>
           )}
         </div>
@@ -134,7 +143,7 @@ const Step0 = ({ activeTheme, logic, onSelectNew, onSelectExisting }) => {
           disabled={isNextDisabled}
           className={`px-4 py-3.5 sm:py-2 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed min-h-12 sm:min-h-0 text-base sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform`}
         >
-          Next: Upload File
+          {t("import.nextUpload")}
           <FontAwesomeIcon icon={faArrowRight} />
         </button>
       </div>

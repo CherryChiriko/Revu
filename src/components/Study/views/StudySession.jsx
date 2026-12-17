@@ -9,8 +9,10 @@ import { selectUserProfile } from "../../../slices/userSlice";
 import useStudySession from "../hooks/useStudySession";
 import SessionMode from "./SessionMode";
 import LoadingSpinner from "../../General/ui/LoadingSpinner";
+import { useTranslation } from "react-i18next";
 
 const StudySession = () => {
+  const { t } = useTranslation();
   const renderCount = React.useRef(0);
   renderCount.current++;
   const navigate = useNavigate();
@@ -48,13 +50,12 @@ const StudySession = () => {
             <h2
               className={`text-xl md:text-2xl font-bold tracking-tight ${activeTheme.text.primary}`}
             >
-              Your collection is empty
+              {t("study.empty.title")}
             </h2>
             <p
               className={`text-sm max-w-xs mx-auto ${activeTheme.text.secondary}`}
             >
-              Create your very first deck of study flashcards to kickstart your
-              daily learning streak!
+              {t("study.empty.body")}
             </p>
           </div>
 
@@ -62,7 +63,7 @@ const StudySession = () => {
             onClick={() => navigate("/decks?action=create")}
             className="inline-flex items-center justify-center px-5 py-3 md:py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-md hover:shadow-lg transform active:scale-95 transition-all duration-200"
           >
-            Create First Deck
+            {t("study.empty.cta")}
           </button>
         </div>
       </div>
@@ -77,13 +78,13 @@ const StudySession = () => {
         <p
           className={`${activeTheme.text.primary} text-lg md:text-xl mb-4 text-center`}
         >
-          No active deck selected.
+          {t("study.noActiveDeck")}
         </p>
         <button
           onClick={() => navigate("/decks")}
           className={`flex items-center px-4 py-3 md:py-2 border rounded-lg ${activeTheme.text.muted} hover:${activeTheme.text.primary} transition-colors duration-200`}
         >
-          Return to Decks
+          {t("study.returnToDecks")}
         </button>
       </div>
     );
@@ -94,7 +95,9 @@ const StudySession = () => {
       <div
         className={`h-[100dvh] flex items-center justify-center px-4 ${activeTheme.background.app}`}
       >
-        <LoadingSpinner label={`Loading cards for "${activeDeck.name}"...`} />
+        <LoadingSpinner
+          label={t("study.loadingDeck", { name: activeDeck.name })}
+        />
       </div>
     );
   }
@@ -107,7 +110,7 @@ const StudySession = () => {
         <p
           className={`${activeTheme.text.primary} text-lg md:text-xl text-center`}
         >
-          Error: Could not load cards.
+          {t("study.loadError")}
         </p>
       </div>
     );
@@ -139,18 +142,18 @@ const StudySession = () => {
         <p
           className={`${activeTheme.text.primary} text-xl md:text-2xl font-bold`}
         >
-          All caught up!
+          {t("study.caughtUp.title")}
         </p>
         <p
           className={`${activeTheme.text.secondary} text-lg md:text-xl mt-2 mb-4`}
         >
-          "{activeDeck.name}" has no new or due cards.
+          {t("study.caughtUp.body", { name: activeDeck.name })}
         </p>
         <button
           onClick={() => navigate("/decks")}
           className={`flex items-center py-2 ${activeTheme.text.muted} hover:${activeTheme.text.primary} transition-colors duration-200`}
         >
-          Return to Decks
+          {t("study.returnToDecks")}
         </button>
       </div>
     );

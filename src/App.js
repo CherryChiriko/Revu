@@ -51,6 +51,7 @@ import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 
 import { useBackButton } from "./hooks/useBackButton";
 import { useTranslation } from "react-i18next";
+import { systemLanguage } from "./i18n";
 
 // ─── Stable route tree ────────────────────────────────────────────────────────
 const AppRoutes = ({
@@ -101,7 +102,7 @@ function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   useBackButton();
 
@@ -118,6 +119,13 @@ function App() {
       dispatch(setTheme("dark"));
     }
   }, [profile, isPro, allThemes, currentThemeName, dispatch]);
+
+  // Saved language follows the account; null = keep the system language (detected in i18n.js).
+  useEffect(() => {
+    if (!profile) return;
+    const lang = profile.language ?? systemLanguage();
+    if (lang !== i18n.resolvedLanguage) i18n.changeLanguage(lang);
+  }, [profile, i18n]);
 
   const { session, loading: authLoading } = useAuthContext();
   const demoMode = isDemoSession(session);

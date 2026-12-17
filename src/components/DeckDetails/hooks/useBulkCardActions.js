@@ -5,6 +5,7 @@ import { supabase } from "../../../utils/supabaseClient";
 import { getTodayISO, getUserTimezone } from "../../../utils/dateHelper";
 import { fetchDeckCounts } from "../../../slices/deckSlice";
 import { fetchDailyActivity } from "../../../slices/activitySlice";
+import { useTranslation } from "react-i18next";
 
 export const useBulkCardActions = ({
   deckId,
@@ -12,6 +13,7 @@ export const useBulkCardActions = ({
   studyMode,
   progressTable,
 }) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState(null);
@@ -116,7 +118,7 @@ export const useBulkCardActions = ({
       }
     } catch (err) {
       console.error("Bulk reset failed:", err);
-      setError("Could not reset the selected cards.");
+      setError(t("deckDetails.bulkResetFailed"));
     } finally {
       setIsProcessing(false);
     }
@@ -150,7 +152,7 @@ export const useBulkCardActions = ({
       }
     } catch (err) {
       console.error("Bulk delete failed:", err);
-      setError("Could not delete the selected cards.");
+      setError(t("deckDetails.bulkDeleteFailed"));
     } finally {
       setIsProcessing(false);
     }

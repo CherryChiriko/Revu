@@ -3,8 +3,15 @@ import { supabase } from "../../../utils/supabaseClient";
 import { TABLES, PROGRESS } from "../../../utils/constants";
 import { generateReading } from "../../Import/hooks/generateReading";
 import { isDemoModeEnabled, isDemoUserId } from "../../../utils/demoMode";
+import { useTranslation } from "react-i18next";
 
-const INITIAL_FIELDS = { front: "", back: "", reading: "", audioUrl: "", audioFile: null };
+const INITIAL_FIELDS = {
+  front: "",
+  back: "",
+  reading: "",
+  audioUrl: "",
+  audioFile: null,
+};
 const MAX_AUDIO_BYTES = 2 * 1024 * 1024;
 
 export const useAddCard = ({
@@ -15,6 +22,7 @@ export const useAddCard = ({
   onClose,
   language,
 }) => {
+  const { t } = useTranslation();
   const [fields, setFields] = useState(INITIAL_FIELDS);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null);
@@ -37,35 +45,41 @@ export const useAddCard = ({
 
     try {
       if (isDemoModeEnabled()) {
-        throw new Error("Demo mode does not save new cards.");
+        throw new Error(t("addCard.demo"));
       }
 
       const {
         data: { user },
         error: userError,
       } = await supabase.auth.getUser();
-      if (userError || !user) throw new Error("Not authenticated.");
+      if (userError || !user) throw new Error(t("errors.notAuthenticated"));
       if (isDemoUserId(user.id)) {
-        throw new Error("Demo mode does not save new cards.");
+        throw new Error(t("addCard.demo"));
       }
 
       const targetTable = TABLES[studyMode];
       const progressTable = PROGRESS[studyMode];
 
       const uploadAudio = async (blob, name) => {
-        const path = `${user.id}/${Date.now()}-${name.replace(/[^\w.-]/g, "_")}`;
+        const path = `${user.id}/${Date.now()}-${name.replace(
+          /[^\w.-]/g,
+          "_",
+        )}`;
         const { error: upErr } = await supabase.storage
           .from("card-audio")
           .upload(path, blob, { contentType: blob.type || "audio/mpeg" });
         if (upErr) throw upErr;
-        return supabase.storage.from("card-audio").getPublicUrl(path).data.publicUrl;
+        return supabase.storage.from("card-audio").getPublicUrl(path).data
+          .publicUrl;
       };
 
       let audioUrl = fields.audioUrl.trim() || null;
       if (fields.audioFile) {
         const file = fields.audioFile;
-        if (!file.type.startsWith("audio/")) throw new Error("Please choose an audio file.");
-        if (file.size > MAX_AUDIO_BYTES) throw new Error("Audio file must be under 2 MB.");
+        if (!file.type.startsWith("audio/"))
+          throw new Error(t("addCard.notAudio"));
+        if (file.size > MAX_AUDIO_BYTES)
+          throw new Error(t("addCard.audioTooBig"));
         audioUrl = await uploadAudio(file, file.name);
       }
 
@@ -137,7 +151,7 @@ export const useAddCard = ({
       }
     } catch (err) {
       console.error("Quick create failed:", err);
-      setError(err.message || "Something went wrong.");
+      setError(err.message || t("errors.generic"));
     } finally {
       setIsSubmitting(false);
     }

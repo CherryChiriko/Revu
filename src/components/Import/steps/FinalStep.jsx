@@ -3,8 +3,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUpload, faThLarge } from "@fortawesome/free-solid-svg-icons";
 import { Bar } from "../../General/ui/Bar";
 import { useNavigate } from "react-router-dom";
+import { useTranslation, Trans } from "react-i18next";
 
 const FinalStep = ({ activeTheme, logic }) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const currentProgress = logic.processingProgress?.current ?? 0;
   const totalProgress =
@@ -28,10 +30,10 @@ const FinalStep = ({ activeTheme, logic }) => {
           <h3
             className={`text-xl sm:text-lg font-semibold ${activeTheme.text.primary}`}
           >
-            Processing Import...
+            {t("import.final.processing")}
           </h3>
           <p className={`${activeTheme.text.muted} text-base sm:text-sm`}>
-            Writing card records
+            {t("import.final.writing")}
           </p>
           <Bar
             current={currentProgress}
@@ -47,7 +49,7 @@ const FinalStep = ({ activeTheme, logic }) => {
           aria-live="assertive"
         >
           <h3 className="text-xl sm:text-lg font-semibold text-red-600">
-            ⚠️ Import Failed
+            ⚠️ {t("import.final.failed")}
           </h3>
           <p className={`${activeTheme.text.secondary} text-base`}>
             {logic.uploadError}
@@ -57,7 +59,7 @@ const FinalStep = ({ activeTheme, logic }) => {
             className={`px-8 py-3.5 sm:py-2.5 rounded-full font-bold cursor-pointer transition-all text-base sm:text-sm min-h-12 sm:min-h-0
               ${activeTheme.button.primary} ${activeTheme.text.primary} hover:shadow-lg active:scale-95`}
           >
-            Go Back to Previous View
+            {t("import.final.goBack")}
           </button>
         </div>
       ) : (
@@ -69,10 +71,14 @@ const FinalStep = ({ activeTheme, logic }) => {
             <h3
               className={`text-2xl sm:text-xl font-bold ${activeTheme.text.primary}`}
             >
-              Import Complete!
+              {t("import.final.complete")}
             </h3>
             <p className={`${activeTheme.text.muted} text-base sm:text-sm`}>
-              Successfully processed <strong>{totalProgress}</strong> cards.
+              <Trans
+                i18nKey="import.final.processed"
+                count={totalProgress}
+                components={{ b: <strong /> }}
+              />
             </p>
           </div>
 
@@ -83,10 +89,12 @@ const FinalStep = ({ activeTheme, logic }) => {
               })
             }
             className={`w-full flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-xl font-bold tracking-wide transition-all shadow-md hover:shadow-xl active:scale-[0.98] text-base sm:text-sm min-h-12 sm:min-h-0
-              bg-gradient-to-r ${activeTheme.gradients?.from ?? "from-blue-500"} ${activeTheme.gradients?.to ?? "to-indigo-600"} text-white`}
+              bg-gradient-to-r ${
+                activeTheme.gradients?.from ?? "from-blue-500"
+              } ${activeTheme.gradients?.to ?? "to-indigo-600"} text-white`}
           >
             <FontAwesomeIcon icon={faThLarge} />
-            Go to My Decks
+            {t("import.final.toDecks")}
           </button>
         </div>
       )}

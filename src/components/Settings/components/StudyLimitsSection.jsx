@@ -4,7 +4,7 @@ import { LabelledSlider } from "../SettingsTemplates";
 import { SettingCard } from "../../General/ui/SettingCard";
 import { updateSettings } from "../../../slices/settingsSlice";
 import { updateLocalProfile } from "../../../slices/userSlice";
-import { useSettingSave } from "../hooks/useSettingsSave";
+import { useSettingSave, useSettingsDraft } from "../hooks/useSettingsSave";
 import { isDemoUserId } from "../../../utils/demoMode";
 import {
   faFire,
@@ -21,15 +21,19 @@ export function StudyLimitsSection({
   isMobile,
 }) {
   const { t } = useTranslation();
-  const set = (key, value) => dispatch(updateSettings({ [key]: value }));
+  const { draft, set } = useSettingsDraft({
+    reviewLimit: settings.reviewLimit,
+    learnLimit: settings.learnLimit,
+  });
 
   const { handleSave, saveState } = useSettingSave(async () => {
+    dispatch(updateSettings(draft)); // apply on Save, not on toggle
     if (!profile?.id) return;
     if (isDemoUserId(profile.id)) {
       dispatch(
         updateLocalProfile({
-          review_limit: settings.reviewLimit,
-          learn_limit: settings.learnLimit,
+          review_limit: draft.reviewLimit,
+          learn_limit: draft.learnLimit,
         }),
       );
       return;
@@ -37,14 +41,14 @@ export function StudyLimitsSection({
 
     const { error } = await supabase.rpc("update_user_study_settings", {
       p_user_id: profile.id,
-      p_review_limit: settings.reviewLimit,
-      p_learn_limit: settings.learnLimit,
+      p_review_limit: draft.reviewLimit,
+      p_learn_limit: draft.learnLimit,
     });
     if (error) throw error;
     dispatch(
       updateLocalProfile({
-        review_limit: settings.reviewLimit,
-        learn_limit: settings.learnLimit,
+        review_limit: draft.reviewLimit,
+        learn_limit: draft.learnLimit,
       }),
     );
   });
@@ -62,7 +66,7 @@ export function StudyLimitsSection({
       <LabelledSlider
         icon={faRotate}
         label={t("settings.limits.reviews")}
-        value={settings.reviewLimit}
+        value={draft.reviewLimit}
         min={10}
         max={100}
         step={10}
@@ -73,7 +77,7 @@ export function StudyLimitsSection({
       <LabelledSlider
         icon={faLayerGroup}
         label={t("settings.limits.newCards")}
-        value={settings.learnLimit}
+        value={draft.learnLimit}
         min={5}
         max={50}
         step={5}

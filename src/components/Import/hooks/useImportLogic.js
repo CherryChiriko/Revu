@@ -12,8 +12,10 @@ import {
 import { hasCJKCharacter } from "../../../utils/cjkValidation";
 import { getImportLimitMessage } from "../../../utils/plans";
 import { isDemoUserId } from "../../../utils/demoMode";
+import { useTranslation } from "react-i18next";
 
 export const useImportLogic = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const allDecks = useSelector(selectDecks);
   const profile = useSelector(selectUserProfile);
@@ -187,7 +189,7 @@ export const useImportLogic = () => {
           defval: "",
         });
         if (!rows.length) {
-          setUploadError("Excel file is empty.");
+          setUploadError(t("import.errors.emptyExcel"));
           return;
         }
         let normalized;
@@ -210,7 +212,7 @@ export const useImportLogic = () => {
         setFileContent(normalized);
       } catch (err) {
         console.error(err);
-        setUploadError("Error parsing Excel file.");
+        setUploadError(t("import.errors.parseExcel"));
       }
     };
     reader.readAsArrayBuffer(file);
@@ -227,7 +229,7 @@ export const useImportLogic = () => {
       !validMime.includes(file.type) &&
       !["csv", "xlsx", "xls"].includes(ext)
     ) {
-      setUploadError("Invalid File Type. Please upload a CSV or Excel file.");
+      setUploadError(t("import.errors.fileType"));
       return null;
     }
     return ext;
@@ -251,15 +253,15 @@ export const useImportLogic = () => {
     switch (type) {
       case 1:
         return [
-          { key: "front", label: "Front (Word)", required: true },
-          { key: "back", label: "Back (Meaning)", required: true },
+          { key: "front", label: "import.fields.frontWord", required: true },
+          { key: "back", label: "import.fields.backMeaning", required: true },
           { key: "audioUrl", label: "Audio URL", required: false },
         ];
       case 2:
         return [
-          { key: "front", label: "Character", required: true },
-          { key: "back", label: "Meaning", required: true },
-          { key: "reading", label: "Reading (Pinyin/Kana)", required: false },
+          { key: "front", label: "addCard.character", required: true },
+          { key: "back", label: "addCard.meaning", required: true },
+          { key: "reading", label: "import.fields.reading", required: false },
           { key: "audioUrl", label: "Audio URL", required: false },
         ];
       default:
@@ -291,7 +293,7 @@ export const useImportLogic = () => {
       );
       setIsCheckingName(false);
       setIsNameTaken(taken);
-      if (taken) setUploadError("Deck name already in use.");
+      if (taken) setUploadError(t("import.errors.nameTaken"));
       return taken;
     }
 
@@ -311,7 +313,7 @@ export const useImportLogic = () => {
     }
     if (data) {
       setIsNameTaken(true);
-      setUploadError("Deck name already in use.");
+      setUploadError(t("import.errors.nameTaken"));
       return true;
     }
     setIsNameTaken(false);
@@ -379,9 +381,7 @@ export const useImportLogic = () => {
       const valid = prepared.filter((c) => hasCJKCharacter(c.front));
       const skipped = prepared.length - valid.length;
       if (skipped > 0) {
-        setCjkWarning(
-          `${skipped} ${skipped === 1 ? "row was" : "rows were"} skipped — no valid CJK character found in the Character column.`,
-        );
+        setCjkWarning(t("import.errors.cjkSkipped", { count: skipped }));
       } else {
         setCjkWarning(null);
       }
@@ -403,7 +403,7 @@ export const useImportLogic = () => {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) throw new Error("User session not found.");
+    if (!user) throw new Error(t("errors.notAuthenticated"));
 
     for (let i = 0; i < total; i += CHUNK_SIZE) {
       const chunk = cardsWithDeck.slice(i, i + CHUNK_SIZE);
@@ -418,8 +418,7 @@ export const useImportLogic = () => {
           insertedCards = data;
           break;
         }
-        if (attempt === 3)
-          throw new Error("Server unresponsive. Card insert aborted.");
+        if (attempt === 3) throw new Error(t("import.errors.server"));
         await new Promise((r) => setTimeout(r, attempt * 2000));
       }
 
@@ -441,8 +440,7 @@ export const useImportLogic = () => {
           .from(progressTable)
           .insert(progressChunk);
         if (!error) break;
-        if (attempt === 3)
-          throw new Error("Card data written but progress insert failed.");
+        if (attempt === 3) throw new Error(t("import.errors.progress"));
         await new Promise((r) => setTimeout(r, attempt * 2000));
       }
 
@@ -464,7 +462,9 @@ export const useImportLogic = () => {
 
     try {
       if (isDemoUserId(profile?.id)) {
-        throw new Error("Demo mode does not save imports. Your sample decks stay unchanged.");
+        throw new Error(
+          "Demo mode does not save imports. Your sample decks stay unchanged.",
+        );
       }
 
       const limitMessage = getImportLimitMessage(profile, allCards.length);
@@ -474,7 +474,7 @@ export const useImportLogic = () => {
         data: { user },
         error: userError,
       } = await supabase.auth.getUser();
-      if (userError || !user) throw new Error("User not authenticated");
+      if (userError || !user) throw new Error(t("errors.notAuthenticated"));
 
       const language = deckSettings.language?.trim().toLowerCase() ?? "";
       const formattedLanguage =
@@ -517,9 +517,11 @@ export const useImportLogic = () => {
       }
 
       await dispatch(fetchDecks()).unwrap();
-      dispatch(recordImportedCards(allCards.length)).unwrap().catch((err) => {
-        console.error("Failed to record import usage:", err);
-      });
+      dispatch(recordImportedCards(allCards.length))
+        .unwrap()
+        .catch((err) => {
+          console.error("Failed to record import usage:", err);
+        });
       setImportResultDeckId(newDeck.id);
       return newDeck.id;
     } catch (err) {
@@ -540,7 +542,9 @@ export const useImportLogic = () => {
 
     try {
       if (isDemoUserId(profile?.id)) {
-        throw new Error("Demo mode does not save imports. Your sample decks stay unchanged.");
+        throw new Error(
+          "Demo mode does not save imports. Your sample decks stay unchanged.",
+        );
       }
 
       const limitMessage = getImportLimitMessage(profile, allCards.length);
@@ -548,9 +552,11 @@ export const useImportLogic = () => {
 
       await uploadCards(targetDeckId, targetTable);
       await dispatch(fetchDecks()).unwrap();
-      dispatch(recordImportedCards(allCards.length)).unwrap().catch((err) => {
-        console.error("Failed to record import usage:", err);
-      });
+      dispatch(recordImportedCards(allCards.length))
+        .unwrap()
+        .catch((err) => {
+          console.error("Failed to record import usage:", err);
+        });
       setImportResultDeckId(targetDeckId);
       return targetDeckId;
     } catch (err) {

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useHanziWriter } from "../../hooks/useHanziWriter";
+import { useTranslation } from "react-i18next";
 
 const HanziCanvas = ({
   character,
@@ -13,6 +14,7 @@ const HanziCanvas = ({
   variant = "standard",
 }) => {
   const isDemo = variant === "demo";
+  const { t } = useTranslation();
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
   const wrapperRef = useRef(null);
   const canvasSize = isDemo ? 150 : isMobile ? 300 : 250;
@@ -47,7 +49,7 @@ const HanziCanvas = ({
           position: "relative",
         }}
         role="region"
-        aria-label="Character writing canvas"
+        aria-label={t("study.writingCanvas")}
       />
     </div>
   );

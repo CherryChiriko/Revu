@@ -2,8 +2,10 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 const RevealButton = ({ onReveal, activeTheme, variant = "standard" }) => {
+  const { t } = useTranslation();
   const isDemo = variant === "demo";
 
   return (
@@ -26,7 +28,7 @@ const RevealButton = ({ onReveal, activeTheme, variant = "standard" }) => {
           isDemo ? "w-3 h-3 mr-1.5" : "w-3.5 h-3.5 mr-1.5 md:w-4 md:h-4 md:mx-2"
         }
       />
-      Reveal Answer
+      {t("study.revealAnswer")}
     </button>
   );
 };

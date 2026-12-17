@@ -6,6 +6,7 @@ import { hasCJKCharacter } from "../../../utils/cjkValidation";
 import { getTodayISO, getUserTimezone } from "../../../utils/dateHelper"; // 🌟 ADDED for timezone math
 import { fetchDeckCounts } from "../../../slices/deckSlice"; // 🌟 IMPORT your sync actions
 import { fetchDailyActivity } from "../../../slices/activitySlice";
+import { useTranslation } from "react-i18next";
 
 export const useCardDetails = ({
   card,
@@ -16,9 +17,11 @@ export const useCardDetails = ({
   onUpdate,
   onClose,
 }) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch(); // 🌟 ADDED
   const language = useSelector(
-    (s) => s.decks.decks.find((d) => d.deck_id === deckId)?.language ?? "Chinese",
+    (s) =>
+      s.decks.decks.find((d) => d.deck_id === deckId)?.language ?? "Chinese",
   );
   const [isToggling, setIsToggling] = useState(false);
   const [toggleError, setToggleError] = useState(null);
@@ -59,12 +62,12 @@ export const useCardDetails = ({
     const back = editBack.trim();
 
     if (isC && !hasCJKCharacter(front)) {
-      setSaveError("Invalid character.");
+      setSaveError(t("cardEdit.needsCJK"));
       return;
     }
 
     if (!front || !back) {
-      setSaveError("Front and back cannot be empty.");
+      setSaveError(t("cardEdit.empty"));
       return;
     }
 
@@ -75,7 +78,10 @@ export const useCardDetails = ({
       let payload = { front, back };
 
       if (!isC) {
-        const opts = editQuizOptions.split(",").map((o) => o.trim()).filter(Boolean);
+        const opts = editQuizOptions
+          .split(",")
+          .map((o) => o.trim())
+          .filter(Boolean);
         // only send when changed, so saving still works before the quiz_options migration runs
         if (opts.join(",") !== (card?.quiz_options ?? []).join(","))
           payload.quiz_options = opts.length ? opts : null;
@@ -111,7 +117,7 @@ export const useCardDetails = ({
       setIsEditing(false);
     } catch (err) {
       console.error(err);
-      setSaveError("Could not save — please try again.");
+      setSaveError(t("cardEdit.saveFailed"));
     } finally {
       setIsSaving(false);
     }
@@ -153,7 +159,7 @@ export const useCardDetails = ({
       });
     } catch (err) {
       console.error(err);
-      setToggleError("Could not update suspension status.");
+      setToggleError(t("cardDetails.suspendFailed"));
     } finally {
       setIsToggling(false);
     }

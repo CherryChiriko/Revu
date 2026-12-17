@@ -1,4 +1,4 @@
-// src/components/General/ui/LanguageSwitcher.jsx — EN/FR toggle; choice persists under localStorage "revu.lang" (see src/i18n.js).
+// src/components/General/ui/LanguageSwitcher.jsx — EN/FR toggle for signed-out screens; this device only (localStorage "revu.lang"). Signed-in users pick in Settings → Display.
 import { useTranslation } from "react-i18next";
 import { SUPPORTED_LANGUAGES } from "../../../i18n";
 

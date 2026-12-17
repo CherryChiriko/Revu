@@ -25,7 +25,8 @@
       "sunday": "Dimanche",
       "deckView": "Vue des paquets par défaut",
       "largeCard": "Grande carte",
-      "compactList": "Liste compacte"
+      "compactList": "Liste compacte",
+      "systemLanguage": "Système"
     },
     "account": {
       "title": "Compte",
@@ -117,7 +118,8 @@
     "cancel": "Annuler",
     "confirm": "Confirmer",
     "edit": "Modifier",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "back": "Retour"
   },
   "tour": {
     "close": "Fermer la visite guidée",
@@ -128,7 +130,133 @@
     "allSet": "Tout est prêt",
     "stepOf": "Étape {{step}} sur {{total}}",
     "skip": "Passer",
-    "getStarted": "Commencer"
+    "getStarted": "Commencer",
+    "study": {
+      "s0": {
+        "title": "Comment étudier",
+        "body": "Bienvenue dans votre session d'étude !\n\nVous verrez une carte à la fois. Lisez la question, rappelez-vous la réponse, puis retournez ou révélez la carte pour vérifier.\n\nAprès chaque carte, indiquez à quel point vous vous en souveniez. Meilleure est votre note, plus longtemps avant de la revoir : vous passez votre temps sur ce qui a vraiment besoin d'entraînement."
+      },
+      "s1": {
+        "title": "Cartes standard",
+        "body": "Les cartes standard affichent le mot à apprendre au recto et une traduction ou une réponse au verso.\n\nAprès avoir retourné la carte, vous indiquez à quel point vous vous en souveniez. Cette auto-évaluation permet à l'algorithme de calculer le meilleur planning de révision."
+      },
+      "s2": {
+        "title": "Cartes de caractères",
+        "body": "Conçues pour le chinois, les cartes de caractères vous guident en trois étapes :\n\n1. Animation : regardez le caractère se tracer.\n2. Contour : tracez-le vous-même en suivant l'ordre des traits.\n3. Dessin : écrivez-le entièrement de mémoire.\n\nSi vous bloquez, un indice apparaît. Votre note est calculée automatiquement selon votre précision !"
+      },
+      "s3": {
+        "title": "Aide",
+        "body": "Cliquez sur l'icône ? pour revoir ce tutoriel."
+      }
+    },
+    "onboarding": {
+      "s0": {
+        "title": "Bienvenue sur Revu",
+        "body": "Revu est une application de cartes mémoire qui s'appuie sur une méthode scientifique pour renforcer votre mémoire.\n\nAu lieu de bachoter, vous révisez chaque carte juste avant de l'oublier : vos sessions sont rapides et très efficaces."
+      },
+      "s1": {
+        "title": "Cartes standard",
+        "body": "Les cartes standard affichent le mot à apprendre au recto et une traduction ou une réponse au verso.\n\nAprès avoir retourné la carte, vous indiquez à quel point vous vous en souveniez. Cette auto-évaluation permet à l'algorithme de calculer le meilleur planning de révision."
+      },
+      "s2": {
+        "title": "Cartes de caractères",
+        "body": "Conçues pour le chinois, les cartes de caractères vous guident en trois étapes :\n\n1. Animation : regardez le caractère se tracer.\n2. Contour : tracez-le vous-même en suivant l'ordre des traits.\n3. Dessin : écrivez-le entièrement de mémoire.\n\nSi vous bloquez, un indice apparaît. Votre note est calculée automatiquement selon votre précision !"
+      },
+      "s3": {
+        "title": "Paquets",
+        "body": "Organisez vos contenus en regroupant les cartes liées dans des paquets.\n\nVous pouvez créer un paquet de zéro, à partir d'un paquet existant ou en important un fichier Excel ou CSV."
+      },
+      "s4": {
+        "title": "Étapes des cartes",
+        "body": "À mesure que votre mémoire progresse, les cartes passent par trois paliers : Familière, Solide et Maîtrisée.\n\nVotre tableau de bord répartit les cartes en files :\n• Les cartes « Nouvelles » attendent d'être introduites en mode Apprendre.\n• Les cartes « À réviser » ont atteint leur intervalle et sont prêtes à être testées.\n• Les cartes « En attente » n'ont pas encore besoin de vous."
+      },
+      "s5": {
+        "title": "Séries",
+        "body": "Gardez votre élan en suivant votre régularité.\n\nAdaptez vos objectifs quotidiens dans les Paramètres."
+      },
+      "s6": {
+        "title": "Vous êtes prêt",
+        "body": "Créez votre premier paquet, ajoutez vos premières cartes et lancez votre première session quand vous voulez."
+      }
+    },
+    "decks": {
+      "s0": {
+        "title": "Rechercher et filtrer",
+        "body": "Utilisez la barre de recherche pour trouver un paquet par son nom.\nLe menu des langues à côté limite la liste aux paquets d'une langue."
+      },
+      "s1": {
+        "title": "Tri",
+        "body": "Le menu de tri ordonne vos paquets par dernière étude, nom ou nombre de cartes, en ordre croissant ou décroissant.\n« Dernière étude » est l'ordre par défaut : les paquets sur lesquels vous travaillez restent en haut."
+      },
+      "s2": {
+        "title": "Grille et liste",
+        "body": "Basculez entre deux affichages :\n- Grille : des cartes plus grandes et détaillées, idéal pour parcourir.\n- Liste : un affichage compact, plus pratique avec beaucoup de paquets.\nVous pouvez changer l'affichage par défaut dans les Paramètres."
+      },
+      "s3": {
+        "title": "Importer",
+        "body": "Créez un paquet à partir d'un fichier CSV ou Excel. Vous pouvez créer un nouveau paquet ou ajouter des cartes à un paquet existant.\nVous serez guidé étape par étape."
+      },
+      "s4": {
+        "title": "Création rapide",
+        "body": "Vous préférez partir de zéro ? Créez un paquet vide et ajoutez des cartes plus tard.\nOu clonez un paquet existant, tel quel ou en variante (plusieurs options sont proposées)."
+      },
+      "s5": {
+        "title": "Aide",
+        "body": "Cliquez pour revoir ce tutoriel."
+      },
+      "s6": {
+        "title": "Votre paquet",
+        "body": "Cliquez sur un paquet pour l'ouvrir et gérer ses cartes. Cliquez sur « Apprendre » ou « Réviser » pour apprendre ou réviser des cartes."
+      }
+    },
+    "details": {
+      "s0": {
+        "title": "Filtrer par statut",
+        "body": "Filtrez les cartes selon leur planning de révision pour voir où en est votre paquet.\nLes nombres affichés ne concernent que les cartes chargées."
+      },
+      "s1": {
+        "title": "Aide",
+        "body": "Cliquez pour revoir ce tutoriel."
+      },
+      "s2": {
+        "title": "Agrandir votre paquet",
+        "body": "Envie d'en ajouter ?\nCliquez sur le bouton d'ajout pour créer une nouvelle carte dans ce paquet."
+      },
+      "s3": {
+        "title": "Gérer vos cartes",
+        "body": "Cliquez sur une carte pour ouvrir son panneau de détails.\nVous pourrez y voir sa progression, modifier le recto et le verso, ou la supprimer."
+      }
+    },
+    "dashboard": {
+      "s0": {
+        "title": "Barre d'XP",
+        "body": "Elle se remplit à chaque session terminée : un total pour tous vos paquets, pas pour un seul.\nVous voulez changer votre objectif de série ? Rendez-vous dans les Paramètres."
+      },
+      "s1": {
+        "title": "Aide",
+        "body": "Cliquez pour revoir ce tutoriel."
+      },
+      "s2": {
+        "title": "Vos stats en un coup d'œil",
+        "body": "Ces quatre cartes suivent votre santé d'étude quotidienne :\n- Série actuelle : jours consécutifs où vous avez atteint votre objectif.\n- Cartes à réviser : cartes prêtes à être révisées maintenant.\n- Maîtrisées : cartes au plus haut niveau.\n- Paquets : le nombre de paquets que vous avez."
+      },
+      "s3": {
+        "title": "Vos paquets",
+        "body": "Une sélection de vos paquets, pas la liste complète : un accès rapide à ce que vous étudiez.\nCliquez sur un paquet pour voir ses cartes, choisissez « Apprendre » ou « Réviser » pour lancer une session, ou « Parcourir les paquets » pour tout voir."
+      },
+      "s4": {
+        "title": "Carte d'activité",
+        "body": "Les cases changent de couleur selon votre activité quotidienne. Un moyen rapide de repérer les trous dans votre routine et de tenir votre série."
+      }
+    },
+    "allSetBody": "Tout est prêt.",
+    "onboardingDone": "Tutoriel terminé. À vous de créer votre premier paquet.",
+    "demo": {
+      "animation": "Regardez l'ordre des traits…",
+      "outline": "Tracez le caractère sur le contour.",
+      "draw": "Dessinez le caractère dans la zone.",
+      "done": "Bravo ! On recommence…"
+    }
   },
   "plans": {
     "importLimitMessage_one": "Les imports gratuits sont limités à {{limit, number}} cartes par mois. Il vous en reste {{count, number}} ce mois-ci.",
@@ -488,5 +616,332 @@
     "newDeckHint": "Créer un paquet vide",
     "fromDeck": "À partir d’un paquet",
     "fromDeckHint": "Dupliquer un paquet existant"
+  },
+  "study": {
+    "answer": {
+      "drawLabel": "Dessinez ou écrivez votre réponse",
+      "clear": "Effacer",
+      "check": "Vérifier",
+      "typePlaceholder": "Tapez votre réponse",
+      "yours": "Votre réponse",
+      "handwritten": "Votre réponse manuscrite",
+      "blank": "(vide)"
+    },
+    "playAudio": "Écouter",
+    "question": "Question",
+    "answerLabel": "Réponse",
+    "showAnswer": "Voir la réponse",
+    "revealAnswer": "Révéler la réponse",
+    "next": "Suivant",
+    "writingCanvas": "Zone d'écriture du caractère",
+    "rating": {
+      "again": "À revoir",
+      "hard": "Difficile",
+      "good": "Bien",
+      "easy": "Facile"
+    },
+    "complete": {
+      "title": "Session terminée !",
+      "learned_one": "Vous avez appris <b>{{count}}</b> mot aujourd'hui.",
+      "learned_other": "Vous avez appris <b>{{count}}</b> mots aujourd'hui.",
+      "learnMore": "Apprendre plus",
+      "limitTitle": "Limite quotidienne atteinte",
+      "limitDescription": "Vous avez utilisé votre session gratuite d'entraînement aux caractères pour aujourd'hui. Passez à Pro pour des sessions illimitées et des lots plus grands."
+    },
+    "loadingCards": "Chargement des cartes…",
+    "loadingDeck": "Chargement des cartes de « {{name}} »…",
+    "exit": "Quitter la session",
+    "back": "Retour",
+    "showAround": "Faire la visite",
+    "modes": {
+      "learn": "Session d'apprentissage",
+      "review": "Session de révision",
+      "weak": "Session cartes difficiles",
+      "freehand": "Session à main levée",
+      "text": "Session de saisie",
+      "quiz": "Session quiz"
+    },
+    "noCards": "Aucune carte disponible pour cette session.",
+    "returnToDecks": "Retour aux paquets",
+    "empty": {
+      "title": "Votre collection est vide",
+      "body": "Créez votre tout premier paquet de cartes pour lancer votre série d'apprentissage quotidienne !",
+      "cta": "Créer mon premier paquet"
+    },
+    "noActiveDeck": "Aucun paquet sélectionné.",
+    "loadError": "Erreur : impossible de charger les cartes.",
+    "caughtUp": {
+      "title": "Tout est à jour !",
+      "body": "« {{name}} » n'a aucune carte nouvelle ou à réviser."
+    }
+  },
+  "cardInfo": {
+    "front": "Recto",
+    "back": "Verso / Sens",
+    "noDefinition": "Aucune définition.",
+    "reading": "Lecture",
+    "recall": "Score de rappel",
+    "completeness": "Progression",
+    "strength": {
+      "new": "Nouvelle carte",
+      "challenging": "Difficile",
+      "gettingThere": "En progrès",
+      "good": "Bien",
+      "excellent": "Excellent"
+    }
+  },
+  "cardEdit": {
+    "frontPlaceholderC": "Caractère(s) chinois",
+    "frontPlaceholder": "Mot ou expression",
+    "needsCJK": "Le recto doit contenir au moins un caractère chinois.",
+    "backPlaceholder": "Sens ou traduction",
+    "quizOptions": "Options du quiz (facultatif)",
+    "quizOptionsHint": "Mauvaises réponses pour le mode quiz, séparées par des virgules. Laissez vide pour utiliser des mots similaires du paquet.",
+    "quizOptionsPlaceholder": "ex. boire, dormir, marcher",
+    "reading": "Lecture (pinyin)",
+    "readingHint": "Modifier le caractère régénère automatiquement les tons et les couleurs des traits.",
+    "readingPlaceholder": "ex. nǐ hǎo  (généré automatiquement si vide)",
+    "empty": "Le recto et le verso ne peuvent pas être vides.",
+    "saveFailed": "Enregistrement impossible. Veuillez réessayer."
+  },
+  "cardDetails": {
+    "title": "Détails de la carte",
+    "deleting": "Suppression…",
+    "resetting": "Réinitialisation…",
+    "updating": "Mise à jour…",
+    "reactivate": "Réactiver",
+    "suspend": "Suspendre",
+    "dangerZone": "Zone de danger",
+    "resetProgress": "Réinitialiser la progression",
+    "deleteCard": "Supprimer la carte",
+    "deleteTitle": "Supprimer définitivement la carte ?",
+    "resetTitle": "Réinitialiser la répétition espacée ?",
+    "deleteBody": "Cela supprime définitivement la carte et son historique de révision de ce paquet. Cette action est irréversible.",
+    "resetBody": "Cela efface le planning, les intervalles et l'historique de la carte, qui redevient une nouvelle carte.",
+    "suspendFailed": "Impossible de modifier la suspension."
+  },
+  "studyMode": {
+    "A": "Standard",
+    "C": "Caractères"
+  },
+  "errors": {
+    "notAuthenticated": "Non connecté.",
+    "generic": "Une erreur s'est produite."
+  },
+  "addCard": {
+    "title": "Ajouter une carte",
+    "subtitleC": "Caractère, sens et pinyin facultatif.",
+    "subtitle": "Recto et verso de votre nouvelle carte.",
+    "character": "Caractère",
+    "characterPlaceholder": "ex. 你好",
+    "needsCJK": "Ce champ doit contenir au moins un caractère chinois.",
+    "meaning": "Sens",
+    "readingPlaceholder": "ex. nǐ hǎo",
+    "autoReading": "Généré automatiquement si vide.",
+    "audio": "Audio",
+    "autoAudio": "Généré automatiquement à partir du recto si vide.",
+    "submit": "Ajouter la carte",
+    "notAudio": "Veuillez choisir un fichier audio.",
+    "audioTooBig": "Le fichier audio doit faire moins de 2 Mo.",
+    "demo": "Le mode démo n'enregistre pas les nouvelles cartes."
+  },
+  "deckMeta": {
+    "name": "Nom du paquet",
+    "namePlaceholder": "Nom du paquet…",
+    "language": "Langue",
+    "selectLanguage": "Choisir la langue",
+    "languagePlaceholder": "ex. japonais, espagnol…",
+    "description": "Description",
+    "descriptionPlaceholder": "Brève description…",
+    "tags": "Étiquettes (Entrée pour ajouter)",
+    "removeTag": "Retirer l'étiquette {{tag}}",
+    "addTags": "Ajouter des étiquettes…",
+    "cover": "Couverture",
+    "coverPlaceholder": "Collez un emoji",
+    "coverLocked": "Passez à Pro pour personnaliser la couverture",
+    "coverLabel": "Emoji de couverture du paquet",
+    "cantPublish": "Importé de la boutique, ne peut pas être publié",
+    "publish": "Publier sur la boutique (gratuit)"
+  },
+  "deckDetails": {
+    "title": "Détails du paquet",
+    "mode": "Mode <b>{{mode}}</b>",
+    "noCards": "Aucune carte pour l'instant. Ajoutez la première ci-dessus.",
+    "noMatches": "Aucune carte correspondante.",
+    "loadMore": "Charger plus",
+    "cancelSelection": "Annuler la sélection",
+    "selectCards": "Sélectionner des cartes",
+    "selected_one": "{{count}} sélectionnée",
+    "selected_other": "{{count}} sélectionnées",
+    "reset": "Réinitialiser",
+    "bulkResetTitle_one": "Réinitialiser {{count}} carte ?",
+    "bulkResetTitle_other": "Réinitialiser {{count}} cartes ?",
+    "bulkDeleteTitle_one": "Supprimer {{count}} carte ?",
+    "bulkDeleteTitle_other": "Supprimer {{count}} cartes ?",
+    "bulkResetBody": "Cela efface toute la progression des cartes sélectionnées, qui redeviennent nouvelles.",
+    "bulkDeleteBody": "Cela supprime définitivement les cartes sélectionnées et leur progression. Action irréversible.",
+    "bulkResetFailed": "Impossible de réinitialiser les cartes sélectionnées.",
+    "bulkDeleteFailed": "Impossible de supprimer les cartes sélectionnées."
+  },
+  "import": {
+    "title": "Importer un paquet",
+    "subtitle": "Importez des cartes depuis un fichier CSV ou Excel",
+    "addingTo": "Ajout de cartes à « {{name}} »",
+    "creating": "Création…",
+    "createDeck": "Créer le paquet",
+    "deckName": "Nom du paquet",
+    "deckNamePlaceholder": "Nom du paquet",
+    "languagePlaceholder": "Langue étudiée",
+    "cardType": "Type de carte",
+    "descriptionPlaceholder": "Description facultative…",
+    "tags": "Étiquettes",
+    "back": "Verso",
+    "mode": "Mode",
+    "chooseDeck": "Choisir un paquet…",
+    "nextUpload": "Suivant : importer le fichier",
+    "nextMap": "Suivant : associer les colonnes",
+    "nextFinalize": "Suivant : finaliser le paquet",
+    "backToType": "Retour : choisir le type",
+    "backToMap": "Retour : associer les colonnes",
+    "convert": {
+      "title": "Attribuer les champs",
+      "body": "Choisissez ce qui sera au recto et au verso des nouvelles cartes.",
+      "mustDiffer": "Le recto et le verso doivent être différents."
+    },
+    "toC": {
+      "fields": "Le <b>recto</b> de chaque carte deviendra le caractère chinois et le <b>verso</b> deviendra le sens.",
+      "pinyin": "Le pinyin sera généré automatiquement.",
+      "skipped": "Les cartes dont le recto ne contient pas de caractère valide seront ignorées."
+    },
+    "missed": {
+      "limit": "Nombre de cartes",
+      "body_one": "Sélectionne votre carte au score le plus bas, celle que le modèle juge la plus difficile.",
+      "body_other": "Sélectionne vos {{count}} cartes au score le plus bas, celles que le modèle juge les plus difficiles."
+    },
+    "copy": {
+      "original": "Paquet d'origine",
+      "type": "Type de copie",
+      "newName": "Nom du nouveau paquet",
+      "namePlaceholder": "Saisissez un nom…",
+      "convertingTo": "Conversion en mode <b>{{mode}}</b>",
+      "done": "Paquet dupliqué !",
+      "another": "En dupliquer un autre"
+    },
+    "types": {
+      "simple": "Copier le paquet",
+      "simpleDesc": "Faire une copie exacte de ce paquet.",
+      "swap": "Inverser recto et verso",
+      "swapDesc": "Inverser le sens de rappel.",
+      "merge": "Normal + inversé",
+      "mergeDesc": "Les deux sens dans un seul paquet.",
+      "convert": "Convertir le type de carte",
+      "convertDesc": "Passer des cartes standard aux cartes de caractères, ou l'inverse."
+    },
+    "suffix": {
+      "copy": "{{name}} (copie)",
+      "reversed": "{{name}} (inversé)",
+      "converted": "{{name}} (converti)",
+      "both": "{{name}} (deux sens)"
+    },
+    "fields": {
+      "frontWord": "Recto (mot)",
+      "backMeaning": "Verso (sens)",
+      "reading": "Lecture (pinyin/kana)"
+    },
+    "errors": {
+      "emptyExcel": "Le fichier Excel est vide.",
+      "parseExcel": "Erreur de lecture du fichier Excel.",
+      "fileType": "Type de fichier non valide. Importez un fichier CSV ou Excel.",
+      "nameTaken": "Ce nom de paquet est déjà utilisé.",
+      "cjkSkipped_one": "{{count}} ligne ignorée : aucun caractère CJK valide dans la colonne Caractère.",
+      "cjkSkipped_other": "{{count}} lignes ignorées : aucun caractère CJK valide dans la colonne Caractère.",
+      "server": "Le serveur ne répond pas. Import des cartes annulé.",
+      "progress": "Les cartes ont été enregistrées mais leur progression n'a pas pu être créée.",
+      "noCards": "Aucune carte dans ce paquet.",
+      "noValidCards": "Aucune carte valide à dupliquer avec ces options."
+    },
+    "final": {
+      "processing": "Import en cours…",
+      "writing": "Enregistrement des cartes",
+      "failed": "Échec de l'import",
+      "goBack": "Revenir à l'étape précédente",
+      "complete": "Import terminé !",
+      "processed_one": "<b>{{count}}</b> carte importée avec succès.",
+      "processed_other": "<b>{{count}}</b> cartes importées avec succès.",
+      "toDecks": "Voir mes paquets"
+    },
+    "step0": {
+      "title": "Mode d'import",
+      "body": "Créez un nouveau paquet ou ajoutez des cartes à un paquet existant.",
+      "new": "Nouveau paquet",
+      "newDesc": "Créez un nouveau paquet et remplissez-le avec votre fichier.",
+      "existing": "Ajouter à un paquet existant",
+      "existingDesc": "Les cartes importées seront ajoutées à un paquet existant sans modifier son contenu actuel.",
+      "appendInfo_one": "Les cartes seront ajoutées à <b>{{name}}</b> (mode {{mode}} · {{count}} carte actuellement). Elles utiliseront le même format que ce paquet.",
+      "appendInfo_other": "Les cartes seront ajoutées à <b>{{name}}</b> (mode {{mode}} · {{count}} cartes actuellement). Elles utiliseront le même format que ce paquet."
+    },
+    "step1": {
+      "title": "Étape 1 : choisissez le type de carte",
+      "body": "Choisissez la structure de carte adaptée à votre contenu",
+      "standardDesc": "Cartes simples avec recto et verso",
+      "chinese": "Écriture chinoise",
+      "chineseDesc": "Cartes avec caractères chinois et pinyin"
+    },
+    "step2": {
+      "title": "Étape 2 : importez votre fichier",
+      "body": "Choisissez un fichier CSV ou Excel contenant vos cartes",
+      "drop": "Déposez pour importer !",
+      "ready": "Fichier prêt",
+      "upload": "Importez votre fichier",
+      "dragHint": "Glissez-déposez votre CSV/Excel ici ou utilisez le bouton ci-dessous",
+      "browse": "Parcourir",
+      "headers": "Mon fichier a des en-têtes (noms de colonnes)",
+      "template": "Télécharger le modèle",
+      "format": "Format attendu :"
+    },
+    "format": {
+      "front": "Le mot à apprendre",
+      "back": "La définition ou la traduction",
+      "character": "Le caractère à apprendre",
+      "readingLabel": "(facultatif) Lecture",
+      "reading": "Prononciation (pinyin)"
+    },
+    "step3": {
+      "title": "Étape 3 : associez les colonnes",
+      "body": "Associez une colonne de votre fichier à chaque champ",
+      "swap": "Inverser recto et verso",
+      "hint": "Associez chaque champ à une colonne du fichier importé.",
+      "column": "Colonne {{n}}",
+      "columnSample": "{{label}} (ex. « {{sample}} »)",
+      "noCJK": "La colonne choisie pour le recto ne contient aucun caractère valide.",
+      "noCJKHint": "Vérifiez l'association des colonnes, ou assurez-vous que votre fichier contient bien des caractères chinois.",
+      "preview": "Aperçu · 3 premières cartes"
+    },
+    "step4": {
+      "confirmTitle": "Étape 3 : confirmez l'import",
+      "confirmBody": "Vérifiez ce qui sera ajouté avant de continuer.",
+      "target": "Paquet cible",
+      "modeCount_one": "Mode {{mode}} · {{count}} carte actuellement",
+      "modeCount_other": "Mode {{mode}} · {{count}} cartes actuellement",
+      "toAppend": "Cartes à ajouter",
+      "fromFile": "depuis {{name}}",
+      "safe": "Les cartes existantes et leur progression ne seront pas modifiées.",
+      "title": "Étape 4 : finalisez le paquet",
+      "body": "Vérifiez et finalisez les réglages du paquet",
+      "newLanguage": "Saisissez une nouvelle langue",
+      "addLanguage": "Ajouter une langue…",
+      "descriptionPlaceholder": "Décrivez votre paquet",
+      "tagsPlaceholder": "Étiquettes séparées par des virgules",
+      "summary": "Résumé de l'import",
+      "file": "Fichier : {{name}}",
+      "cardsToImport": "Cartes à importer : {{count}}",
+      "confirm": "Confirmer et continuer"
+    },
+    "quick": {
+      "new": "Nouveau paquet",
+      "fromDeck": "Créer à partir d'un paquet",
+      "newDesc": "Créez un paquet vide et ajoutez des cartes plus tard.",
+      "fromDeckDesc": "Choisissez un paquet et réglez les options de copie."
+    }
   }
 }

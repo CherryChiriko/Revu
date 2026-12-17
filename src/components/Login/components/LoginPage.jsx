@@ -32,7 +32,6 @@ const LoginPage = ({ activeTheme }) => {
     <div
       className={`min-h-[100dvh] flex flex-col items-center justify-center p-4 ${activeTheme.background.app}`}
     >
-      <LanguageSwitcher activeTheme={activeTheme} className="mb-4" />
       {authLoading ? (
         <>
           <LoadingSpinner />
@@ -219,9 +218,7 @@ const LoginPage = ({ activeTheme }) => {
                   className={`${activeTheme.text.accent1} hover:underline font-semibold text-xs block w-full`}
                   onClick={handleToggleMode}
                 >
-                  {isSigningUp
-                    ? t("auth.haveAccount")
-                    : t("auth.noAccount")}
+                  {isSigningUp ? t("auth.haveAccount") : t("auth.noAccount")}
                 </button>
               )}
             </div>

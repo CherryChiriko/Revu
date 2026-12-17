@@ -131,7 +131,9 @@ export default function SpotlightTourModal({ activeTheme, steps, refs, tour }) {
       />
 
       <div
-        className={`fixed pointer-events-none transition-all duration-300 ease-out rounded-2xl ring-4 ${activeTheme.ring?.focus || "ring-indigo-500"}`}
+        className={`fixed pointer-events-none transition-all duration-300 ease-out rounded-2xl ring-4 ${
+          activeTheme.ring?.focus || "ring-indigo-500"
+        }`}
         style={{
           top: rect.top - PAD,
           left: rect.left - PAD,
@@ -166,7 +168,7 @@ export default function SpotlightTourModal({ activeTheme, steps, refs, tour }) {
                   className={`w-3.5 h-3.5 ${activeTheme.text.accent1}`}
                 />
               )}
-              {current.title}
+              {t(current.title)}
             </h2>
           </div>
 
@@ -184,7 +186,7 @@ export default function SpotlightTourModal({ activeTheme, steps, refs, tour }) {
           <p
             className={`text-xs leading-relaxed whitespace-pre-line ${activeTheme.text.secondary}`}
           >
-            {current.body}
+            {t(current.body)}
           </p>
         </div>
 

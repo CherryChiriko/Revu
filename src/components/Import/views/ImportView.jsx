@@ -16,11 +16,13 @@ import Step2 from "../steps/Step2";
 import Step3 from "../steps/Step3";
 import Step4 from "../steps/Step4";
 import FinalStep from "../steps/FinalStep";
+import { useTranslation } from "react-i18next";
 
 const NEW_STEPS = [1, 2, 3, 4, 5];
 const EXISTING_STEPS = [2, 3, 4, 5];
 
 const ImportView = () => {
+  const { t } = useTranslation();
   const activeTheme = useSelector(selectActiveTheme);
   const navigate = useNavigate();
   const logic = useImportLogic();
@@ -99,7 +101,7 @@ const ImportView = () => {
                 else logic.setCurrentStep(logic.currentStep - 1);
               }}
               className={`shrink-0 p-3 sm:p-2 rounded-full hover:${activeTheme.background.canvas} transition-colors ${activeTheme.text.muted} min-h-12 min-w-12 sm:min-h-0 sm:min-w-0 flex items-center justify-center active:scale-95`}
-              aria-label="Go back"
+              aria-label={t("common.goBack")}
             >
               <FontAwesomeIcon icon={faArrowLeft} className="text-lg" />
             </button>
@@ -107,12 +109,14 @@ const ImportView = () => {
               <h1
                 className={`text-xl sm:text-2xl font-bold ${activeTheme.text.primary} truncate`}
               >
-                Import Deck
+                {t("import.title")}
               </h1>
               <p className={`${activeTheme.text.secondary} text-sm truncate`}>
                 {logic.importMode === "existing"
-                  ? `Adding cards to "${logic.targetDeck?.name ?? "…"}"`
-                  : "Import flashcards from CSV/Excel files"}
+                  ? t("import.addingTo", {
+                      name: logic.targetDeck?.name ?? "…",
+                    })
+                  : t("import.subtitle")}
               </p>
             </div>
           </div>
