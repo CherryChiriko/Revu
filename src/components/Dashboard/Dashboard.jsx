@@ -30,6 +30,7 @@ import { StatCard } from "./StatCard";
 import { Toast } from "primereact/toast";
 import Header from "../General/ui/Header";
 import DashboardTutorial from "../Tutorial/components/DashboardTutorial";
+import { useTranslation } from "react-i18next";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -37,6 +38,7 @@ const Dashboard = () => {
   const activeTheme = useSelector(selectActiveTheme);
   const profile = useSelector(selectUserProfile);
   const toast = useRef(null);
+  const { t } = useTranslation();
 
   // Dynamic window resize listener to keep isMobile accurately updated
   const [isMobile, setIsMobile] = useState(
@@ -146,8 +148,8 @@ const Dashboard = () => {
               <button
                 type="button"
                 onClick={handleManualReplayTour}
-                title="Show me around"
-                aria-label="Show me around"
+                title={t("dashboard.tour")}
+                aria-label={t("dashboard.tour")}
                 className={`flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full shrink-0 transition-colors ${activeTheme.background.secondary} ${activeTheme.text.secondary} hover:${activeTheme.text.accent3}`}
               >
                 <FontAwesomeIcon
@@ -168,25 +170,25 @@ const Dashboard = () => {
         >
           <StatCard
             icon={faFire}
-            label="Streak"
-            value={`${globalStreak}d`}
+            label={t("dashboard.streak")}
+            value={t("dashboard.streakValue", { count: globalStreak })}
             activeTheme={activeTheme}
           />
           <StatCard
             icon={faClock}
-            label="Due"
+            label={t("dashboard.due")}
             value={cards_due_today}
             activeTheme={activeTheme}
           />
           <StatCard
             icon={faBullseye}
-            label="Mastered"
+            label={t("dashboard.mastered")}
             value={mastered_cards}
             activeTheme={activeTheme}
           />
           <StatCard
             icon={faBookOpen}
-            label="Decks"
+            label={t("nav.decks")}
             value={decks.length}
             activeTheme={activeTheme}
           />
@@ -205,13 +207,13 @@ const Dashboard = () => {
           >
             <div className="flex items-center justify-between">
               <h2 className="text-xl md:text-2xl font-bold">
-                Continue Learning
+                {t("dashboard.continue")}
               </h2>
               <button
                 onClick={() => navigate("/decks")}
                 className={`text-xs md:text-sm ${activeTheme.text.link}`}
               >
-                Browse{" "}
+                {t("dashboard.browse")}{" "}
                 <FontAwesomeIcon icon={faArrowRight} className="ml-0.5" />
               </button>
             </div>
@@ -225,13 +227,13 @@ const Dashboard = () => {
                   className="text-3xl md:text-4xl mb-3"
                 />
                 <p className="font-semibold mb-3 text-sm md:text-base">
-                  No decks yet
+                  {t("dashboard.noDecks")}
                 </p>
                 <button
                   onClick={() => navigate("/decks")}
                   className={`px-5 py-2 md:px-6 md:py-2 rounded-full text-sm font-semibold ${activeTheme.button.primary}`}
                 >
-                  Create Deck
+                  {t("dashboard.createDeck")}
                 </button>
               </div>
             ) : (
@@ -258,7 +260,7 @@ const Dashboard = () => {
                     <div
                       className={`${activeTheme.text.secondary} text-xs md:text-sm`}
                     >
-                      {deckPage} / {totalDeckPages}
+                      {t("common.pageOf", { page: deckPage, total: totalDeckPages })}
                     </div>
                     <button
                       type="button"

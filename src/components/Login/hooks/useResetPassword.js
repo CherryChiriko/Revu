@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../../../utils/supabaseClient";
+import { useTranslation } from "react-i18next";
 
 export function useResetPassword() {
+  const { t } = useTranslation();
   const [ready, setReady] = useState(false);
   const [checking, setChecking] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -53,11 +55,11 @@ export function useResetPassword() {
     setError(null);
 
     if (password.length < 6) {
-      setError("Password must be at least 6 characters.");
+      setError(t("auth.errors.passwordShort", { count: 6 }));
       return;
     }
     if (password !== confirm) {
-      setError("Passwords do not match.");
+      setError(t("account.errors.passwordMismatch"));
       return;
     }
 
@@ -69,7 +71,7 @@ export function useResetPassword() {
       if (updateError) throw updateError;
       setCompleted(true);
     } catch (err) {
-      setError(err.message || "Failed to reset password.");
+      setError(err.message || t("auth.errors.resetPasswordFailed"));
     } finally {
       setLoading(false);
     }

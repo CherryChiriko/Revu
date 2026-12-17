@@ -20,7 +20,6 @@ import {
   selectTotalSolidCards,
 } from "../../../slices/deckSlice";
 import { selectGlobalStreakState } from "../../../slices/streakSlice";
-import { selectSettings } from "../../../slices/settingsSlice";
 
 import { useActivityAnalytics } from "../hooks/useActivityAnalytics";
 import useLearningAnalytics from "../../../hooks/useLearningAnalytics"; // Import the custom hook
@@ -29,10 +28,10 @@ import Header from "../../General/ui/Header";
 import { SettingCard } from "../../General/ui/SettingCard";
 import { SegmentedBar } from "../../General/ui/SegmentedBar";
 
-import { formatDate } from "../../../utils/dateHelper";
+import { formatDateKey, formatNumber, formatPercent } from "../../../lib/format";
+import { useTranslation } from "react-i18next";
 
 export default function ActivityPage() {
-  const settings = useSelector(selectSettings);
   const totalActivity = useSelector(selectTotalActivity);
   const activeDays = useSelector(selectActiveDaysCount);
   const decks = useSelector(selectDecks);
@@ -41,6 +40,7 @@ export default function ActivityPage() {
   const masteredCards = useSelector(selectTotalMasteredCards);
   const streakState = useSelector(selectGlobalStreakState);
   const userId = useSelector((state) => state.auth?.user?.id);
+  const { t } = useTranslation();
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
   const {
@@ -71,8 +71,8 @@ export default function ActivityPage() {
     >
       <div className="max-w-screen-xl mx-auto space-y-5 md:space-y-6">
         <Header
-          title="Activity"
-          description="Track your learning streaks, historical review data, and daily retention metrics."
+          title={t("nav.activity")}
+          description={t("activity.description")}
           activeTheme={activeTheme}
         />
 
@@ -80,7 +80,7 @@ export default function ActivityPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3">
           <SettingCard
             icon={faCalendarDays}
-            title="Active Days"
+            title={t("activity.activeDays")}
             activeTheme={activeTheme}
             isMobile={isMobile}
           >
@@ -93,14 +93,14 @@ export default function ActivityPage() {
               <p
                 className={`${activeTheme.text.secondary} text-[11px] md:text-sm mt-1 leading-tight`}
               >
-                {consistencyScore}% consistency
+                {t("activity.consistency", { value: formatPercent(consistencyScore / 100) })}
               </p>
             </div>
           </SettingCard>
 
           <SettingCard
             icon={faBookOpen}
-            title="Cards Studied"
+            title={t("activity.cardsStudied")}
             activeTheme={activeTheme}
             isMobile={isMobile}
           >
@@ -113,15 +113,14 @@ export default function ActivityPage() {
               <p
                 className={`${activeTheme.text.secondary} text-[11px] md:text-sm mt-1 leading-tight`}
               >
-                {totalActivity.cardsLearned} learned ·{" "}
-                {totalActivity.cardsReviewed} rev.
+                {t("activity.learnedReviewed", { learned: totalActivity.cardsLearned, reviewed: totalActivity.cardsReviewed })}
               </p>
             </div>
           </SettingCard>
 
           <SettingCard
             icon={faGaugeHigh}
-            title="Cards / Day"
+            title={t("activity.cardsPerDay")}
             activeTheme={activeTheme}
             isMobile={isMobile}
           >
@@ -129,19 +128,19 @@ export default function ActivityPage() {
               <h3
                 className={`${activeTheme.text.primary} text-xl md:text-3xl font-black leading-none`}
               >
-                {averageCardsPerActiveDay}
+                {formatNumber(averageCardsPerActiveDay)}
               </h3>
               <p
                 className={`${activeTheme.text.secondary} text-[11px] md:text-sm mt-1 leading-tight`}
               >
-                Avg. active day
+                {t("activity.avgActiveDay")}
               </p>
             </div>
           </SettingCard>
 
           <SettingCard
             icon={faFire}
-            title="Best Streak"
+            title={t("activity.bestStreak")}
             activeTheme={activeTheme}
             isMobile={isMobile}
           >
@@ -149,12 +148,12 @@ export default function ActivityPage() {
               <h3
                 className={`${activeTheme.text.primary} text-xl md:text-3xl font-black leading-none`}
               >
-                {bestStreak || 0}d
+                {t("dashboard.streakValue", { count: bestStreak || 0 })}
               </h3>
               <p
                 className={`${activeTheme.text.secondary} text-[11px] md:text-sm mt-1 leading-tight`}
               >
-                Now: {currentStreak || 0}d ({streakState})
+                {t("activity.streakNow", { value: t("dashboard.streakValue", { count: currentStreak || 0 }), state: t(`activity.streakState.${streakState}`, streakState) })}
               </p>
             </div>
           </SettingCard>
@@ -165,7 +164,7 @@ export default function ActivityPage() {
           {/* Recent Work chart */}
           <SettingCard
             icon={faChartLine}
-            title="Recent Work"
+            title={t("activity.recentWork")}
             activeTheme={activeTheme}
             isMobile={isMobile}
           >
@@ -187,9 +186,10 @@ export default function ActivityPage() {
                     className="flex-1 h-full flex flex-col justify-end min-w-0"
                   >
                     <div
-                      title={`${formatDate(day.date, settings.dateFormat)}: ${
-                        day.cardsStudied
-                      } cards`}
+                      title={t("activity.dayTitle", {
+                        date: formatDateKey(day.date),
+                        count: day.cardsStudied,
+                      })}
                       className={`h-full rounded-md md:rounded-lg flex flex-col justify-end overflow-hidden ${activeTheme.background.canvas}`}
                     >
                       <div
@@ -212,7 +212,7 @@ export default function ActivityPage() {
                     <span
                       className={`${activeTheme.text.secondary} text-[10px] md:text-[11px] mt-1.5 md:mt-2 text-center`}
                     >
-                      {day.date.slice(8)}
+                      {formatDateKey(day.date, { day: "numeric" })}
                     </span>
                   </div>
                 );
@@ -226,20 +226,20 @@ export default function ActivityPage() {
                 <span
                   className={`inline-block w-3 h-3 rounded-sm ${activeTheme.background.accent2}`}
                 />
-                Learned
+                {t("activity.learned")}
               </span>
               <span className="flex items-center gap-1.5">
                 <span
                   className={`inline-block w-3 h-3 rounded-sm ${activeTheme.background.accent1}`}
                 />
-                Reviewed
+                {t("activity.reviewed")}
               </span>
             </div>
           </SettingCard>
 
           {/* Mastery */}
           <SettingCard
-            title="Mastery Progress"
+            title={t("activity.masteryProgress")}
             icon={faBullseye}
             activeTheme={activeTheme}
             isMobile={isMobile}
@@ -254,19 +254,22 @@ export default function ActivityPage() {
                 const segments = [
                   {
                     key: "familiar",
-                    label: "familiar",
+                    label: t("mastery.familiar"),
+                    legend: t("masteryCount.familiar", { count: familiarCards }),
                     count: familiarCards,
                     colorClass: activeTheme.background.accent1,
                   },
                   {
                     key: "solid",
-                    label: "solid",
+                    label: t("mastery.solid"),
+                    legend: t("masteryCount.solid", { count: solidCards }),
                     count: solidCards,
                     colorClass: activeTheme.background.accent2,
                   },
                   {
                     key: "mastered",
-                    label: "mastered",
+                    label: t("mastery.mastered"),
+                    legend: t("masteryCount.mastered", { count: masteredCards }),
                     count: masteredCards,
                     colorClass: activeTheme.background.accent3,
                   },
@@ -278,12 +281,12 @@ export default function ActivityPage() {
                       <h3
                         className={`${activeTheme.text.primary} text-2xl md:text-3xl font-black`}
                       >
-                        {masteredPct}%
+                        {formatPercent(masteredPct / 100)}
                       </h3>
                       <p
                         className={`${activeTheme.text.secondary} text-xs md:text-sm mt-1`}
                       >
-                        {masteredCards} of {total} studied cards mastered
+                        {t("activity.masteredOf", { count: masteredCards, total })}
                       </p>
                     </div>
 
@@ -300,15 +303,14 @@ export default function ActivityPage() {
               <p
                 className={`${activeTheme.text.muted} text-[11px] md:text-xs text-center leading-relaxed`}
               >
-                Mastery reflects how resilient a memory has become — moving from
-                "familiar" to "solid" and finally "mastered".
+                {t("activity.masteryHint")}
               </p>
             </div>
           </SettingCard>
 
           {/* Connected Character Accuracy Card */}
           <SettingCard
-            title="Character Accuracy"
+            title={t("activity.charAccuracy")}
             icon={faLayerGroup}
             activeTheme={activeTheme}
             isMobile={isMobile}
@@ -318,22 +320,21 @@ export default function ActivityPage() {
             >
               {characterDeckCount === 0 ? (
                 <div>
-                  <p className="text-xl font-bold">No character decks</p>
+                  <p className="text-xl font-bold">{t("activity.noCharDecks")}</p>
                   <p
                     className={`${activeTheme.text.secondary} mt-2 text-xs md:text-sm leading-relaxed`}
                   >
-                    Once you study character decks, this panel will display
-                    writing accuracy and trouble areas.
+                    {t("activity.noCharDecksHint")}
                   </p>
                 </div>
               ) : isAnalyticsLoading ? (
                 <p className={`${activeTheme.text.secondary} text-sm`}>
-                  Loading character data...
+                  {t("activity.loadingChars")}
                 </p>
               ) : troubleCharacters.length > 0 ? (
                 <div className="space-y-3">
                   <p className="text-sm font-semibold">
-                    Characters Needing Practice:
+                    {t("activity.needPractice")}
                   </p>
                   <div className="space-y-2 max-h-48 overflow-y-auto">
                     {troubleCharacters.map((char) => (
@@ -345,8 +346,7 @@ export default function ActivityPage() {
                           {char.character}
                         </span>
                         <span className={`${activeTheme.text.secondary}`}>
-                          {char.avgMistakes} avg mistakes (
-                          {char.accuracyPercentage}% accuracy)
+                          {t("activity.charStats", { mistakes: formatNumber(char.avgMistakes), accuracy: formatPercent(char.accuracyPercentage / 100) })}
                         </span>
                       </div>
                     ))}
@@ -354,12 +354,11 @@ export default function ActivityPage() {
                 </div>
               ) : (
                 <div>
-                  <p className="text-2xl font-black">High Accuracy!</p>
+                  <p className="text-2xl font-black">{t("activity.highAccuracy")}</p>
                   <p
                     className={`${activeTheme.text.secondary} mt-2 text-xs md:text-sm leading-relaxed`}
                   >
-                    No problem characters detected in recent review cycles. Keep
-                    up the good work!
+                    {t("activity.highAccuracyHint")}
                   </p>
                 </div>
               )}

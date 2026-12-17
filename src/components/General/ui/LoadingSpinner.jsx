@@ -1,12 +1,15 @@
 // src/components/General/ui/LoadingSpinner.jsx
 import { useSelector } from "react-redux";
 import { selectActiveTheme } from "../../../slices/themeSlice";
+import { useTranslation } from "react-i18next";
 
 export default function LoadingSpinner({
-  label = "Loading...",
+  label,
   fullScreen = false,
 }) {
   const activeTheme = useSelector(selectActiveTheme);
+  const { t } = useTranslation();
+  label = label ?? t("common.loading");
   const [c1, c2] = activeTheme.gradients.colors.slice(-2); // two most vivid accent colors
 
   const wrapperCls = fullScreen

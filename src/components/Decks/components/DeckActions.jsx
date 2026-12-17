@@ -10,13 +10,15 @@ import {
   faListCheck,
 } from "@fortawesome/free-solid-svg-icons";
 
+// Labels: decks.answerModes.<type>
 const ANSWER_MODE_BUTTONS = [
-  ["freehand", faPenNib, "Freehand: write your answer, then compare"],
-  ["text", faKeyboard, "Type: type your answer, then it's checked"],
-  ["quiz", faListCheck, "Quiz: multiple choice"],
+  ["freehand", faPenNib],
+  ["text", faKeyboard],
+  ["quiz", faListCheck],
 ];
 import { useCharacterPracticeAccess } from "../../../hooks/useCharacterPracticeAccess";
 import PaywallModal from "../../Paywall/PaywallModal";
+import { useTranslation } from "react-i18next";
 
 export function DeckActions({
   showLearn,
@@ -28,6 +30,7 @@ export function DeckActions({
   isCharacterMode,
   onOpenPlans,
 }) {
+  const { t } = useTranslation();
   const [showPaywall, setShowPaywall] = useState(false);
   const [paywallKind, setPaywallKind] = useState("character");
   const { canStartPractice, isPro } = useCharacterPracticeAccess();
@@ -58,13 +61,13 @@ export function DeckActions({
   };
 
   const largeClasses =
-    "flex-1 py-2 rounded-lg font-semibold flex items-center justify-center";
+    "flex-1 min-w-0 px-2 py-2 rounded-lg font-semibold flex items-center justify-center text-center";
   const compactClasses =
     "h-7 px-2.5 rounded-full flex items-center gap-1.5 text-xs font-semibold";
 
   return (
     <>
-      <div className={large ? "mt-3 flex space-x-3" : "flex space-x-2"}>
+      <div className={large ? "mt-3 flex gap-3" : "flex flex-wrap gap-2"}>
         {showLearn && (
           <button
             onClick={(e) => onButtonClick(e, "learn")}
@@ -76,7 +79,7 @@ export function DeckActions({
               icon={faGraduationCap}
               className={large ? "mr-2" : "w-3 h-3"}
             />
-            Learn
+            {t("decks.learn")}
           </button>
         )}
         {showReview && (
@@ -90,14 +93,14 @@ export function DeckActions({
               icon={faRedo}
               className={large ? "mr-2" : "w-3 h-3"}
             />
-            {`Review (${due})`}
+            {t("decks.review", { count: due })}
           </button>
         )}
         {large && (
           <button
             onClick={(e) => onButtonClick(e, "weak")}
-            title="Drill the cards you struggle with most"
-            aria-label="Weak cards"
+            title={t("decks.weakTitle")}
+            aria-label={t("decks.weak")}
             className={`px-3 rounded-lg font-semibold flex items-center justify-center border ${activeTheme.border.secondary} ${activeTheme.text.secondary}`}
           >
             <FontAwesomeIcon icon={faBullseye} />
@@ -106,12 +109,12 @@ export function DeckActions({
         {large &&
           showReview &&
           !isCharacterMode &&
-          ANSWER_MODE_BUTTONS.map(([type, icon, label]) => (
+          ANSWER_MODE_BUTTONS.map(([type, icon]) => (
             <button
               key={type}
               onClick={(e) => onButtonClick(e, type)}
-              title={label}
-              aria-label={label}
+              title={t(`decks.answerModes.${type}`)}
+              aria-label={t(`decks.answerModes.${type}`)}
               className={`px-3 rounded-lg font-semibold flex items-center justify-center border ${activeTheme.border.secondary} ${activeTheme.text.secondary}`}
             >
               <FontAwesomeIcon icon={icon} />
@@ -126,19 +129,13 @@ export function DeckActions({
         activeTheme={activeTheme}
         {...(paywallKind === "weak"
           ? {
-              title: "Weak Cards is a Pro feature",
-              description:
-                "Drill the cards you keep getting wrong, any time — not just when they're due.",
-              features: [
-                "Weak Cards sessions for every deck",
-                "Unlimited Character Practice",
-                "Unlimited imports",
-              ],
+              title: t("decks.weakPaywall.title"),
+              description: t("decks.weakPaywall.description"),
+              features: t("decks.weakPaywall.features", { returnObjects: true }),
             }
           : {
-              title: "Daily Limit Reached",
-              description:
-                "You've used your 1 free Character Practice session for today. Upgrade to Pro for unlimited daily sessions and custom batch sizes!",
+              title: t("decks.dailyLimit.title"),
+              description: t("decks.dailyLimit.description", { count: 1 }),
             })}
       />
     </>

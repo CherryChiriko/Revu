@@ -7,7 +7,8 @@ import { updateLocalProfile } from "../../../slices/userSlice";
 import { supabase } from "../../../utils/supabaseClient";
 import { useSettingSave } from "../hooks/useSettingsSave";
 import { isDemoUserId } from "../../../utils/demoMode";
-import { LANGUAGES, useT } from "../../../i18n";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "../../General/ui/LanguageSwitcher";
 import {
   faCalendarDays,
   faGlobe,
@@ -22,7 +23,7 @@ export function DisplaySection({
   dispatch,
   isMobile,
 }) {
-  const t = useT();
+  const { t } = useTranslation();
   const set = (key, value) => dispatch(updateSettings({ [key]: value }));
 
   const { handleSave, saveState } = useSettingSave(async () => {
@@ -71,26 +72,13 @@ export function DisplaySection({
       isMobile={isMobile}
       isSettings={true}
     >
-      {/* UI language — applies immediately, stored on this device only */}
+      {/* UI language — applies immediately, stored on this device (localStorage "revu.lang") */}
       <div>
         <div className="font-semibold mb-2 text-sm md:text-base">
           <FontAwesomeIcon icon={faGlobe} className="mr-2" />
           {t("settings.display.language")}
         </div>
-        <div
-          className={`p-1 rounded-xl ${activeTheme.background.canvas} flex gap-1`}
-        >
-          {Object.entries(LANGUAGES).map(([code, { label }]) => (
-            <SegmentButton
-              key={code}
-              active={settings.uiLanguage === code}
-              onClick={() => set("uiLanguage", code)}
-              activeTheme={activeTheme}
-            >
-              {label}
-            </SegmentButton>
-          ))}
-        </div>
+        <LanguageSwitcher activeTheme={activeTheme} />
       </div>
 
       {/* Week start */}
@@ -100,7 +88,7 @@ export function DisplaySection({
           {t("settings.display.weekStart")}
         </div>
         <div
-          className={`p-1 rounded-xl ${activeTheme.background.canvas} flex gap-1`}
+          className={`p-1 rounded-xl ${activeTheme.background.canvas} flex flex-wrap gap-1`}
         >
           <SegmentButton
             active={settings.dateFormat === "monday"}
@@ -126,7 +114,7 @@ export function DisplaySection({
           {t("settings.display.deckView")}
         </div>
         <div
-          className={`p-1 rounded-xl ${activeTheme.background.canvas} flex gap-1`}
+          className={`p-1 rounded-xl ${activeTheme.background.canvas} flex flex-wrap gap-1`}
         >
           <SegmentButton
             active={settings.defaultDeckView === "large"}
@@ -152,7 +140,7 @@ export function DisplaySection({
           Heatmap
         </div>
         <div
-          className={`p-1 rounded-xl ${activeTheme.background.canvas} flex gap-1`}
+          className={`p-1 rounded-xl ${activeTheme.background.canvas} flex flex-wrap gap-1`}
         >
           <SegmentButton
             active={settings.heatmapMetric === "consistency"}

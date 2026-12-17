@@ -3,15 +3,17 @@ import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { selectActiveTheme } from "../../slices/themeSlice";
+import { useTranslation } from "react-i18next";
 
 const NavItem = ({ item, isMobile = false }) => {
+  const { t } = useTranslation();
   const activeTheme = useSelector(selectActiveTheme);
   const location = useLocation();
   const isActive = location.pathname === item.path;
   const isDisabled = item.disabled || isActive;
 
   const baseClasses = `
-    inline-flex items-center whitespace-nowrap rounded-lg text-sm font-medium
+    inline-flex items-center min-w-0 rounded-lg text-sm font-medium
     transition-all duration-200 no-underline select-none
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1
     ${activeTheme.ring.focus}
@@ -42,7 +44,7 @@ const NavItem = ({ item, isMobile = false }) => {
       {React.cloneElement(item.icon, {
         className: `${item.icon.props.className || ""} w-5 h-5`,
       })}
-      <span>{item.label}</span>
+      <span>{t(item.labelKey)}</span>
     </Element>
   );
 };

@@ -12,6 +12,8 @@ import {
   selectSettings,
 } from "../../slices/settingsSlice";
 import { getTodayISO } from "../../utils/dateHelper";
+import { useTranslation } from "react-i18next";
+import { formatDateKey, formatPercent } from "../../lib/format";
 
 function generateCalendarGrid(dataMap, weeksToShow = 4, weekStart = "monday") {
   const today = new Date();
@@ -61,6 +63,7 @@ function generateCalendarGrid(dataMap, weeksToShow = 4, weekStart = "monday") {
 }
 
 export const Heatmap = ({ activeTheme, isMobile }) => {
+  const { t, i18n } = useTranslation();
   const COLORS = activeTheme.gradients.colors;
   const heatmapMetric = useSelector(selectHeatmapMetric);
   const dailyGoal = useSelector(selectDailyGoal);
@@ -73,10 +76,13 @@ export const Heatmap = ({ activeTheme, isMobile }) => {
   const TODAY_ISO = useMemo(() => getTodayISO(), []);
 
   const weekdayLabels = useMemo(() => {
-    return weekStart === "sunday"
-      ? ["S", "M", "T", "W", "T", "F", "S"]
-      : ["M", "T", "W", "T", "F", "S", "S"];
-  }, [weekStart]);
+    // Narrow localized weekday names; 2024-01-07 is a Sunday.
+    const fmt = new Intl.DateTimeFormat(i18n.resolvedLanguage, { weekday: "narrow", timeZone: "UTC" });
+    const offset = weekStart === "sunday" ? 0 : 1;
+    return Array.from({ length: 7 }, (_, i) =>
+      fmt.format(new Date(Date.UTC(2024, 0, 7 + ((i + offset) % 7)))),
+    );
+  }, [weekStart, i18n.resolvedLanguage]);
 
   const heatmapData = useMemo(() => {
     if (heatmapMetric === "consistency") return consistencyHeatmapData;
@@ -133,14 +139,14 @@ export const Heatmap = ({ activeTheme, isMobile }) => {
       }`}
     >
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <h4 className="font-semibold">Activity</h4>
+      <div className="flex flex-wrap items-center justify-between gap-x-2">
+        <h4 className="font-semibold">{t("nav.activity")}</h4>
         <div className="text-xs opacity-60">
           {heatmapMetric === "consistency"
-            ? "daily objectives reached"
+            ? t("heatmap.goalsReached")
             : heatmapMetric === "learned"
-              ? "cards learned"
-              : "cards studied"}
+              ? t("heatmap.cardsLearned")
+              : t("heatmap.cardsStudied")}
         </div>
       </div>
 
@@ -181,7 +187,7 @@ export const Heatmap = ({ activeTheme, isMobile }) => {
                 return (
                   <div
                     key={idx}
-                    title={`${c.iso}: ${c.value}%`}
+                    title={t("heatmap.cellTitle", { date: formatDateKey(c.iso), value: formatPercent(c.value / 100) })}
                     className={`rounded-sm flex items-center justify-center font-medium
                       ${isMobile ? "w-6 h-6 text-[10px]" : "w-7 h-7 text-xs"}
                       ${isToday ? `border-2 ${activeTheme.border.card}` : ""}
@@ -211,7 +217,7 @@ export const Heatmap = ({ activeTheme, isMobile }) => {
           isMobile ? "text-[10px]" : "text-xs"
         }`}
       >
-        <span>0%</span>
+        <span>{formatPercent(0)}</span>
         <div className="flex space-x-1">
           {COLORS.map((hex, index) => (
             <div
@@ -221,7 +227,7 @@ export const Heatmap = ({ activeTheme, isMobile }) => {
             />
           ))}
         </div>
-        <span>100%</span>
+        <span>{formatPercent(1)}</span>
       </div>
 
       {/* Action Button */}
@@ -231,7 +237,7 @@ export const Heatmap = ({ activeTheme, isMobile }) => {
           isMobile ? "text-xs py-1.5" : "text-sm py-2 "
         } ${activeTheme.button.secondary} ${activeTheme.text.secondary}`}
       >
-        View activity
+        {t("heatmap.viewActivity")}
       </Link>
     </div>
   );

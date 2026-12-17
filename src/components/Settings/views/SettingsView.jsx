@@ -9,9 +9,11 @@ import { selectUserProfile } from "../../../slices/userSlice";
 import { selectSettings } from "../../../slices/settingsSlice";
 import { AvatarDisplay } from "../../General/ui/AvatarDisplay";
 import Header from "../../General/ui/Header";
+import { useTranslation } from "react-i18next";
 
 export default function SettingsView() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { logout } = useAuth();
   const activeTheme = useSelector(selectActiveTheme);
   const profile = useSelector(selectUserProfile);
@@ -29,7 +31,7 @@ export default function SettingsView() {
       <div className="max-w-screen-xl mx-auto space-y-6">
         {/* ── Header ── */}
         <Header
-          title="Settings"
+          title={t("nav.settings")}
           activeTheme={activeTheme}
           leftElement={
             <div className="w-16 h-16 rounded-xl overflow-hidden shadow">
@@ -48,7 +50,7 @@ export default function SettingsView() {
               className={`inline-flex items-center justify-center gap-2 text-sm px-2 py-1 md:text-base md:px-4 md:py-2 rounded-lg ${activeTheme.button.danger} font-semibold transition-colors`}
             >
               <FontAwesomeIcon icon={faArrowRightFromBracket} />
-              Logout
+              {t("settings.logout")}
             </button>
           }
           layout="row"

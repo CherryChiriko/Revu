@@ -8,6 +8,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { App as CapacitorApp } from "@capacitor/app"; // 👈 Added import
 import { Capacitor } from "@capacitor/core"; // 👈 Added import
+import { useTranslation } from "react-i18next";
 
 const PAD = 10;
 const POPOVER_WIDTH = 340;
@@ -15,6 +16,7 @@ const GAP = 16;
 const ESTIMATED_POPOVER_HEIGHT = 200;
 
 export default function SpotlightTourModal({ activeTheme, steps, refs, tour }) {
+  const { t } = useTranslation();
   const { step, isLastStep, handleNext, handleBack, handleFinish } = tour;
   const [rect, setRect] = useState(null);
   const current = steps[step];
@@ -172,7 +174,7 @@ export default function SpotlightTourModal({ activeTheme, steps, refs, tour }) {
             type="button"
             onClick={handleFinish}
             className={`p-1 -mr-1 -mt-1 rounded-lg transition-colors outline-none focus:ring-2 ${activeTheme.link.hoverBg} ${activeTheme.ring.focus} ${activeTheme.text.secondary}`}
-            aria-label="close tour"
+            aria-label={t("tour.close")}
           >
             <FontAwesomeIcon icon={faXmark} className="w-3.5 h-3.5 block" />
           </button>
@@ -193,7 +195,7 @@ export default function SpotlightTourModal({ activeTheme, steps, refs, tour }) {
             type="button"
             onClick={handleBack}
             disabled={step === 0}
-            aria-label="Previous"
+            aria-label={t("tour.previous")}
             className={`p-1.5 rounded-lg transition-colors ${
               step === 0
                 ? "invisible"
@@ -221,7 +223,7 @@ export default function SpotlightTourModal({ activeTheme, steps, refs, tour }) {
             onClick={isLastStep ? handleFinish : handleNext}
             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold shadow-sm transition-transform active:scale-95 ${activeTheme.text.activeButton} ${activeTheme.button.primary}`}
           >
-            {isLastStep ? "Done" : "Next"}
+            {isLastStep ? t("tour.done") : t("tour.next")}
             <FontAwesomeIcon
               icon={isLastStep ? faCheck : faArrowRight}
               className="w-3 h-3"

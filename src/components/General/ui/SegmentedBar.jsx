@@ -36,7 +36,7 @@ export const SegmentedBar = ({
             key={seg.key}
             className={`h-full transition-all duration-300 ease-in-out ${seg.colorClass}`}
             style={{ width: `${seg.pct}%` }}
-            title={`${seg.label}: ${seg.count}`}
+            title={`${seg.label} (${seg.count})`}
           />
         ))}
       </div>
@@ -51,7 +51,7 @@ export const SegmentedBar = ({
                   activeTheme?.text?.muted || "text-gray-500"
                 } text-[11px] font-medium leading-none`}
               >
-                {seg.count} {seg.label}
+                {seg.legend ?? `${seg.count} ${seg.label}`}
               </span>
             </div>
           ))}

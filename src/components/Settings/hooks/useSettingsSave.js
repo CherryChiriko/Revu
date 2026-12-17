@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export function useSettingSave(saveFunction) {
+  const { t } = useTranslation();
   const [saveState, setSaveState] = useState("idle"); // idle | saving | saved | error
 
   const handleSave = async (...args) => {
@@ -16,10 +18,10 @@ export function useSettingSave(saveFunction) {
   };
 
   const saveLabel = {
-    idle: "Save changes",
-    saving: "Saving…",
-    saved: "Saved",
-    error: "Try again",
+    idle: t("common.saveChanges"),
+    saving: t("common.saving"),
+    saved: t("common.saved"),
+    error: t("common.tryAgain"),
   }[saveState];
 
   return { handleSave, saveState, saveLabel };

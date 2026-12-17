@@ -1,4 +1,6 @@
-import { DEFAULT_PLAN_ID, plans } from "../data/plans";
+import { DEFAULT_PLAN_ID, PLAN, SUB_STATUS, plans } from "../data/plans";
+import i18n from "../i18n";
+import { formatDate as formatLocaleDate } from "../lib/format";
 
 export const getPlanById = (planId) =>
   plans.find((plan) => plan.id === planId) ??
@@ -10,23 +12,19 @@ export const getCurrentBillingMonth = (date = new Date()) =>
 export function normalizeSubscription(profile) {
   if (!profile) {
     return {
-      planId: "free",
-      status: "active",
-      plan: plans.find((p) => p.id === "free") || { name: "Free" },
+      planId: PLAN.FREE,
+      status: SUB_STATUS.NONE,
+      plan: getPlanById(PLAN.FREE),
       importedCardsThisMonth: 0,
     };
   }
 
-  // DB column is plan_id
-  const rawPlanId = profile.plan_id || "free";
-  const planId = rawPlanId.toLowerCase();
-
-  // Find corresponding plan config from plans data array
-  const matchedPlan = plans.find((p) => p.id === planId) || plans[0];
+  const planId = getPlanById(profile.plan_id).id;
+  const matchedPlan = getPlanById(planId);
 
   return {
     planId,
-    status: profile.subscription_status || "active",
+    status: profile.subscription_status || SUB_STATUS.NONE,
     plan: matchedPlan,
     // counter from a previous month no longer applies
     importedCardsThisMonth:
@@ -55,39 +53,57 @@ export const getImportLimitMessage = (profile, requestedCount) => {
   const remaining = getRemainingImports(profile);
   if (requestedCount <= remaining) return null;
 
-  return `Free imports are limited to ${subscription.plan.importLimit} cards per month. You have ${remaining} remaining this month.`;
+  return i18n.t("plans.importLimitMessage", {
+    limit: subscription.plan.importLimit,
+    count: remaining,
+  });
 };
 
-export function getExpiryStatus(profile) {
-  if (
-    !profile ||
-    profile.plan_id === "free" ||
-    profile.plan_id === "lifetime"
-  ) {
-    return { state: "none" };
-  }
+const DAY_MS = 1000 * 60 * 60 * 24;
 
-  const periodEnd = profile.pro_current_period_end
+// One reading of the billing columns for every screen: state + message keys.
+// Copy is resolved at render time with expiryCopy(status, t) so it follows the UI language.
+export function getExpiryStatus(profile) {
+  const { planId, status } = normalizeSubscription(profile);
+  const periodEnd = profile?.pro_current_period_end
     ? new Date(profile.pro_current_period_end)
     : null;
+  const daysLeft = periodEnd
+    ? Math.max(0, Math.ceil((periodEnd - new Date()) / DAY_MS))
+    : null;
 
-  if (profile.subscription_status === "expired") {
-    return { state: "expired" };
+  if (planId === PLAN.LIFETIME) return { state: "lifetime", key: "lifetime" };
+
+  switch (status) {
+    case SUB_STATUS.EXPIRED:
+      return { state: "expired", periodEnd, key: periodEnd ? "expired" : "expiredNoDate" };
+    case SUB_STATUS.PAST_DUE:
+      return { state: "past_due", periodEnd, key: "pastDue" };
+    case SUB_STATUS.CANCELING:
+      return { state: "canceling", periodEnd, daysLeft, key: "canceling" };
+    case SUB_STATUS.ACTIVE:
+      if (planId === PLAN.FREE) break;
+      return {
+        state: daysLeft != null && daysLeft <= 7 ? "renewing_soon" : "active",
+        periodEnd,
+        daysLeft,
+        key: periodEnd ? "active" : "activeNoDate",
+      };
+    default:
+      break;
   }
+  return { state: "none", key: null };
+}
 
-  if (profile.subscription_status === "past_due") {
-    return { state: "past_due", periodEnd };
-  }
-
-  if (!periodEnd) return { state: "none" };
-
-  const daysLeft = Math.ceil((periodEnd - new Date()) / (1000 * 60 * 60 * 24));
-
-  if (profile.pro_cancel_at_period_end) {
-    return { state: "canceling", daysLeft, periodEnd };
-  }
-  if (daysLeft <= 7) {
-    return { state: "renewing_soon", daysLeft, periodEnd };
-  }
-  return { state: "active", daysLeft, periodEnd };
+// Localized { label, detail } for a getExpiryStatus() result.
+export function expiryCopy(status, t) {
+  if (!status?.key) return { ...status, label: null, detail: null };
+  const date = status.periodEnd
+    ? formatLocaleDate(status.periodEnd, { day: "numeric", month: "short", year: "numeric" })
+    : "";
+  return {
+    ...status,
+    label: t(`billing.${status.key}.label`),
+    detail: t(`billing.${status.key}.detail`, { date, count: status.daysLeft ?? 0 }),
+  };
 }

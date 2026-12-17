@@ -1,6 +1,7 @@
 // src/components/DeckMenu/components/DeckDelete.jsx
 import React from "react";
 import ConfirmationDialog from "../../General/ui/ConfirmationDialog";
+import { useTranslation } from "react-i18next";
 
 export default function DeckDelete({
   deckData,
@@ -8,6 +9,7 @@ export default function DeckDelete({
   onConfirm,
   onCancel,
 }) {
+  const { t } = useTranslation();
   if (!deckData) return null;
 
   return (
@@ -23,10 +25,10 @@ export default function DeckDelete({
         <ConfirmationDialog
           activeTheme={activeTheme}
           variant="danger"
-          title={`Delete "${deckData.name || "this deck"}"?`}
-          description="This deck and all its cards will be permanently removed. This cannot be undone."
-          confirmText="Delete deck"
-          cancelText="Cancel"
+          title={deckData.name ? t("deckMenu.deleteTitle", { name: deckData.name }) : t("deckMenu.deleteThis")}
+          description={t("deckMenu.deleteDescription")}
+          confirmText={t("deckMenu.deleteDeck")}
+          cancelText={t("common.cancel")}
           onConfirm={onConfirm}
           onCancel={onCancel}
         />

@@ -17,6 +17,7 @@ import { useUpgradeToPro } from "../../hooks/useUpgradeToPro";
 
 import { useSelector } from "react-redux";
 import { selectExpiryStatus } from "../../slices/userSlice";
+import { useTranslation } from "react-i18next";
 
 export function SettingsPage({
   profile,
@@ -107,6 +108,7 @@ export function SettingsPage({
 }
 
 export function SettingsAccountPage({ profile, activeTheme, dispatch }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const handleBack = () => {
@@ -122,7 +124,7 @@ export function SettingsAccountPage({ profile, activeTheme, dispatch }) {
       <div className="flex items-start gap-3">
         <button
           onClick={handleBack}
-          aria-label="Go back"
+          aria-label={t("common.goBack")}
           className={`
                         mt-0.5 px-3 shrink-0 flex items-center justify-center
                         ${activeTheme.text.muted}

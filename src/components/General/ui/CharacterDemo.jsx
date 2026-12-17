@@ -1,8 +1,10 @@
 import React from "react";
 import { useHanziWriter } from "../../Study/hooks/useHanziWriter";
+import { useTranslation } from "react-i18next";
 
 // 1. Isolated character rendering canvas concern
 export const CharacterCanvas = ({ character, displayState, activeTheme }) => {
+  const { t } = useTranslation();
   const strokeColor = activeTheme.isDark
     ? "rgb(212,212,212)"
     : "rgb(55, 65, 81)";
@@ -23,7 +25,7 @@ export const CharacterCanvas = ({ character, displayState, activeTheme }) => {
       ref={containerRef}
       className={`${activeTheme.background.canvas} border-2 ${activeTheme.border.card} rounded-xl shadow-sm transition-all mx-auto relative w-[80px] h-[80px]`}
       role="region"
-      aria-label="Character canvas slot"
+      aria-label={t("common.characterCanvas")}
     />
   );
 };

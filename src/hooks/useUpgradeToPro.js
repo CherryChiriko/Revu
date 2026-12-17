@@ -66,7 +66,7 @@ export function useUpgradeToPro() {
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({
-            planId, // 'pro' | 'ai' | 'lifetime'
+            planId, // PLAN.PRO | PLAN.LIFETIME
             billingCycle, // 'monthly' | 'annual'
           }),
         },

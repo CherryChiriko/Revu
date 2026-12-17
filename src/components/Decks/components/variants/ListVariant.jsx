@@ -6,18 +6,16 @@ import { DeckActions } from "../DeckActions";
 import { DeckBadges } from "../DeckBadges";
 import { DeckMenu } from "../../../DeckMenu/components/DeckMenu";
 import { STATUS_COLOR } from "../../../../utils/constants";
+import { useTranslation } from "react-i18next";
 
-// Map status keys to display labels
-const STATUS_CONFIG = [
-  { key: "due", label: "due" },
-  { key: "waiting", label: "waiting" },
-  { key: "new", label: "new" },
-];
+// Status keys shown in the summary; labels come from locales (status.*)
+const STATUS_CONFIG = [{ key: "due" }, { key: "waiting" }, { key: "new" }];
 
 /**
  * SRP: Helper component specifically responsible for rendering status badges/counts
  */
 function DeckCountsSummary({ counts, activeTheme }) {
+  const { t } = useTranslation();
   const activeStatuses = STATUS_CONFIG.filter(
     (config) => counts[config.key] > 0,
   );
@@ -25,7 +23,7 @@ function DeckCountsSummary({ counts, activeTheme }) {
   if (activeStatuses.length === 0) return null;
 
   return (
-    <div className="flex items-center gap-1.5 mt-0.5 text-[11px]">
+    <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[11px]">
       {activeStatuses.map((config, index) => {
         const count = counts[config.key];
         const themeKey = STATUS_COLOR[config.key];
@@ -44,7 +42,7 @@ function DeckCountsSummary({ counts, activeTheme }) {
         return (
           <React.Fragment key={config.key}>
             <span className={`${textColorClass} ${fontWeightClass}`}>
-              {count} {config.label}
+              {t(`status.${config.key}`, { count })}
             </span>
             {!isLast && (
               <span

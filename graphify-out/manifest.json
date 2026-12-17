@@ -620,8 +620,8 @@
     "semantic_hash": ""
   },
   "src/slices/settingsSlice.js": {
-    "mtime": 1797121264.1091483,
-    "ast_hash": "3f6cb54e883423e9381c3f34a7216edc",
+    "mtime": 1797287981.3763871,
+    "ast_hash": "3eae6b9d58b16dc14b8340b840ca59c4",
     "semantic_hash": ""
   },
   "src/slices/streakSlice.js": {
@@ -635,8 +635,8 @@
     "semantic_hash": ""
   },
   "src/slices/userSlice.js": {
-    "mtime": 1796971903.8523264,
-    "ast_hash": "0900d8a8ee9ce18efa1838d922d7732c",
+    "mtime": 1797287768.5369523,
+    "ast_hash": "9925dd90791a6ae5405e51a45a2a346e",
     "semantic_hash": ""
   },
   "src/utils/cardMastery.js": {
@@ -860,8 +860,8 @@
     "semantic_hash": ""
   },
   "src/components/Settings/components/SubscriptionSection.jsx": {
-    "mtime": 1789166912.799364,
-    "ast_hash": "35170e291ddcbb155717a0b04e168d23",
+    "mtime": 1797287768.5379524,
+    "ast_hash": "3b27037ec80bc45ba8c76f179b2e4b7d",
     "semantic_hash": ""
   },
   "src/components/Tutorial/components/DashboardTutorial.jsx": {
@@ -930,8 +930,8 @@
     "semantic_hash": ""
   },
   "src/data/plans.js": {
-    "mtime": 1795929027.9289222,
-    "ast_hash": "b8ff31b3f5f838833d864591f2676936",
+    "mtime": 1797287744.3203063,
+    "ast_hash": "b82b4a54388af95dc0955a023eeab37c",
     "semantic_hash": ""
   },
   "src/hooks/useBackButton.js": {
@@ -940,8 +940,8 @@
     "semantic_hash": ""
   },
   "src/utils/plans.js": {
-    "mtime": 1796971939.239743,
-    "ast_hash": "c6ae7c32219038ed5da67bd9b364f903",
+    "mtime": 1797287757.5959742,
+    "ast_hash": "4ec3488abd86360d0fcb83117f32de4e",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -1075,8 +1075,8 @@
     "semantic_hash": ""
   },
   "src/components/Settings/views/SubscriptionExpiryView.jsx": {
-    "mtime": 1788500462.866032,
-    "ast_hash": "50a071a06737bdaa0708a156759b39db",
+    "mtime": 1797287768.5389504,
+    "ast_hash": "5291286077fcd2e6401c22256083ee7d",
     "semantic_hash": ""
   },
   "src/context/AuthContext.js": {
@@ -1100,8 +1100,8 @@
     "semantic_hash": ""
   },
   "src/hooks/useUpgradeToPro.js": {
-    "mtime": 1796980991.1826153,
-    "ast_hash": "cf658989950f021ecc3b458cfb34441e",
+    "mtime": 1797287826.1423228,
+    "ast_hash": "b46cecba4d83486b9ee0212e9a1ef8d0",
     "semantic_hash": ""
   },
   "src/slices/analyticsSlice.js": {
@@ -1220,13 +1220,38 @@
     "semantic_hash": ""
   },
   "supabase/functions/revenuecat-webhook/index.ts": {
-    "mtime": 1796981014.8803773,
-    "ast_hash": "e372da8b5550fd4d686da04f2679a1da",
+    "mtime": 1797287822.4788911,
+    "ast_hash": "acaf330f161e3e74c614595fd8860a1d",
     "semantic_hash": ""
   },
   "public/data/kana-strokes.LICENSE.txt": {
     "mtime": 1795936722.6211052,
     "ast_hash": "854b14473fb093f6dc439a0288763ad6",
+    "semantic_hash": ""
+  },
+  "sql/plan_enums_migration.sql": {
+    "mtime": 1797287794.8846116,
+    "ast_hash": "00cfb819c84aac0e111b238cfd6811d5",
+    "semantic_hash": ""
+  },
+  "supabase/functions/create-billing-portal-session/index.ts": {
+    "mtime": 1797287693.4301531,
+    "ast_hash": "a24eeae2a972078f550cde6a81c183c9",
+    "semantic_hash": ""
+  },
+  "supabase/functions/create-checkout-session/index.js": {
+    "mtime": 1797287822.4788911,
+    "ast_hash": "58843366cab8bd028fb8477e9dca938c",
+    "semantic_hash": ""
+  },
+  "supabase/functions/stripe-webhook/index.ts": {
+    "mtime": 1797287822.4778817,
+    "ast_hash": "7a7cb3c507807e5267d2d66ba66f4bbc",
+    "semantic_hash": ""
+  },
+  "sql/fix_profile_defaults.sql": {
+    "mtime": 1797287981.0822153,
+    "ast_hash": "20156caf7f9664174d47039dc1392c31",
     "semantic_hash": ""
   }
 }

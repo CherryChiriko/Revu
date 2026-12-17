@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import { supabase } from "../../../utils/supabaseClient";
 import { updateLocalProfile } from "../../../slices/userSlice";
 import { isDemoUserId } from "../../../utils/demoMode";
+import { useTranslation } from "react-i18next";
 
 export function useAccountSettings(profile, dispatch) {
+  const { t } = useTranslation();
   // ── Username State ──
   const [username, setUsername] = useState(profile?.username ?? "");
   const [usernameStatus, setUsernameStatus] = useState("idle");
@@ -15,11 +17,11 @@ export function useAccountSettings(profile, dispatch) {
 
   const handleSaveUsername = async () => {
     const clean = username.trim();
-    if (!clean) return setUsernameError("Username cannot be empty.");
+    if (!clean) return setUsernameError(t("account.errors.usernameEmpty"));
     if (clean === profile?.username)
-      return setUsernameError("That's already your username.");
+      return setUsernameError(t("account.errors.usernameSame"));
     if (clean.length < 3)
-      return setUsernameError("Must be at least 3 characters.");
+      return setUsernameError(t("account.errors.usernameShort", { count: 3 }));
 
     setUsernameError(null);
     setUsernameStatus("saving");
@@ -38,7 +40,7 @@ export function useAccountSettings(profile, dispatch) {
         .neq("id", profile.id)
         .maybeSingle();
 
-      if (existing) throw new Error("That username is already taken.");
+      if (existing) throw new Error(t("account.errors.usernameTaken"));
 
       const { error } = await supabase
         .from("profiles")
@@ -63,18 +65,18 @@ export function useAccountSettings(profile, dispatch) {
 
   const handleSaveEmail = async () => {
     const clean = email.trim().toLowerCase();
-    if (!clean) return setEmailError("Email cannot be empty.");
+    if (!clean) return setEmailError(t("account.errors.emailEmpty"));
     if (clean === profile?.email)
-      return setEmailError("That's already your email.");
+      return setEmailError(t("account.errors.emailSame"));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean))
-      return setEmailError("Enter a valid email address.");
+      return setEmailError(t("account.errors.emailInvalid"));
 
     setEmailError(null);
     setEmailSuccess(null);
     setEmailStatus("saving");
     try {
       if (isDemoUserId(profile?.id)) {
-        setEmailSuccess("Demo mode keeps account changes local.");
+        setEmailSuccess(t("account.demoLocal"));
         setEmailStatus("saved");
         setTimeout(() => setEmailStatus("idle"), 4000);
         return;
@@ -84,7 +86,7 @@ export function useAccountSettings(profile, dispatch) {
       if (error) throw error;
 
       setEmailSuccess(
-        `Confirmation sent to ${clean}. Your email will update once you click the link.`,
+        t("account.emailConfirmationSent", { email: clean }),
       );
       setEmailStatus("saved");
       setTimeout(() => setEmailStatus("idle"), 4000);
@@ -107,18 +109,18 @@ export function useAccountSettings(profile, dispatch) {
     setPasswordSuccess(null);
 
     if (!currentPassword)
-      return setPasswordError("Enter your current password.");
+      return setPasswordError(t("account.errors.currentPasswordMissing"));
     if (newPassword.length < 6)
-      return setPasswordError("New password must be at least 6 characters.");
+      return setPasswordError(t("account.errors.passwordShort", { count: 6 }));
     if (newPassword !== confirmPassword)
-      return setPasswordError("Passwords do not match.");
+      return setPasswordError(t("account.errors.passwordMismatch"));
     if (newPassword === currentPassword)
-      return setPasswordError("New password must differ from current.");
+      return setPasswordError(t("account.errors.passwordSame"));
 
     setPasswordStatus("saving");
     try {
       if (isDemoUserId(profile?.id)) {
-        setPasswordSuccess("Demo mode keeps account changes local.");
+        setPasswordSuccess(t("account.demoLocal"));
         setPasswordStatus("saved");
         setCurrentPassword("");
         setNewPassword("");
@@ -134,14 +136,14 @@ export function useAccountSettings(profile, dispatch) {
         email: profile.email,
         password: currentPassword,
       });
-      if (reAuthError) throw new Error("Current password is incorrect.");
+      if (reAuthError) throw new Error(t("account.errors.currentPasswordWrong"));
 
       const { error } = await supabase.auth.updateUser({
         password: newPassword,
       });
       if (error) throw error;
 
-      setPasswordSuccess("Password updated successfully.");
+      setPasswordSuccess(t("account.passwordUpdated"));
       setPasswordStatus("saved");
       setCurrentPassword("");
       setNewPassword("");

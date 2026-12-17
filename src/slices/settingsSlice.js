@@ -1,6 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { isDemoModeEnabled } from "../utils/demoMode";
-import { detectLanguage } from "../i18n";
 
 export const SETTINGS_STORAGE_KEY = "revuSettings";
 
@@ -29,8 +28,6 @@ const defaultSettings = {
   // ── Display ───────────────────────────────────────────────
   dateFormat: "monday",
   defaultDeckView: "large",
-  // Per-device UI language; starts from the system language.
-  uiLanguage: detectLanguage(),
 };
 
 const loadPersistedSettings = () => {
@@ -107,10 +104,14 @@ const settingsSlice = createSlice({
         state.avatarIcon = p.username.slice(0, 1).toUpperCase();
 
       // Display prefs — respect locally-persisted overrides
-      if (p.date_format != null && !persistedSettingKeys.has("dateFormat"))
+      // only accept values the UI offers; a bad DB default once stored "'monday'::text"
+      if (
+        ["monday", "sunday"].includes(p.date_format) &&
+        !persistedSettingKeys.has("dateFormat")
+      )
         state.dateFormat = p.date_format;
       if (
-        p.default_deck_view != null &&
+        ["large", "compact"].includes(p.default_deck_view) &&
         !persistedSettingKeys.has("defaultDeckView")
       )
         state.defaultDeckView = p.default_deck_view;

@@ -13,6 +13,7 @@ import {
   isDemoSession,
   setDemoModeEnabled,
 } from "../utils/demoMode";
+import { useTranslation } from "react-i18next";
 
 /**
  * Clears all user-specific localStorage entries before Redux reset.
@@ -117,6 +118,7 @@ async function ensureProfileExists(user) {
 }
 
 export default function useAuth() {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
 
   const [session, setSession] = useState(null);
@@ -206,16 +208,16 @@ export default function useAuth() {
     setSuccessMessage(null);
     try {
       if (!username || !email || !password)
-        throw new Error("All fields are required");
+        throw new Error(t("auth.errors.allFields"));
       if (password.length < 6)
-        throw new Error("Password must be at least 6 characters");
+        throw new Error(t("auth.errors.passwordShort", { count: 6 }));
 
       const { data: existingUser } = await supabase
         .from("profiles")
         .select("id")
         .eq("username", username)
         .single();
-      if (existingUser) throw new Error("Username already exists");
+      if (existingUser) throw new Error(t("auth.errors.usernameExists"));
 
       const { data: authData, error: signUpError } = await supabase.auth.signUp(
         {
@@ -225,7 +227,7 @@ export default function useAuth() {
         },
       );
       if (signUpError) throw signUpError;
-      if (!authData.user) throw new Error("Failed to create user");
+      if (!authData.user) throw new Error(t("auth.errors.createFailed"));
 
       const { error: profileError } = await supabase.from("profiles").insert([
         {
@@ -238,21 +240,21 @@ export default function useAuth() {
       ]);
       if (profileError) throw profileError;
 
-      setSuccessMessage("Account created successfully! Logging you in...");
+      setSuccessMessage(t("auth.accountCreated"));
 
       const { data: loginData, error: loginError } =
         await supabase.auth.signInWithPassword({ email, password });
       if (loginError) throw loginError;
-      if (!loginData.session) throw new Error("Login failed after signup");
+      if (!loginData.session) throw new Error(t("auth.errors.loginAfterSignup"));
 
       return true;
     } catch (err) {
-      setError(err.message || "Signup failed");
+      setError(err.message || t("auth.errors.signupFailed"));
       return false;
     } finally {
       setAuthLoading(false);
     }
-  }, []);
+  }, [t]);
 
   const login = useCallback(async (username, password) => {
     setAuthLoading(true);
@@ -260,7 +262,7 @@ export default function useAuth() {
     setSuccessMessage(null);
     try {
       if (!username || !password)
-        throw new Error("Username and password are required");
+        throw new Error(t("auth.errors.credentialsRequired"));
 
       const { data: profile, error: profileError } = await supabase
         .from("profiles")
@@ -268,7 +270,7 @@ export default function useAuth() {
         .eq("username", username)
         .single();
       if (profileError || !profile)
-        throw new Error("Invalid username or password");
+        throw new Error(t("auth.errors.invalidCredentials"));
 
       const { data: authData, error: signInError } =
         await supabase.auth.signInWithPassword({
@@ -277,17 +279,17 @@ export default function useAuth() {
         });
       if (signInError) throw signInError;
       if (!authData.session)
-        throw new Error("Login failed. Please check your credentials.");
+        throw new Error(t("auth.errors.loginCheck"));
 
-      setSuccessMessage("Login successful!");
+      setSuccessMessage(t("auth.loginSuccess"));
       return true;
     } catch (err) {
-      setError(err.message || "Login failed");
+      setError(err.message || t("auth.errors.loginFailed"));
       return false;
     } finally {
       setAuthLoading(false);
     }
-  }, []);
+  }, [t]);
 
   const loginWithGoogle = useCallback(async () => {
     setAuthLoading(true);
@@ -302,7 +304,7 @@ export default function useAuth() {
         const googleUser = await GoogleAuth.signIn();
 
         if (!googleUser?.authentication?.idToken) {
-          throw new Error("No ID Token received from Google Sign-In");
+          throw new Error(t("auth.errors.googleNoToken"));
         }
 
         // 2. Pass Native Google idToken directly to Supabase
@@ -335,12 +337,12 @@ export default function useAuth() {
         setAuthLoading(false);
         return false;
       }
-      setError(err.message || "Google sign-in failed");
+      setError(err.message || t("auth.errors.googleFailed"));
       return false;
     } finally {
       setAuthLoading(false);
     }
-  }, []);
+  }, [t]);
 
   const startDemo = useCallback(() => {
     setAuthLoading(false);
@@ -363,7 +365,7 @@ export default function useAuth() {
     setError(null);
     setSuccessMessage(null);
     try {
-      if (!email) throw new Error("Email is required");
+      if (!email) throw new Error(t("auth.errors.emailRequired"));
       const { error: resetError } = await supabase.auth.resetPasswordForEmail(
         email,
         {
@@ -371,15 +373,15 @@ export default function useAuth() {
         },
       );
       if (resetError) throw resetError;
-      setSuccessMessage("Password reset email sent. Check your inbox.");
+      setSuccessMessage(t("auth.resetSent"));
       return true;
     } catch (err) {
-      setError(err.message || "Failed to send reset email");
+      setError(err.message || t("auth.errors.resetFailed"));
       return false;
     } finally {
       setAuthLoading(false);
     }
-  }, []);
+  }, [t]);
 
   const logout = useCallback(async () => {
     const wasDemo = isDemoSession(session);
@@ -404,7 +406,7 @@ export default function useAuth() {
       const {
         data: { user },
       } = await supabase.auth.getUser();
-      if (!user) throw new Error("No user logged in");
+      if (!user) throw new Error(t("auth.errors.noUser"));
 
       const { error: profileDeleteError } = await supabase
         .from("profiles")
@@ -413,15 +415,15 @@ export default function useAuth() {
       if (profileDeleteError) throw profileDeleteError;
 
       await supabase.auth.signOut();
-      setSuccessMessage("Account deleted successfully");
+      setSuccessMessage(t("auth.accountDeleted"));
       return true;
     } catch (err) {
-      setError(err.message || "Failed to delete account");
+      setError(err.message || t("auth.errors.deleteFailed"));
       return false;
     } finally {
       setAuthLoading(false);
     }
-  }, []);
+  }, [t]);
 
   return {
     session,

@@ -25,6 +25,7 @@ import QuickCreateView from "../../Import/views/QuickCreateView";
 import DeckPageTutorial from "../../Tutorial/components/DeckPageTutorial";
 
 import { selectUserProfile, completeTutorial } from "../../../slices/userSlice";
+import { useTranslation } from "react-i18next";
 
 export default function DeckListView() {
   const activeTheme = useSelector(selectActiveTheme);
@@ -32,6 +33,7 @@ export default function DeckListView() {
   const location = useLocation();
   const navigate = useNavigate();
   const toast = useRef(null);
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const profile = useSelector(selectUserProfile);
 
@@ -139,8 +141,8 @@ export default function DeckListView() {
     >
       <div className="max-w-screen-xl mx-auto px-4 md:px-8 py-4 md:py-6 space-y-4 md:space-y-6">
         <Header
-          title="Deck Manager"
-          description="Create, edit, and manage your flashcard decks"
+          title={t("decks.list.title")}
+          description={t("decks.list.description")}
           activeTheme={activeTheme}
         />
 
@@ -168,7 +170,8 @@ export default function DeckListView() {
                 } rounded-xl pl-10 pr-10 md:pr-4 text-sm focus:outline-none focus:ring-2 ${
                   activeTheme.ring.focus
                 } transition-all`}
-                placeholder="Search decks..."
+                placeholder={t("decks.list.search")}
+                aria-label={t("decks.list.search")}
               />
               <button
                 type="button"
@@ -179,7 +182,7 @@ export default function DeckListView() {
                     ? `${activeTheme.background.secondary} ${activeTheme.text.primary}`
                     : `${activeTheme.text.muted} hover:${activeTheme.background.secondary}`
                 }`}
-                aria-label="Toggle filters"
+                aria-label={t("decks.list.toggleFilters")}
                 aria-expanded={showMobileFilters}
               >
                 <FontAwesomeIcon
@@ -208,7 +211,8 @@ export default function DeckListView() {
                       ? `${activeTheme.button.secondary} ${activeTheme.text.primary} shadow-sm`
                       : `${activeTheme.text.secondary} hover:${activeTheme.background.secondary}`
                   }`}
-                  title="Large view"
+                  title={t("decks.list.largeView")}
+                  aria-label={t("decks.list.largeView")}
                 >
                   <FontAwesomeIcon icon={faThLarge} className="w-4 h-4" />
                 </button>
@@ -219,7 +223,8 @@ export default function DeckListView() {
                       ? `${activeTheme.button.secondary} ${activeTheme.text.primary} shadow-sm`
                       : `${activeTheme.text.secondary} hover:${activeTheme.background.secondary}`
                   }`}
-                  title="Compact view"
+                  title={t("decks.list.compactView")}
+                  aria-label={t("decks.list.compactView")}
                 >
                   <FontAwesomeIcon icon={faList} className="w-4 h-4" />
                 </button>
@@ -227,12 +232,12 @@ export default function DeckListView() {
 
               <button
                 className={`flex items-center gap-2 font-semibold py-2 px-3 rounded-xl text-sm md:text-base transition-all active:scale-98 ${activeTheme.button.accent2}`}
-                title="Import deck"
+                title={t("decks.list.importDeck")}
                 ref={importRef}
                 onClick={() => navigate("import")}
               >
                 <FontAwesomeIcon icon={faUpload} className="w-4 h-4" />
-                <span>Import</span>
+                <span>{t("decks.list.import")}</span>
               </button>
 
               <div ref={createRef}>
@@ -248,8 +253,8 @@ export default function DeckListView() {
               <button
                 type="button"
                 onClick={handleManualReplayTour}
-                title="Show me around"
-                aria-label="Show me around"
+                title={t("dashboard.tour")}
+                aria-label={t("dashboard.tour")}
                 className="inline-flex items-center justify-center w-[46px] h-[46px] rounded-xl"
               >
                 <FontAwesomeIcon
@@ -275,7 +280,7 @@ export default function DeckListView() {
               >
                 {uniqueLanguages.map((lang) => (
                   <option key={lang} value={lang}>
-                    {lang}
+                    {lang === "All Languages" ? t("decks.list.allLanguages") : lang}
                   </option>
                 ))}
               </select>
@@ -291,11 +296,11 @@ export default function DeckListView() {
                 onChange={(e) => setSortBy(e.target.value)}
                 className={`appearance-none border ${activeTheme.border.secondary} ${activeTheme.background.canvas} ${activeTheme.text.primary} rounded-lg py-1 pl-2 pr-8 md:py-2 md:pl-3 md:pr-9 text-sm focus:outline-none focus:ring-2 ${activeTheme.ring.focus} cursor-pointer`}
               >
-                <option value="lastStudied-desc">Last Studied</option>
-                <option value="name-asc">Name A-Z</option>
-                <option value="name-desc">Name Z-A</option>
-                <option value="cardCount-desc">Most Cards</option>
-                <option value="cardCount-asc">Least Cards</option>
+                <option value="lastStudied-desc">{t("decks.list.sort.lastStudied")}</option>
+                <option value="name-asc">{t("decks.list.sort.nameAsc")}</option>
+                <option value="name-desc">{t("decks.list.sort.nameDesc")}</option>
+                <option value="cardCount-desc">{t("decks.list.sort.mostCards")}</option>
+                <option value="cardCount-asc">{t("decks.list.sort.leastCards")}</option>
               </select>
               <FontAwesomeIcon
                 icon={faChevronDown}
@@ -325,17 +330,17 @@ export default function DeckListView() {
                   disabled={currentPage <= 1}
                   className={`inline-flex items-center text-sm font-semibold px-3 py-1.5 rounded-lg border transition-colors disabled:opacity-40 ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`}
                 >
-                  Previous
+                  {t("tour.previous")}
                 </button>
                 <span className={`${activeTheme.text.secondary} text-sm px-2`}>
-                  {currentPage} / {totalPages}
+                  {t("common.pageOf", { page: currentPage, total: totalPages })}
                 </span>
                 <button
                   onClick={() => setPage(currentPage + 1)}
                   disabled={currentPage >= totalPages}
                   className={`inline-flex items-center text-sm font-semibold px-3 py-1.5 rounded-lg border transition-colors disabled:opacity-40 ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`}
                 >
-                  Next
+                  {t("tour.next")}
                 </button>
               </div>
             )}
@@ -347,12 +352,12 @@ export default function DeckListView() {
             <p
               className={`text-lg md:text-xl font-bold mb-1 ${activeTheme.text.primary}`}
             >
-              No decks found
+              {t("decks.list.noneFound")}
             </p>
             {searchTerm ? (
               <>
                 <p className={`${activeTheme.text.secondary} text-sm`}>
-                  Your filters didn't match any decks.
+                  {t("decks.list.noMatch")}
                 </p>
                 <div className="mt-3">
                   <button
@@ -362,13 +367,13 @@ export default function DeckListView() {
                     }}
                     className={`font-semibold ${activeTheme.text.accent1} text-sm hover:underline`}
                   >
-                    Reset filters
+                    {t("decks.list.resetFilters")}
                   </button>
                 </div>
               </>
             ) : (
               <p className={`${activeTheme.text.secondary} text-sm`}>
-                Create or import a deck to get started.
+                {t("decks.list.getStarted")}
               </p>
             )}
           </div>

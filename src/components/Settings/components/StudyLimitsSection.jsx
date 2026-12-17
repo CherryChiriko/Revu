@@ -11,6 +11,7 @@ import {
   faLayerGroup,
   faRotate,
 } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation, Trans } from "react-i18next";
 
 export function StudyLimitsSection({
   profile,
@@ -19,6 +20,7 @@ export function StudyLimitsSection({
   dispatch,
   isMobile,
 }) {
+  const { t } = useTranslation();
   const set = (key, value) => dispatch(updateSettings({ [key]: value }));
 
   const { handleSave, saveState } = useSettingSave(async () => {
@@ -50,7 +52,7 @@ export function StudyLimitsSection({
   return (
     <SettingCard
       icon={faFire}
-      title="Study Limits"
+      title={t("settings.limits.title")}
       activeTheme={activeTheme}
       onSave={handleSave}
       saveState={saveState}
@@ -59,29 +61,28 @@ export function StudyLimitsSection({
     >
       <LabelledSlider
         icon={faRotate}
-        label="Reviews for daily goal"
+        label={t("settings.limits.reviews")}
         value={settings.reviewLimit}
         min={10}
         max={100}
         step={10}
-        format={(v) => `${v} cards`}
+        format={(v) => t("common.cardCount", { count: v })}
         onChange={(v) => set("reviewLimit", v)}
         activeTheme={activeTheme}
       />
       <LabelledSlider
         icon={faLayerGroup}
-        label="New cards for daily goal"
+        label={t("settings.limits.newCards")}
         value={settings.learnLimit}
         min={5}
         max={50}
         step={5}
-        format={(v) => `${v} cards`}
+        format={(v) => t("common.cardCount", { count: v })}
         onChange={(v) => set("learnLimit", v)}
         activeTheme={activeTheme}
       />
       <p className={`${activeTheme.text.muted} text-xs mt-2`}>
-        Complete either your review <em>or</em> learning goal to keep your daily
-        streak going.
+        <Trans i18nKey="settings.limits.hint" components={{ em: <em /> }} />
       </p>
     </SettingCard>
   );

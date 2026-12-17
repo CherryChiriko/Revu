@@ -62,17 +62,17 @@ Deno.serve(async (req) => {
 
   if (ACTIVE.has(event.type)) {
     update = isLifetime
-      ? { plan_id: "lifetime", subscription_status: "active", pro_current_period_end: null, pro_cancel_at_period_end: false }
-      : { plan_id: "pro", subscription_status: "active", pro_current_period_end: periodEnd, pro_cancel_at_period_end: false };
+      ? { plan_id: "lifetime", subscription_status: "active", billing_interval: null, pro_current_period_end: null }
+      : { plan_id: "pro", subscription_status: "active", pro_current_period_end: periodEnd };
   } else if (event.type === "CANCELLATION") {
     // Auto-renew turned off; Pro stays until expiration.
-    update = { pro_cancel_at_period_end: true, pro_current_period_end: periodEnd };
+    update = { subscription_status: "canceling", pro_current_period_end: periodEnd };
   } else if (event.type === "BILLING_ISSUE") {
     update = { subscription_status: "past_due" };
   } else if (event.type === "EXPIRATION") {
     // Don't downgrade someone who is also paying through Stripe on the web.
     if (profile.stripe_subscription_id) return json({ ignored: "stripe active" });
-    update = { plan_id: "free", subscription_status: "expired", pro_cancel_at_period_end: false };
+    update = { plan_id: "free", subscription_status: "expired", billing_interval: null };
   }
 
   if (!update) return json({ ignored: event.type });

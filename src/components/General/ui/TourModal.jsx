@@ -9,6 +9,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { App as CapacitorApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
+import { useTranslation } from "react-i18next";
 
 export default function TourModal({
   activeTheme,
@@ -20,6 +21,7 @@ export default function TourModal({
 }) {
   const { step, finished, isLastStep, handleNext, handleBack, handleFinish } =
     tour;
+  const { t } = useTranslation();
 
   const [showDemo, setShowDemo] = React.useState(false);
 
@@ -62,7 +64,7 @@ export default function TourModal({
         <div className="px-4 sm:px-6 pt-4 sm:pt-5 shrink-0">
           <div className="flex items-center justify-between mb-3">
             <span className={`text-sm ${activeTheme.text.secondary}`}>
-              {finished ? "All set" : `Step ${step + 1} of ${steps.length}`}
+              {finished ? t("tour.allSet") : t("tour.stepOf", { step: step + 1, total: steps.length })}
             </span>
             {!finished && (
               <button
@@ -70,7 +72,7 @@ export default function TourModal({
                 onClick={handleFinish}
                 className={`text-sm ${activeTheme.text.muted} hover:${activeTheme.text.secondary} transition-colors px-3 py-1.5 rounded-md min-h-8`}
               >
-                Skip
+                {t("tour.skip")}
               </button>
             )}
           </div>
@@ -179,7 +181,7 @@ export default function TourModal({
               type="button"
               onClick={handleBack}
               disabled={step === 0}
-              aria-label="Previous step"
+              aria-label={t("tour.previousStep")}
               className={`p-2.5 sm:p-2 rounded-md transition-colors min-h-10 min-w-10 flex items-center justify-center ${
                 step === 0
                   ? "invisible"
@@ -207,7 +209,7 @@ export default function TourModal({
               onClick={handleNext}
               className={`flex items-center gap-1.5 rounded-lg px-4 py-2.5 sm:px-4 sm:py-2 text-sm font-medium min-h-10 ${activeTheme.text.activeButton} ${activeTheme.button.primary} active:scale-95 transition-transform`}
             >
-              {isLastStep ? "Get started" : "Next"}
+              {isLastStep ? t("tour.getStarted") : t("tour.next")}
               {!isLastStep && (
                 <FontAwesomeIcon icon={faArrowRight} className="w-3.5 h-3.5" />
               )}
@@ -225,7 +227,7 @@ export default function TourModal({
               className={`flex items-center gap-1.5 rounded-lg px-4 py-2.5 sm:px-4 sm:py-2 text-sm font-medium min-h-10 ${activeTheme.text.activeButton} ${activeTheme.button.primary} active:scale-95 transition-transform`}
             >
               <FontAwesomeIcon icon={faCheck} className="w-3.5 h-3.5" />
-              Done
+              {t("tour.done")}
             </button>
           </div>
         )}

@@ -6,6 +6,7 @@ import {
   faChevronDown,
 } from "@fortawesome/free-solid-svg-icons";
 import Menu from "../../General/ui/Menu";
+import { useTranslation } from "react-i18next";
 
 export default function QuickCreateMenu({
   onNewDeck,
@@ -15,6 +16,7 @@ export default function QuickCreateMenu({
   triggerLabel,
   className,
 }) {
+  const { t } = useTranslation();
   const hasCustomTrigger = Boolean(triggerIcon);
 
   return (
@@ -51,12 +53,12 @@ export default function QuickCreateMenu({
           </div>
           <div className="flex flex-col text-left">
             <span className="font-semibold text-sm leading-tight">
-              New deck
+              {t("deckMenu.newDeck")}
             </span>
             <span
               className={`text-xs mt-0.5 leading-snug ${activeTheme.text.muted}`}
             >
-              Create an empty deck
+              {t("deckMenu.newDeckHint")}
             </span>
           </div>
         </Menu.Item>
@@ -69,12 +71,12 @@ export default function QuickCreateMenu({
           </div>
           <div className="flex flex-col text-left">
             <span className="font-semibold text-sm leading-tight">
-              Create from deck
+              {t("deckMenu.fromDeck")}
             </span>
             <span
               className={`text-xs mt-0.5 leading-snug ${activeTheme.text.muted}`}
             >
-              Clone an existing deck
+              {t("deckMenu.fromDeckHint")}
             </span>
           </div>
         </Menu.Item>

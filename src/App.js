@@ -50,6 +50,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 
 import { useBackButton } from "./hooks/useBackButton";
+import { useTranslation } from "react-i18next";
 
 // ─── Stable route tree ────────────────────────────────────────────────────────
 const AppRoutes = ({
@@ -100,6 +101,7 @@ function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   useBackButton();
 
@@ -189,7 +191,7 @@ function App() {
       <div
         className={`${activeTheme.background.app} min-h-screen flex items-center justify-center`}
       >
-        <LoadingSpinner label="Checking session..." />
+        <LoadingSpinner label={t("app.checkingSession")} />
       </div>
     );
   }

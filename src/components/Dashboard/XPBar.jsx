@@ -2,8 +2,10 @@
 import React from "react";
 import { Bar } from "../General/ui/Bar";
 import { getLevelProgress } from "../../utils/xp";
+import { useTranslation } from "react-i18next";
 
 export const XPBar = ({ totalXP = 100, activeTheme }) => {
+  const { t } = useTranslation();
   const { level, xpIntoLevel, xpForNextLevel } = getLevelProgress(totalXP);
 
   return (
@@ -16,16 +18,16 @@ export const XPBar = ({ totalXP = 100, activeTheme }) => {
             <span
               className={`text-xs md:text-sm font-semibold ${activeTheme.text.activeButton}`}
             >
-              Lv
+              {t("xp.lv")}
             </span>
           </div>
           <div>
             <div
               className={`text-[10px] md:text-sm ${activeTheme.text.secondary}`}
             >
-              Progress to next level
+              {t("xp.progress")}
             </div>
-            <div className="text-base md:text-lg font-bold">Level {level}</div>
+            <div className="text-base md:text-lg font-bold">{t("xp.level", { level })}</div>
           </div>
         </div>
       </div>
@@ -40,7 +42,7 @@ export const XPBar = ({ totalXP = 100, activeTheme }) => {
       <div
         className={`mt-1 text-[10px] md:text-xs ${activeTheme.text.secondary} text-center w-full`}
       >
-        {xpIntoLevel} / {xpForNextLevel} XP
+        {t("xp.amount", { current: xpIntoLevel, total: xpForNextLevel })}
       </div>
     </>
   );

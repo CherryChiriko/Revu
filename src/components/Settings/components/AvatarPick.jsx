@@ -16,6 +16,7 @@ import { updateSettings } from "../../../slices/settingsSlice";
 import { updateLocalProfile } from "../../../slices/userSlice";
 import { persistAvatarState } from "../hooks/useSettings";
 import { ModalTemplate } from "../../General/ui/ModalTemplate";
+import { useTranslation } from "react-i18next";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -69,6 +70,7 @@ export function AvatarPick({
   settings,
   activeTheme,
 }) {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const isPro = useSelector(selectIsProUser);
   const { startCheckout } = useUpgradeToPro();
@@ -130,7 +132,7 @@ export function AvatarPick({
       const file = e.target.files?.[0];
       if (!file || !profile?.id) return;
       if (file.size > MAX_AVATAR_BYTES) {
-        setUploadError("Image must be under 2 MB.");
+        setUploadError(t("settings.avatar.tooLarge", { size: "2 MB" }));
         return;
       }
 
@@ -165,7 +167,7 @@ export function AvatarPick({
         // Uploaded photos: no background color applied — pass null for url, keep icon/color unchanged
         apply({ url, history: trimmed });
       } catch (err) {
-        setUploadError(err.message ?? "Upload failed.");
+        setUploadError(err.message ?? t("settings.avatar.uploadFailed"));
       } finally {
         setUploading(false);
         e.target.value = "";
@@ -250,8 +252,8 @@ export function AvatarPick({
     <ModalTemplate
       isOpen={isOpen}
       onClose={onClose}
-      title="Choose avatar"
-      subtitle="Customize your icon and background color."
+      title={t("settings.avatar.chooseTitle")}
+      subtitle={t("settings.avatar.chooseSubtitle")}
       activeTheme={activeTheme}
       maxWidth="max-w-lg"
     >
@@ -287,7 +289,7 @@ export function AvatarPick({
             {isPhotoMode && (
               <button
                 onClick={removeActivePhoto}
-                aria-label="Remove photo"
+                aria-label={t("settings.avatar.removePhoto")}
                 className="absolute -top-1.5 -right-1.5 size-6 rounded-full flex items-center justify-center bg-red-500 text-white shadow-md hover:bg-red-600 transition-colors"
               >
                 <FontAwesomeIcon icon={faTrash} className="text-[9px]" />
@@ -300,7 +302,7 @@ export function AvatarPick({
         {!isPhotoMode && (
           <div>
             <SectionTitle activeTheme={activeTheme}>
-              Background color
+              {t("settings.avatar.backgroundColor")}
             </SectionTitle>
             <div className="flex flex-wrap gap-2">
               {PALETTE.map((color) => (
@@ -327,7 +329,7 @@ export function AvatarPick({
 
         {/* ── Custom letter / emoji ── */}
         <div>
-          <SectionTitle activeTheme={activeTheme}>Letter or emoji</SectionTitle>
+          <SectionTitle activeTheme={activeTheme}>{t("settings.avatar.letterOrEmoji")}</SectionTitle>
           <div className="flex items-center gap-3">
             <input
               type="text"
@@ -338,15 +340,14 @@ export function AvatarPick({
               className={`w-16 text-center text-lg font-bold rounded-xl px-2 py-2 border outline-none focus:ring-2 transition-all ${activeTheme.background.canvas} ${activeTheme.text.primary} ${activeTheme.border.secondary} ${activeTheme.ring.focus}`}
             />
             <p className={`text-xs ${activeTheme.text.muted}`}>
-              Type a letter or paste an emoji — it will appear on your chosen
-              background.
+              {t("settings.avatar.letterHint")}
             </p>
           </div>
         </div>
 
         {/* ── Preset avatars ── */}
         <div>
-          <SectionTitle activeTheme={activeTheme}>Preset avatars</SectionTitle>
+          <SectionTitle activeTheme={activeTheme}>{t("settings.avatar.presets")}</SectionTitle>
           <div className="grid grid-cols-5 gap-2">
             {PRESET_AVATARS.map((url, i) => {
               const locked = !isPro && i >= FREE_PRESET_COUNT;
@@ -354,7 +355,7 @@ export function AvatarPick({
               <button
                 key={url}
                 onClick={() => (locked ? setShowPaywall(true) : selectPreset(url))}
-                aria-label={locked ? "Pro avatar" : undefined}
+                aria-label={locked ? t("settings.avatar.proAvatar") : undefined}
                 className="relative aspect-square rounded-xl overflow-hidden focus:outline-none hover:opacity-90 transition-opacity"
                 style={{ backgroundColor: activeColor }}
               >
@@ -376,7 +377,7 @@ export function AvatarPick({
 
         {/* ── Upload section ── */}
         <div>
-          <SectionTitle activeTheme={activeTheme}>Upload photo</SectionTitle>
+          <SectionTitle activeTheme={activeTheme}>{t("settings.avatar.uploadPhoto")}</SectionTitle>
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -387,7 +388,7 @@ export function AvatarPick({
               className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-50 ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`}
             >
               <FontAwesomeIcon icon={faUpload} className="text-[10px]" />
-              {uploading ? "Uploading…" : "Upload image"}
+              {uploading ? t("settings.avatar.uploading") : t("settings.avatar.uploadImage")}
               {!isPro && <FontAwesomeIcon icon={faLock} className="text-[10px]" />}
             </button>
             {uploadError && (
@@ -423,7 +424,7 @@ export function AvatarPick({
                   </button>
                   <button
                     onClick={() => removeHistoryEntry(entry)}
-                    aria-label="Remove"
+                    aria-label={t("common.remove")}
                     className="absolute -top-1 -right-1 size-4 rounded-full flex items-center justify-center text-[9px] bg-red-500 text-white shadow-sm hover:bg-red-600 transition-colors"
                   >
                     <FontAwesomeIcon icon={faXmark} />
@@ -439,9 +440,9 @@ export function AvatarPick({
         onClose={() => setShowPaywall(false)}
         onUpgrade={() => startCheckout("pro", "monthly")}
         activeTheme={activeTheme}
-        title="Unlock all avatars"
-        description="Pick any preset avatar or upload your own photo."
-        features={["All preset avatars", "Photo upload with history", "Extra themes & deck covers"]}
+        title={t("settings.avatar.paywallTitle")}
+        description={t("settings.avatar.paywallDescription")}
+        features={t("settings.avatar.paywallFeatures", { returnObjects: true })}
       />
     </ModalTemplate>
   );

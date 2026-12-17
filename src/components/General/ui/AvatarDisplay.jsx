@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 /**
  * Renders the correct avatar based on settings state.
@@ -16,6 +17,7 @@ export function AvatarDisplay({
   className = "",
   style = {},
 }) {
+  const { t } = useTranslation();
   const avatarUrl = settings.avatarUrl;
   const avatarIcon = settings.avatarIcon ?? "";
   const color = settings.profileColor ?? "#6366f1";
@@ -33,13 +35,13 @@ export function AvatarDisplay({
       {isPhoto ? (
         <img
           src={avatarUrl}
-          alt={`${username ?? "user"} avatar`}
+          alt={t("common.avatarOf", { name: username ?? "" })}
           className="w-full h-full object-cover"
         />
       ) : isPreset ? (
         <img
           src={avatarIcon}
-          alt="avatar"
+          alt={t("common.avatar")}
           className="w-full h-full object-cover"
         />
       ) : (

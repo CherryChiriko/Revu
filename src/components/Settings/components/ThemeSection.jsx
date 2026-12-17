@@ -9,6 +9,7 @@ import { SettingCard } from "../../General/ui/SettingCard";
 import { setTheme } from "../../../slices/themeSlice";
 import { persistUserTheme } from "../hooks/useSettings";
 import { faPalette } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 export function ThemeSection({
   activeTheme,
@@ -21,6 +22,7 @@ export function ThemeSection({
   const isPro = useSelector(selectIsProUser);
   const { startCheckout } = useUpgradeToPro();
   const [showPaywall, setShowPaywall] = useState(false);
+  const { t } = useTranslation();
 
   const handleThemeSelect = (themeId) => {
     if (themeId === currentThemeName) return;
@@ -38,7 +40,7 @@ export function ThemeSection({
   return (
     <SettingCard
       icon={faPalette}
-      title="Theme"
+      title={t("settings.theme.title")}
       activeTheme={activeTheme}
       isMobile={isMobile}
     >
@@ -64,12 +66,12 @@ export function ThemeSection({
               ))}
             </div>
             <span className="font-semibold">
-              {theme.name}
+              {t(`themes.${theme.id}`, theme.name)}
               {theme.pro && !isPro && (
                 <FontAwesomeIcon
                   icon={faLock}
                   className={`ml-1.5 text-[10px] ${activeTheme.text.muted}`}
-                  aria-label="Pro"
+                  aria-label={t("common.pro")}
                 />
               )}
             </span>
@@ -81,9 +83,9 @@ export function ThemeSection({
         onClose={() => setShowPaywall(false)}
         onUpgrade={() => startCheckout("pro", "monthly")}
         activeTheme={activeTheme}
-        title="Unlock Pro themes"
-        description="Make Revu yours with extra themes, avatars and deck covers."
-        features={["Extra themes", "All preset avatars & photo upload", "Custom deck covers"]}
+        title={t("settings.theme.paywallTitle")}
+        description={t("settings.theme.paywallDescription")}
+        features={t("settings.theme.paywallFeatures", { returnObjects: true })}
       />
     </SettingCard>
   );

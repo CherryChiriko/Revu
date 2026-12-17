@@ -11,31 +11,31 @@ import { TbCardsFilled } from "react-icons/tb";
 const navigationItems = [
   {
     id: "dashboard",
-    label: "Dashboard",
+    labelKey: "nav.dashboard",
     icon: <FontAwesomeIcon icon={faHouse} />,
     path: "/",
   },
   {
     id: "decks",
-    label: "Decks",
+    labelKey: "nav.decks",
     icon: <TbCardsFilled />,
     path: "/decks",
   },
   {
     id: "study",
-    label: "Study",
+    labelKey: "nav.study",
     icon: <FontAwesomeIcon icon={faBook} />,
     path: "/study",
   },
   {
     id: "activity",
-    label: "Activity",
+    labelKey: "nav.activity",
     icon: <FontAwesomeIcon icon={faChartLine} />,
     path: "/activity",
   },
   {
     id: "settings",
-    label: "Settings",
+    labelKey: "nav.settings",
     icon: <FontAwesomeIcon icon={faGear} />,
     path: "/settings",
   },

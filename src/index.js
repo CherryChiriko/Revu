@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { store } from "./app/store";
 import "./index.css";
+import "./i18n";
 // import "bootstrap/dist/css/bootstrap.min.css";
 // import "primereact/resources/themes/lara-light-blue/theme.css";
 // import "primereact/resources/themes/lara-dark-indigo/theme.css";

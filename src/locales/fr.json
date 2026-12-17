@@ -1,0 +1,492 @@
+{
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "decks": "Paquets",
+    "study": "Réviser",
+    "activity": "Activité",
+    "settings": "Paramètres",
+    "defaultUsername": "Utilisateur",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
+  "notFound": {
+    "message": "Oups — on dirait que vous êtes tombé sur une carte qui n’existe pas.",
+    "home": "Retour à l’accueil"
+  },
+  "app": {
+    "checkingSession": "Vérification de la session…"
+  },
+  "settings": {
+    "display": {
+      "title": "Affichage",
+      "language": "Langue",
+      "weekStart": "La semaine commence le",
+      "monday": "Lundi",
+      "sunday": "Dimanche",
+      "deckView": "Vue des paquets par défaut",
+      "largeCard": "Grande carte",
+      "compactList": "Liste compacte"
+    },
+    "account": {
+      "title": "Compte",
+      "manage": "Gérer le compte",
+      "username": "Nom d’utilisateur",
+      "email": "E-mail",
+      "notSet": "Non défini"
+    },
+    "avatar": {
+      "title": "Avatar",
+      "tooLarge": "L’image doit faire moins de {{size}}.",
+      "uploadFailed": "Échec de l’envoi.",
+      "chooseTitle": "Choisir un avatar",
+      "chooseSubtitle": "Personnalisez votre icône et sa couleur de fond.",
+      "removePhoto": "Supprimer la photo",
+      "backgroundColor": "Couleur de fond",
+      "letterOrEmoji": "Lettre ou emoji",
+      "letterHint": "Saisissez une lettre ou collez un emoji : il s’affichera sur la couleur de fond choisie.",
+      "presets": "Avatars prédéfinis",
+      "proAvatar": "Avatar Pro",
+      "uploadPhoto": "Importer une photo",
+      "uploading": "Envoi en cours…",
+      "uploadImage": "Importer une image",
+      "paywallTitle": "Débloquez tous les avatars",
+      "paywallDescription": "Choisissez n’importe quel avatar prédéfini ou importez votre propre photo.",
+      "paywallFeatures": {
+        "0": "Tous les avatars prédéfinis",
+        "1": "Import de photos avec historique",
+        "2": "Thèmes et couvertures de paquets supplémentaires"
+      }
+    },
+    "studyFlow": {
+      "title": "Déroulement des révisions",
+      "autoPlay": "Lecture automatique de l’audio",
+      "autoPlayDescription": "Lit automatiquement l’audio de la carte à son affichage.",
+      "autoflip": "Retournement automatique",
+      "autoflipDescription": "En mode animation, les cartes se retournent automatiquement après un délai défini.",
+      "autoflipDelay": "Délai de retournement",
+      "charSpeed": "Vitesse d’animation des caractères",
+      "speedValue": "×{{value}}"
+    },
+    "limits": {
+      "title": "Limites de révision",
+      "reviews": "Révisions pour l’objectif quotidien",
+      "newCards": "Nouvelles cartes pour l’objectif quotidien",
+      "hint": "Atteignez votre objectif de révision <em>ou</em> d’apprentissage pour conserver votre série quotidienne."
+    },
+    "plan": {
+      "title": "Offre",
+      "viewPlans": "Voir les offres",
+      "current": "Offre actuelle",
+      "monthlyImports": "Imports mensuels",
+      "unlimited": "Illimités",
+      "left_one": "{{count, number}} restant",
+      "left_other": "{{count, number}} restants"
+    },
+    "theme": {
+      "title": "Thème",
+      "paywallTitle": "Débloquez les thèmes Pro",
+      "paywallDescription": "Personnalisez Revu avec des thèmes, avatars et couvertures de paquets supplémentaires.",
+      "paywallFeatures": {
+        "0": "Thèmes supplémentaires",
+        "1": "Tous les avatars prédéfinis et import de photos",
+        "2": "Couvertures de paquets personnalisées"
+      }
+    },
+    "logout": "Se déconnecter"
+  },
+  "common": {
+    "progress": "Progression",
+    "characterCanvas": "Zone de tracé du caractère",
+    "loading": "Chargement…",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré",
+    "tryAgain": "Réessayer",
+    "avatarOf": "Avatar de {{name}}",
+    "avatar": "Avatar",
+    "close": "Fermer",
+    "remove": "Supprimer",
+    "pro": "Pro",
+    "cardCount_one": "{{count, number}} carte",
+    "cardCount_other": "{{count, number}} cartes",
+    "saveChanges": "Enregistrer les modifications",
+    "goBack": "Retour",
+    "continue": "Continuer",
+    "pageOf": "{{page}} / {{total}}",
+    "error": "Erreur",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "edit": "Modifier",
+    "delete": "Supprimer"
+  },
+  "tour": {
+    "close": "Fermer la visite guidée",
+    "previous": "Précédent",
+    "previousStep": "Étape précédente",
+    "next": "Suivant",
+    "done": "Terminé",
+    "allSet": "Tout est prêt",
+    "stepOf": "Étape {{step}} sur {{total}}",
+    "skip": "Passer",
+    "getStarted": "Commencer"
+  },
+  "plans": {
+    "importLimitMessage_one": "Les imports gratuits sont limités à {{limit, number}} cartes par mois. Il vous en reste {{count, number}} ce mois-ci.",
+    "importLimitMessage_other": "Les imports gratuits sont limités à {{limit, number}} cartes par mois. Il vous en reste {{count, number}} ce mois-ci.",
+    "modal": {
+      "title": "Choisir une offre",
+      "subtitle": "Votre offre est synchronisée entre le Web et Android.",
+      "monthly": "Mensuel",
+      "annual": "Annuel",
+      "oneTime": "/ paiement unique",
+      "perYear": "/ an",
+      "perMonth": "/ mois",
+      "redirecting": "Redirection…",
+      "restore": "Restaurer les achats",
+      "checkoutError": "Impossible de finaliser le paiement. Veuillez réessayer."
+    },
+    "free": {
+      "name": "Gratuit",
+      "badge": "Pour commencer",
+      "description": "Tout ce qu’il faut pour vraiment apprendre — gratuit pour toujours.",
+      "features": {
+        "0": "Création manuelle de paquets illimitée",
+        "1": "Moteur complet de répétition espacée",
+        "2": "Sessions d’apprentissage et de révision",
+        "3": "Séries et suivi de progression de base",
+        "4": "Import jusqu’à 200 cartes par mois",
+        "5": "1 session d’entraînement aux caractères par jour",
+        "6": "Paquets gratuits de la boutique",
+        "7": "Thèmes sombre et clair"
+      },
+      "cta": "Commencer gratuitement"
+    },
+    "pro": {
+      "name": "Pro",
+      "badge": "Le plus populaire",
+      "description": "Pour celles et ceux qui étudient chaque jour et ne veulent aucune limite.",
+      "features": {
+        "0": "Imports CSV, Excel et boutique illimités",
+        "1": "Entraînement aux caractères illimité",
+        "2": "Sessions de cartes difficiles pour chaque paquet",
+        "3": "Thèmes supplémentaires",
+        "4": "Tous les avatars et import de photos",
+        "5": "Couvertures de paquets personnalisées"
+      },
+      "cta": "Passer à Pro"
+    },
+    "lifetime": {
+      "name": "À vie",
+      "badge": "Soutien de la première heure",
+      "description": "Payez une fois, profitez de Pro pour toujours. Réservé aux débuts de Revu.",
+      "features": {
+        "0": "Tout Pro, pour toujours",
+        "1": "Toutes les futures fonctionnalités Pro incluses",
+        "2": "Tarif de lancement garanti",
+        "3": "Demandes de fonctionnalités prioritaires",
+        "4": "Soutenez une application indépendante que vous aimez"
+      },
+      "cta": "Devenir membre fondateur"
+    }
+  },
+  "billing": {
+    "lifetime": {
+      "label": "À vie",
+      "detail": "Pro pour toujours. Merci !"
+    },
+    "expired": {
+      "label": "Terminé",
+      "detail": "Votre abonnement Pro a pris fin le {{date}}. Vous êtes passé à l’offre Gratuite."
+    },
+    "expiredNoDate": {
+      "label": "Terminé",
+      "detail": "Votre abonnement Pro a pris fin. Vous êtes passé à l’offre Gratuite."
+    },
+    "pastDue": {
+      "label": "Échec du paiement",
+      "detail": "Nous n’avons pas pu débiter votre carte. Pro reste actif pendant nos nouvelles tentatives ; mettez à jour votre moyen de paiement pour le conserver."
+    },
+    "canceling": {
+      "label": "Se termine",
+      "detail_one": "Pro ne sera pas renouvelé. Vous le conservez jusqu’au {{date}} ({{count}} jour).",
+      "detail_other": "Pro ne sera pas renouvelé. Vous le conservez jusqu’au {{date}} ({{count}} jours)."
+    },
+    "active": {
+      "label": "Actif",
+      "detail": "Renouvellement le {{date}}."
+    },
+    "activeNoDate": {
+      "label": "Actif",
+      "detail": "Actif."
+    },
+    "cta": {
+      "resubscribe": "Se réabonner",
+      "updatePayment": "Mettre à jour le paiement",
+      "keepPro": "Garder Pro",
+      "manageBilling": "Gérer la facturation"
+    }
+  },
+  "paywall": {
+    "badge": "FONCTIONNALITÉ PRO",
+    "title": "Entraînement aux caractères illimité",
+    "description": "Les offres gratuites incluent 1 session d’entraînement aux caractères par jour, avec jusqu’à 5 caractères par lot. Passez à Pro pour des sessions quotidiennes illimitées et des lots personnalisés !",
+    "defaultFeatures": {
+      "0": "Sessions d’entraînement aux caractères illimitées",
+      "1": "Taille de lot personnalisée (jusqu’à 30 caractères ou plus)",
+      "2": "Suivi complet de la maîtrise et statistiques"
+    },
+    "upgrade": "Passer à Pro",
+    "later": "Plus tard"
+  },
+  "account": {
+    "title": "Paramètres du compte",
+    "subtitle": "Mettez à jour vos identifiants de connexion et votre profil.",
+    "usernameUpdated": "Nom d’utilisateur mis à jour ✓",
+    "update": "Modifier",
+    "emailAddress": "Adresse e-mail",
+    "changePassword": "Changer le mot de passe",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le nouveau mot de passe",
+    "updated": "Mis à jour",
+    "updatePassword": "Mettre à jour le mot de passe",
+    "demoLocal": "En mode démo, les modifications du compte restent locales.",
+    "emailConfirmationSent": "Confirmation envoyée à {{email}}. Votre adresse sera mise à jour dès que vous aurez cliqué sur le lien.",
+    "passwordUpdated": "Mot de passe mis à jour.",
+    "errors": {
+      "usernameEmpty": "Le nom d’utilisateur ne peut pas être vide.",
+      "usernameSame": "C’est déjà votre nom d’utilisateur.",
+      "usernameShort_one": "Au moins {{count}} caractère requis.",
+      "usernameShort_other": "Au moins {{count}} caractères requis.",
+      "usernameTaken": "Ce nom d’utilisateur est déjà pris.",
+      "emailEmpty": "L’adresse e-mail ne peut pas être vide.",
+      "emailSame": "C’est déjà votre adresse e-mail.",
+      "emailInvalid": "Saisissez une adresse e-mail valide.",
+      "currentPasswordMissing": "Saisissez votre mot de passe actuel.",
+      "passwordShort_one": "Le nouveau mot de passe doit contenir au moins {{count}} caractère.",
+      "passwordShort_other": "Le nouveau mot de passe doit contenir au moins {{count}} caractères.",
+      "passwordMismatch": "Les mots de passe ne correspondent pas.",
+      "passwordSame": "Le nouveau mot de passe doit être différent de l’actuel.",
+      "currentPasswordWrong": "Le mot de passe actuel est incorrect."
+    }
+  },
+  "auth": {
+    "resetTitle": "Réinitialiser le mot de passe",
+    "signUp": "S’inscrire",
+    "login": "Se connecter",
+    "google": "Continuer avec Google",
+    "demo": "Essayer la démo",
+    "or": "OU",
+    "usernamePlaceholder": "Saisissez votre nom d’utilisateur",
+    "emailPlaceholder": "Saisissez votre adresse e-mail",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "Saisissez votre mot de passe",
+    "sendReset": "Envoyer l’e-mail de réinitialisation",
+    "forgot": "Mot de passe oublié ?",
+    "backToLogin": "Retour à la connexion",
+    "haveAccount": "Vous avez déjà un compte ? Se connecter",
+    "noAccount": "Vous n’avez pas de compte ? S’inscrire",
+    "accountCreated": "Compte créé ! Connexion en cours…",
+    "loginSuccess": "Connexion réussie !",
+    "resetSent": "E-mail de réinitialisation envoyé. Consultez votre boîte de réception.",
+    "accountDeleted": "Compte supprimé",
+    "reset": {
+      "verifying": "Vérification de votre lien de réinitialisation…",
+      "invalid": "Lien de réinitialisation invalide ou expiré.",
+      "minChars_one": "Au moins {{count}} caractère",
+      "minChars_other": "Au moins {{count}} caractères",
+      "repeat": "Répétez le mot de passe",
+      "updating": "Mise à jour…",
+      "submit": "Définir le nouveau mot de passe"
+    },
+    "errors": {
+      "allFields": "Tous les champs sont obligatoires",
+      "passwordShort_one": "Le mot de passe doit contenir au moins {{count}} caractère.",
+      "passwordShort_other": "Le mot de passe doit contenir au moins {{count}} caractères.",
+      "usernameExists": "Ce nom d’utilisateur existe déjà",
+      "createFailed": "Impossible de créer l’utilisateur",
+      "loginAfterSignup": "Échec de la connexion après l’inscription",
+      "signupFailed": "Échec de l’inscription",
+      "credentialsRequired": "Le nom d’utilisateur et le mot de passe sont obligatoires",
+      "invalidCredentials": "Nom d’utilisateur ou mot de passe incorrect",
+      "loginCheck": "Échec de la connexion. Vérifiez vos identifiants.",
+      "loginFailed": "Échec de la connexion",
+      "googleNoToken": "Aucun jeton d’identification reçu de Google",
+      "googleFailed": "Échec de la connexion avec Google",
+      "emailRequired": "L’adresse e-mail est obligatoire",
+      "resetFailed": "Impossible d’envoyer l’e-mail de réinitialisation",
+      "noUser": "Aucun utilisateur connecté",
+      "deleteFailed": "Impossible de supprimer le compte",
+      "resetPasswordFailed": "Impossible de réinitialiser le mot de passe."
+    }
+  },
+  "heatmap": {
+    "goalsReached": "objectifs quotidiens atteints",
+    "cardsLearned": "cartes apprises",
+    "cardsStudied": "cartes étudiées",
+    "viewActivity": "Voir l’activité",
+    "cellTitle": "{{date}} : {{value}}"
+  },
+  "xp": {
+    "lv": "Niv.",
+    "progress": "Progression vers le niveau suivant",
+    "level": "Niveau {{level}}",
+    "amount": "{{current, number}} / {{total, number}} XP"
+  },
+  "dashboard": {
+    "tour": "Visite guidée",
+    "streak": "Série",
+    "streakValue_one": "{{count}} j",
+    "streakValue_other": "{{count}} j",
+    "due": "À réviser",
+    "mastered": "Maîtrisées",
+    "continue": "Reprendre l’apprentissage",
+    "browse": "Parcourir",
+    "noDecks": "Aucun paquet pour l’instant",
+    "createDeck": "Créer un paquet"
+  },
+  "activity": {
+    "description": "Suivez vos séries, l’historique de vos révisions et vos statistiques de mémorisation quotidiennes.",
+    "activeDays": "Jours actifs",
+    "consistency": "{{value}} de régularité",
+    "cardsStudied": "Cartes étudiées",
+    "learnedReviewed": "{{learned, number}} apprises · {{reviewed, number}} révisées",
+    "cardsPerDay": "Cartes / jour",
+    "avgActiveDay": "Moy. par jour actif",
+    "bestStreak": "Meilleure série",
+    "streakNow": "Actuelle : {{value}} ({{state}})",
+    "streakState": {
+      "active": "active",
+      "frozen": "gelée",
+      "inactive": "inactive"
+    },
+    "recentWork": "Travail récent",
+    "dayTitle_one": "{{date}} : {{count, number}} carte",
+    "dayTitle_other": "{{date}} : {{count, number}} cartes",
+    "learned": "Apprises",
+    "reviewed": "Révisées",
+    "masteryProgress": "Progression de la maîtrise",
+    "masteredOf_one": "{{count, number}} carte maîtrisée sur {{total, number}} étudiées",
+    "masteredOf_other": "{{count, number}} cartes maîtrisées sur {{total, number}} étudiées",
+    "masteryHint": "La maîtrise reflète la solidité d’un souvenir : de « familière » à « solide », puis « maîtrisée ».",
+    "charAccuracy": "Précision des caractères",
+    "noCharDecks": "Aucun paquet de caractères",
+    "noCharDecksHint": "Dès que vous étudierez des paquets de caractères, ce panneau affichera votre précision d’écriture et vos points faibles.",
+    "loadingChars": "Chargement des données de caractères…",
+    "needPractice": "Caractères à retravailler :",
+    "charStats": "{{mistakes}} erreurs en moyenne ({{accuracy}} de précision)",
+    "highAccuracy": "Excellente précision !",
+    "highAccuracyHint": "Aucun caractère problématique détecté lors des dernières révisions. Continuez comme ça !"
+  },
+  "mastery": {
+    "new": "nouvelles",
+    "learning": "en cours",
+    "familiar": "familières",
+    "solid": "solides",
+    "mastered": "maîtrisées"
+  },
+  "statusLabel": {
+    "due": "à réviser",
+    "waiting": "en attente",
+    "new": "nouvelles",
+    "suspended": "suspendues"
+  },
+  "status": {
+    "due_one": "{{count, number}} à réviser",
+    "due_other": "{{count, number}} à réviser",
+    "waiting_one": "{{count, number}} en attente",
+    "waiting_other": "{{count, number}} en attente",
+    "new_one": "{{count, number}} nouvelle",
+    "new_other": "{{count, number}} nouvelles",
+    "suspended_one": "{{count, number}} suspendue",
+    "suspended_other": "{{count, number}} suspendues"
+  },
+  "masteryCount": {
+    "familiar_one": "{{count, number}} familière",
+    "familiar_other": "{{count, number}} familières",
+    "solid_one": "{{count, number}} solide",
+    "solid_other": "{{count, number}} solides",
+    "mastered_one": "{{count, number}} maîtrisée",
+    "mastered_other": "{{count, number}} maîtrisées"
+  },
+  "decks": {
+    "learn": "Apprendre",
+    "review_one": "Réviser ({{count, number}})",
+    "review_other": "Réviser ({{count, number}})",
+    "weak": "Cartes difficiles",
+    "weakTitle": "Retravaillez les cartes qui vous posent le plus de difficultés",
+    "answerModes": {
+      "freehand": "Écriture libre : écrivez votre réponse, puis comparez",
+      "text": "Saisie : tapez votre réponse, elle est vérifiée automatiquement",
+      "quiz": "Quiz : choix multiple"
+    },
+    "weakPaywall": {
+      "title": "Les cartes difficiles sont une fonctionnalité Pro",
+      "description": "Retravaillez les cartes sur lesquelles vous butez, à tout moment — pas seulement quand elles sont à réviser.",
+      "features": {
+        "0": "Sessions de cartes difficiles pour chaque paquet",
+        "1": "Entraînement aux caractères illimité",
+        "2": "Imports illimités"
+      }
+    },
+    "dailyLimit": {
+      "title": "Limite quotidienne atteinte",
+      "description_one": "Vous avez utilisé votre session gratuite d’entraînement aux caractères du jour. Passez à Pro pour des sessions quotidiennes illimitées et des lots personnalisés !",
+      "description_other": "Vous avez utilisé vos {{count}} sessions gratuites d’entraînement aux caractères du jour. Passez à Pro pour des sessions quotidiennes illimitées et des lots personnalisés !"
+    },
+    "edit": {
+      "updated": "Paquet mis à jour.",
+      "saveFailed": "Impossible d’enregistrer les modifications.",
+      "name": "Nom",
+      "namePlaceholder": "Nom du paquet…",
+      "language": "Langue",
+      "languagePlaceholder": "ex. espagnol",
+      "description": "Description",
+      "descriptionPlaceholder": "Brève description…",
+      "tagsEnter": "Étiquettes (appuyez sur Entrée)",
+      "removeTag": "Supprimer l’étiquette {{tag}}",
+      "addTag": "Ajouter une étiquette…"
+    },
+    "delete": {
+      "invalid": "Données du paquet manquantes ou invalides",
+      "deleted": "Paquet supprimé",
+      "removed": "« {{name}} » a été supprimé",
+      "fallbackName": "Paquet",
+      "failed": "Échec de la suppression",
+      "failedDetail": "Impossible de supprimer le paquet"
+    },
+    "list": {
+      "title": "Gestion des paquets",
+      "description": "Créez, modifiez et gérez vos paquets de cartes",
+      "search": "Rechercher des paquets…",
+      "toggleFilters": "Afficher ou masquer les filtres",
+      "largeView": "Grande vue",
+      "compactView": "Vue compacte",
+      "importDeck": "Importer un paquet",
+      "import": "Importer",
+      "allLanguages": "Toutes les langues",
+      "sort": {
+        "lastStudied": "Dernière étude",
+        "nameAsc": "Nom (A–Z)",
+        "nameDesc": "Nom (Z–A)",
+        "mostCards": "Plus de cartes",
+        "leastCards": "Moins de cartes"
+      },
+      "noneFound": "Aucun paquet trouvé",
+      "noMatch": "Aucun paquet ne correspond à vos filtres.",
+      "resetFilters": "Réinitialiser les filtres",
+      "getStarted": "Créez ou importez un paquet pour commencer."
+    }
+  },
+  "deckMenu": {
+    "label": "Menu du paquet",
+    "deleteTitle": "Supprimer « {{name}} » ?",
+    "deleteThis": "Supprimer ce paquet ?",
+    "deleteDescription": "Ce paquet et toutes ses cartes seront définitivement supprimés. Cette action est irréversible.",
+    "deleteDeck": "Supprimer le paquet",
+    "newDeck": "Nouveau paquet",
+    "newDeckHint": "Créer un paquet vide",
+    "fromDeck": "À partir d’un paquet",
+    "fromDeckHint": "Dupliquer un paquet existant"
+  }
+}

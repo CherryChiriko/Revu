@@ -4,9 +4,11 @@ import { motion } from "framer-motion";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 const NotFound404 = ({ activeTheme }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <div
@@ -27,7 +29,7 @@ const NotFound404 = ({ activeTheme }) => {
         transition={{ delay: 0.2, duration: 0.4 }}
         className={`text-xl mb-6 ${activeTheme?.text?.secondary}`}
       >
-        Oops — looks like you flipped to a card that doesn’t exist.
+        {t("notFound.message")}
       </motion.p>
 
       <motion.button
@@ -38,7 +40,7 @@ const NotFound404 = ({ activeTheme }) => {
         className={`flex items-center gap-2 ${activeTheme.button.accent2} px-5 py-2 rounded-2xl hover:shadow-lg transition`}
       >
         <FontAwesomeIcon icon={faArrowLeft} className="h-5 w-5 mr-2" />
-        Return to Home
+        {t("notFound.home")}
       </motion.button>
     </div>
   );

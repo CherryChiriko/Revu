@@ -1,6 +1,7 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 export function Toggle({ checked, onChange, label, description, activeTheme }) {
   return (
@@ -101,11 +102,12 @@ export function FieldRow({
   success,
   activeTheme,
 }) {
+  const { t } = useTranslation();
   const btnText = {
-    idle: "Save",
-    saving: "Saving…",
-    saved: "Saved",
-    error: "Try again",
+    idle: t("common.save"),
+    saving: t("common.saving"),
+    saved: t("common.saved"),
+    error: t("common.tryAgain"),
   }[status];
 
   return (
@@ -194,7 +196,7 @@ export function AvatarThumb({
             e.stopPropagation();
             onRemove();
           }}
-          aria-label="Remove"
+          aria-label={t("common.remove")}
           className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-[10px] md:text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow"
         >
           ✕

@@ -11,6 +11,8 @@ import {
   faClock,
   faGaugeHigh,
 } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
+import { formatNumber } from "../../../lib/format";
 
 export function StudyFlowSection({
   profile,
@@ -19,6 +21,7 @@ export function StudyFlowSection({
   dispatch,
   isMobile,
 }) {
+  const { t } = useTranslation();
   const set = (key, value) => dispatch(updateSettings({ [key]: value }));
 
   // 🌟 Connect the exact same saving hook structure for UX consistency
@@ -65,7 +68,7 @@ export function StudyFlowSection({
   return (
     <SettingCard
       icon={faBolt}
-      title="Study Flow"
+      title={t("settings.studyFlow.title")}
       activeTheme={activeTheme}
       onSave={handleSave} // Added the explicit save trigger action
       saveState={saveState} // Syncs loading/error styles on the button
@@ -77,8 +80,8 @@ export function StudyFlowSection({
         <Toggle
           checked={settings.autoPlayAudio}
           onChange={(v) => set("autoPlayAudio", v)}
-          label="Auto-play word audio"
-          description="Automatically play card audio when a card appears."
+          label={t("settings.studyFlow.autoPlay")}
+          description={t("settings.studyFlow.autoPlayDescription")}
           activeTheme={activeTheme}
         />
 
@@ -86,8 +89,8 @@ export function StudyFlowSection({
         <Toggle
           checked={settings.autoflipModeA}
           onChange={(v) => set("autoflipModeA", v)}
-          label="Autoflip cards"
-          description="In animation mode, cards flip to the back automatically after a set delay."
+          label={t("settings.studyFlow.autoflip")}
+          description={t("settings.studyFlow.autoflipDescription")}
           activeTheme={activeTheme}
         />
 
@@ -95,12 +98,12 @@ export function StudyFlowSection({
         {settings.autoflipModeA && (
           <LabelledSlider
             icon={faClock}
-            label="Autoflip delay"
+            label={t("settings.studyFlow.autoflipDelay")}
             value={settings.autoflipSpeed}
             min={1}
             max={8}
             step={0.5}
-            format={(v) => `${v.toFixed(1)}s`}
+            format={(v) => formatNumber(v, undefined, { style: "unit", unit: "second", unitDisplay: "narrow", minimumFractionDigits: 1, maximumFractionDigits: 1 })}
             onChange={(v) => set("autoflipSpeed", v)}
             activeTheme={activeTheme}
           />
@@ -109,12 +112,12 @@ export function StudyFlowSection({
         {/* Character animation speed */}
         <LabelledSlider
           icon={faGaugeHigh}
-          label="Character animation speed"
+          label={t("settings.studyFlow.charSpeed")}
           value={settings.characterAnimationSpeed}
           min={0.5}
           max={3}
           step={0.25}
-          format={(v) => `${v.toFixed(2)}x`}
+          format={(v) => t("settings.studyFlow.speedValue", { value: formatNumber(v, undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) })}
           onChange={(v) => set("characterAnimationSpeed", v)}
           activeTheme={activeTheme}
         />

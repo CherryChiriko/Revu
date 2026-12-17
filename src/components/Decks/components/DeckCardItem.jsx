@@ -8,6 +8,7 @@ import ListVariant from "./variants/ListVariant";
 import DeckDelete from "../../DeckMenu/components/DeckDelete";
 import { supabase } from "../../../utils/supabaseClient";
 import { updateDeckLocally } from "../../../slices/deckSlice";
+import { useTranslation } from "react-i18next";
 
 function DeckCardItem({
   deck,
@@ -23,6 +24,7 @@ function DeckCardItem({
   });
 
   // Local state for editable fields
+  const { t } = useTranslation();
   const [editName, setEditName] = useState(deck?.name || "");
   const [editDescription, setEditDescription] = useState(
     deck?.description || "",
@@ -140,16 +142,16 @@ function DeckCardItem({
       logic.setIsEditing(false);
       toast?.current?.show({
         severity: "success",
-        summary: "Saved",
-        detail: "Deck updated successfully.",
+        summary: t("common.saved"),
+        detail: t("decks.edit.updated"),
         life: 2500,
       });
     } catch (err) {
       console.error(err);
       toast?.current?.show({
         severity: "error",
-        summary: "Error",
-        detail: "Could not save changes.",
+        summary: t("common.error"),
+        detail: t("decks.edit.saveFailed"),
         life: 3000,
       });
     } finally {
@@ -191,12 +193,12 @@ function DeckCardItem({
             className="flex flex-col gap-2 text-left w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="grid grid-cols-3 gap-2">
-              <div className="col-span-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div className="sm:col-span-2">
                 <label
                   className={`text-[9px] font-bold uppercase tracking-wider ${activeTheme?.text?.muted}`}
                 >
-                  Name
+                  {t("decks.edit.name")}
                 </label>
                 <input
                   type="text"
@@ -204,21 +206,21 @@ function DeckCardItem({
                   onChange={(e) => setEditName(e.target.value)}
                   autoFocus
                   className={`w-full mt-0.5 px-2 py-1 text-xs font-semibold rounded-lg border bg-transparent outline-none focus:ring-1 focus:ring-indigo-500/50 ${activeTheme?.border?.secondary} ${activeTheme?.text?.primary}`}
-                  placeholder="Deck name..."
+                  placeholder={t("decks.edit.namePlaceholder")}
                 />
               </div>
               <div>
                 <label
                   className={`text-[9px] font-bold uppercase tracking-wider ${activeTheme?.text?.muted}`}
                 >
-                  Language
+                  {t("decks.edit.language")}
                 </label>
                 <input
                   type="text"
                   value={editLanguage}
                   onChange={(e) => setEditLanguage(e.target.value)}
                   className={`w-full mt-0.5 px-2 py-1 text-xs rounded-lg border bg-transparent outline-none focus:ring-1 focus:ring-indigo-500/50 ${activeTheme?.border?.secondary} ${activeTheme?.text?.primary}`}
-                  placeholder="e.g. Spanish"
+                  placeholder={t("decks.edit.languagePlaceholder")}
                 />
               </div>
             </div>
@@ -227,14 +229,14 @@ function DeckCardItem({
               <label
                 className={`text-[9px] font-bold uppercase tracking-wider ${activeTheme?.text?.muted}`}
               >
-                Description
+                {t("decks.edit.description")}
               </label>
               <textarea
                 value={editDescription}
                 onChange={(e) => setEditDescription(e.target.value)}
                 rows={1}
                 className={`w-full mt-0.5 px-2 py-1 text-xs rounded-lg border bg-transparent resize-none outline-none focus:ring-1 focus:ring-indigo-500/50 ${activeTheme?.border?.secondary} ${activeTheme?.text?.primary}`}
-                placeholder="Brief description..."
+                placeholder={t("decks.edit.descriptionPlaceholder")}
               />
             </div>
 
@@ -242,7 +244,7 @@ function DeckCardItem({
               <label
                 className={`text-[9px] font-bold uppercase tracking-wider ${activeTheme?.text?.muted}`}
               >
-                Tags (Press Enter)
+                {t("decks.edit.tagsEnter")}
               </label>
               <div
                 className={`mt-0.5 flex flex-wrap gap-1 p-1.5 rounded-lg border min-h-[32px] ${activeTheme?.border?.secondary}`}
@@ -256,7 +258,7 @@ function DeckCardItem({
                     <button
                       type="button"
                       onClick={() => handleRemoveTag(tag)}
-                      aria-label={`Remove tag ${tag}`}
+                      aria-label={t("decks.edit.removeTag", { tag })}
                     >
                       <FontAwesomeIcon
                         icon={faXmark}
@@ -270,7 +272,7 @@ function DeckCardItem({
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={handleAddTag}
-                  placeholder={editTags.length === 0 ? "Add tag..." : ""}
+                  placeholder={editTags.length === 0 ? t("decks.edit.addTag") : ""}
                   className="flex-1 bg-transparent text-xs px-1 min-w-[50px] outline-none"
                 />
               </div>
@@ -283,7 +285,7 @@ function DeckCardItem({
                 disabled={isSaving}
                 className={`px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors ${activeTheme?.border?.secondary} ${activeTheme?.text?.secondary} hover:bg-white/5`}
               >
-                Cancel
+                {t("common.cancel")}
               </button>
               <button
                 type="button"
@@ -291,7 +293,7 @@ function DeckCardItem({
                 disabled={isSaving || !editName.trim()}
                 className={`px-3 py-1 text-xs font-medium text-white rounded-lg transition-all disabled:opacity-50 bg-gradient-to-r ${activeTheme?.gradients?.from} ${activeTheme?.gradients?.to}`}
               >
-                {isSaving ? "Saving..." : "Save"}
+                {isSaving ? t("common.saving") : t("common.save")}
               </button>
             </div>
           </div>

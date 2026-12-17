@@ -1,16 +1,16 @@
-# Graph Report - revu-app  (2026-12-13)
+# Graph Report - revu-app  (2026-12-15)
 
 ## Corpus Check
-- 215 files · ~160,190 words
+- 220 files · ~162,355 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 693 nodes · 1713 edges · 36 communities (31 shown, 5 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 83 edges (avg confidence: 0.75)
+- 709 nodes · 1737 edges · 39 communities (33 shown, 6 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 82 edges (avg confidence: 0.75)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6d95025c`
+- Built from commit: `f1a3c0ca`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,7 +40,10 @@
 - capacitor.config.ts
 - devDependencies
 - index.ts
+- index.ts
+- index.ts
 - README.md
+- index.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `supabase` - 35 edges
@@ -57,31 +60,31 @@
 ## Surprising Connections (you probably didn't know these)
 - `TourModal()` --references--> `react`  [EXTRACTED]
   src/components/General/ui/TourModal.jsx → package.json
-- `AvatarPick()` --references--> `react`  [EXTRACTED]
-  src/components/Settings/components/AvatarPick.jsx → package.json
+- `NavItem()` --references--> `react`  [EXTRACTED]
+  src/components/Navbar/NavItem.jsx → package.json
+- `StudySession()` --references--> `react`  [EXTRACTED]
+  src/components/Study/views/StudySession.jsx → package.json
 - `useImportLogic()` --references--> `xlsx`  [EXTRACTED]
   src/components/Import/hooks/useImportLogic.js → package.json
 - `SpotlightTourModal()` --references--> `@capacitor/app`  [EXTRACTED]
   src/components/General/ui/SpotlightTourModal.jsx → package.json
-- `TourModal()` --references--> `@capacitor/app`  [EXTRACTED]
-  src/components/General/ui/TourModal.jsx → package.json
 
 ## Import Cycles
 - None detected.
 
-## Communities (36 total, 5 thin omitted)
+## Communities (39 total, 6 thin omitted)
 
 ### Community 0 - "activitySlice.js"
 Cohesion: 0.33
 Nodes (5): admin, CORS, json(), synthesize(), VOICES
 
 ### Community 1 - "App.js"
-Cohesion: 0.06
-Nodes (59): react, App(), themes, formatDuration(), getRecentDays(), useActivityAnalytics(), ActivityPage(), Dashboard() (+51 more)
+Cohesion: 0.08
+Nodes (30): App(), store, themes, ScrollToTop(), LoadingSpinner(), LoginPage(), useLogin(), Navbar() (+22 more)
 
 ### Community 2 - "deckSlice.js"
-Cohesion: 0.10
-Nodes (25): REVIEW_PHASE, selectFilteredCardsForDeck, selectWeakCards(), shuffleArray(), useStudySession(), fetchCards, selectCardsStatus(), progressSlice (+17 more)
+Cohesion: 0.07
+Nodes (32): XPBar(), Bar(), FinalStep(), REVIEW_PHASE, selectFilteredCardsForDeck, selectWeakCards(), shuffleArray(), useStudySession() (+24 more)
 
 ### Community 3 - "dependencies"
 Cohesion: 0.06
@@ -89,39 +92,39 @@ Nodes (34): dependencies, bootstrap, @capacitor/android, @capacitor/browser, @ca
 
 ### Community 4 - "constants.js"
 Cohesion: 0.07
-Nodes (45): xlsx, CardEdit(), useCardDetails(), CardDetails(), AddCardMenu(), INITIAL_FIELDS, useAddCard(), useDeckDetails() (+37 more)
+Nodes (41): CardEdit(), AddCardMenu(), INITIAL_FIELDS, useAddCard(), FormField(), inputCls(), selectCls(), ModalTemplate() (+33 more)
 
 ### Community 5 - "FlipCard.jsx"
 Cohesion: 0.11
 Nodes (18): NotFound404(), AnswerInput(), CardRenderer(), CharacterCard(), FlipCard(), ContinueButton(), buttons, RatingButtons() (+10 more)
 
 ### Community 6 - "SettingsPage.jsx"
-Cohesion: 0.07
-Nodes (41): AvatarDisplay(), SettingCard(), PlansModal(), AvatarPick(), PALETTE, PRESET_AVATARS, AvatarSection(), DisplaySection() (+33 more)
+Cohesion: 0.09
+Nodes (32): react, AvatarDisplay(), SettingCard(), AccountSection(), AvatarPick(), AvatarSection(), DisplaySection(), StudyFlowSection() (+24 more)
 
 ### Community 7 - "settingsSlice.js"
-Cohesion: 0.12
-Nodes (17): @capacitor/app, SpotlightTourModal(), TourModal(), DashboardTutorial(), DeckDetailsTutorial(), DeckPageTutorial(), StudyTutorial(), Tutorial() (+9 more)
+Cohesion: 0.08
+Nodes (25): @capacitor/app, QuickCreateMenu(), DeckCard(), useListController(), DeckListView(), Menu(), MenuContext, SpotlightTourModal() (+17 more)
 
 ### Community 8 - "userSlice.js"
-Cohesion: 0.08
-Nodes (32): checkMidnightReset(), generateCalendarGrid(), Heatmap(), useBulkCardActions(), StatsLoader(), activitySlice, dateKey(), fetchDailyActivity (+24 more)
+Cohesion: 0.06
+Nodes (64): checkMidnightReset(), previousPersistedSettings, IMPORTANT: useAuth clears localStorage BEFORE dispatching this, so that, formatDuration(), getRecentDays(), useActivityAnalytics(), ActivityPage(), useCardDetails() (+56 more)
 
 ### Community 9 - "CompactVariant.jsx"
-Cohesion: 0.08
-Nodes (30): C_LANGUAGES, DeckMetaEditor(), firstGrapheme(), DeckHeaderSection(), DeckDelete(), DeckMenu(), QuickCreateMenu(), ANSWER_MODE_BUTTONS (+22 more)
+Cohesion: 0.09
+Nodes (31): C_LANGUAGES, DeckMetaEditor(), firstGrapheme(), DeckHeaderSection(), DeckDelete(), DeckMenu(), ANSWER_MODE_BUTTONS, DeckActions() (+23 more)
 
 ### Community 10 - "ImportView.jsx"
-Cohesion: 0.09
-Nodes (23): XPBar(), Bar(), CharacterCanvas(), CharacterDemo(), FinalStep(), Step0(), Step1(), Step2() (+15 more)
+Cohesion: 0.26
+Nodes (9): CharacterCanvas(), CharacterDemo(), Step1(), HanziCanvas(), BASE_WRITER_CONFIG, getJson(), isKana(), japaneseLoader() (+1 more)
 
 ### Community 11 - "index.js"
-Cohesion: 0.38
-Nodes (6): detectLanguage(), LANGUAGES, translate(), useT(), en, fr
+Cohesion: 0.10
+Nodes (27): xlsx, useImportLogic(), Step0(), Step2(), Step3(), Step4(), EXISTING_STEPS, ImportView() (+19 more)
 
 ### Community 12 - "CardGridSection.jsx"
 Cohesion: 0.12
-Nodes (15): CardInfo(), getCardStrengthLabel(), CardGridSection(), DeckStatsSection(), STATUS_FILTERS, STATUS_TILE, AddCardTile(), CardTile() (+7 more)
+Nodes (17): CardInfo(), getCardStrengthLabel(), CardDetails(), CardGridSection(), DeckStatsSection(), STATUS_FILTERS, STATUS_TILE, AddCardTile() (+9 more)
 
 ### Community 13 - "Learn More"
 Cohesion: 0.12
@@ -144,8 +147,8 @@ Cohesion: 0.40
 Nodes (5): scripts, build, eject, start, test
 
 ### Community 19 - "README.md"
-Cohesion: 0.08
-Nodes (32): previousPersistedSettings, IMPORTANT: useAuth clears localStorage BEFORE dispatching this, so that, resetAllUserState(), store, useLogin(), AuthContext, AuthProvider(), useAuthContext() (+24 more)
+Cohesion: 0.11
+Nodes (22): resetAllUserState(), clearUserLocalStorage(), deriveBaseUsername(), ensureProfileExists(), useAuth(), defaultSettings, getPersistableSettings(), initialState (+14 more)
 
 ### Community 30 - "README.md"
 Cohesion: 0.33
@@ -155,25 +158,33 @@ Nodes (10): useLearningAnalytics(), analyticsSlice, fetchAnalyticsData, selectAn
 Cohesion: 0.40
 Nodes (5): devDependencies, autoprefixer, @capacitor/assets, dotenv, @testing-library/jest-dom
 
+### Community 35 - "index.ts"
+Cohesion: 0.38
+Nodes (5): billingFromSubscription(), getPeriodEnd(), safeToISOString(), stripe, supabaseAdmin
+
+### Community 36 - "index.ts"
+Cohesion: 0.50
+Nodes (3): corsHeaders, stripe, supabaseAdmin
+
 ## Knowledge Gaps
-- **143 isolated node(s):** `config`, `name`, `version`, `private`, `@capacitor/android` (+138 more)
+- **150 isolated node(s):** `config`, `name`, `version`, `private`, `@capacitor/android` (+145 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `dependencies` connect `dependencies` to `xp.js`, `App.js`, `constants.js`, `settingsSlice.js`?**
-  _High betweenness centrality (0.128) - this node is a cross-community bridge._
-- **Why does `react` connect `App.js` to `dependencies`, `SettingsPage.jsx`, `settingsSlice.js`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
-- **Why does `useImportLogic()` connect `constants.js` to `App.js`, `ImportView.jsx`, `SettingsPage.jsx`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+- **Why does `dependencies` connect `dependencies` to `xp.js`, `index.js`, `SettingsPage.jsx`, `settingsSlice.js`?**
+  _High betweenness centrality (0.122) - this node is a cross-community bridge._
+- **Why does `react` connect `SettingsPage.jsx` to `App.js`, `dependencies`, `settingsSlice.js`?**
+  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+- **Why does `useImportLogic()` connect `index.js` to `userSlice.js`, `CompactVariant.jsx`, `constants.js`, `SettingsPage.jsx`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Are the 11 inferred relationships involving `selectActiveTheme()` (e.g. with `App()` and `useActivityAnalytics()`) actually correct?**
   _`selectActiveTheme()` has 11 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 11 inferred relationships involving `selectUserProfile()` (e.g. with `App()` and `useActivityAnalytics()`) actually correct?**
   _`selectUserProfile()` has 11 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `config`, `name`, `version` to the rest of the system?**
-  _144 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _151 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `App.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.062172284644194754 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected._

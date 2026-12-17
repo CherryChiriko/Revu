@@ -1,6 +1,7 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 export function SettingCard({
   icon,
@@ -14,16 +15,17 @@ export function SettingCard({
   isSettings = false,
 }) {
   const hasSave = Boolean(onSave);
+  const { t } = useTranslation();
 
   const btnText =
     {
-      idle: saveLabel ?? "Save",
-      saving: "Saving…",
-      saved: "Saved",
-      error: "Try again",
+      idle: saveLabel ?? t("common.save"),
+      saving: t("common.saving"),
+      saved: t("common.saved"),
+      error: t("common.tryAgain"),
     }[saveState] ??
     saveLabel ??
-    "Save";
+    t("common.save");
 
   return (
     <section

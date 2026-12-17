@@ -3,9 +3,11 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useResetPassword } from "../hooks/useResetPassword";
 import { inputCls } from "../../General/ui/FormField";
+import { useTranslation } from "react-i18next";
 
 export default function ResetPasswordPage({ activeTheme }) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const {
     ready,
@@ -30,27 +32,27 @@ export default function ResetPasswordPage({ activeTheme }) {
         <h1
           className={`text-xl md:text-2xl font-bold mb-4 md:mb-6 text-center ${activeTheme.text.primary}`}
         >
-          Reset Password
+          {t("auth.resetTitle")}
         </h1>
 
         {checking && (
           <p
             className={`text-center text-sm ${activeTheme.text.secondary} animate-pulse`}
           >
-            Verifying your reset link...
+            {t("auth.reset.verifying")}
           </p>
         )}
 
         {!checking && !ready && (
           <div className="text-center space-y-4">
             <p className="text-red-400 text-sm font-medium">
-              Invalid or expired reset link.
+              {t("auth.reset.invalid")}
             </p>
             <a
               href="/"
               className={`${activeTheme.text.accent1} underline text-sm block`}
             >
-              Back to login
+              {t("auth.backToLogin")}
             </a>
           </div>
         )}
@@ -62,14 +64,14 @@ export default function ResetPasswordPage({ activeTheme }) {
                 <label
                   className={`${activeTheme.text.secondary} block mb-1.5 text-xs font-bold uppercase tracking-wider`}
                 >
-                  New password
+                  {t("account.newPassword")}
                 </label>
                 <input
                   type="password"
                   className={`${inputCls(activeTheme)} text-base md:text-sm`}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="At least 6 characters"
+                  placeholder={t("auth.reset.minChars", { count: 6 })}
                   autoComplete="new-password"
                   required
                 />
@@ -79,14 +81,14 @@ export default function ResetPasswordPage({ activeTheme }) {
                 <label
                   className={`${activeTheme.text.secondary} block mb-1.5 text-xs font-bold uppercase tracking-wider`}
                 >
-                  Confirm new password
+                  {t("account.confirmPassword")}
                 </label>
                 <input
                   type="password"
                   className={`${inputCls(activeTheme)} text-base md:text-sm`}
                   value={confirm}
                   onChange={(e) => setConfirm(e.target.value)}
-                  placeholder="Repeat password"
+                  placeholder={t("auth.reset.repeat")}
                   autoComplete="new-password"
                   required
                 />
@@ -102,7 +104,7 @@ export default function ResetPasswordPage({ activeTheme }) {
               disabled={loading}
               className={`w-full py-3 md:py-2.5 rounded-xl font-bold text-sm shadow transition-all active:scale-[0.98] ${activeTheme.button.accent2} disabled:opacity-50`}
             >
-              {loading ? "Updating…" : "Set new password"}
+              {loading ? t("auth.reset.updating") : t("auth.reset.submit")}
             </button>
           </form>
         )}
@@ -110,14 +112,14 @@ export default function ResetPasswordPage({ activeTheme }) {
         {completed && (
           <div className="text-center space-y-4">
             <p className="text-emerald-400 text-sm font-semibold">
-              Password updated successfully.
+              {t("account.passwordUpdated")}
             </p>
             <button
               type="button"
               onClick={() => navigate("/")}
               className={`px-4 py-2.5 rounded-lg text-sm font-semibold ${activeTheme.button.accent2}`}
             >
-              Continue
+              {t("common.continue")}
             </button>
           </div>
         )}

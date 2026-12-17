@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import { fetchUserProfile } from "../../../slices/userSlice";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  fetchUserProfile,
+  selectExpiryStatus,
+} from "../../../slices/userSlice";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCrown, faGaugeHigh } from "@fortawesome/free-solid-svg-icons";
 import {
@@ -10,11 +13,16 @@ import {
 } from "../../../utils/plans";
 import { SettingCard } from "../../General/ui/SettingCard";
 import PlansModal from "../../Paywall/PlansModal";
+import { useTranslation } from "react-i18next";
+import { expiryCopy } from "../../../utils/plans";
 
 export function SubscriptionSection({ profile, activeTheme, isMobile }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { t } = useTranslation();
   const subscription = normalizeSubscription(profile);
   const remainingImports = getRemainingImports(profile);
+  const billing = expiryCopy(useSelector(selectExpiryStatus), t);
+  const isWarning = ["expired", "past_due", "canceling"].includes(billing.state);
 
   const dispatch = useDispatch();
 
@@ -30,11 +38,11 @@ export function SubscriptionSection({ profile, activeTheme, isMobile }) {
     <>
       <SettingCard
         icon={faCrown}
-        title="Plan"
+        title={t("settings.plan.title")}
         activeTheme={activeTheme}
         onSave={() => setIsModalOpen(true)}
         saveState="idle"
-        saveLabel="View plans"
+        saveLabel={t("settings.plan.viewPlans")}
         isMobile={isMobile}
         isSettings={true}
       >
@@ -43,26 +51,33 @@ export function SubscriptionSection({ profile, activeTheme, isMobile }) {
             <p
               className={`text-[10px] font-black uppercase tracking-widest ${activeTheme.text.muted}`}
             >
-              Current plan
+              {t("settings.plan.current")}
             </p>
             <div className="mt-1 flex items-center justify-between gap-2">
               <span
                 className={`text-lg font-extrabold ${activeTheme.text.primary}`}
               >
-                {subscription.plan.name}
+                {t(`plans.${subscription.plan.id}.name`, subscription.plan.name)}
               </span>
-              <span
-                className={`rounded-full px-2 py-1 text-[10px] font-bold uppercase tracking-wide ${
-                  activeTheme.text.activeButton
-                } ${
-                  subscription.status === "active"
-                    ? activeTheme.background.accent2
-                    : activeTheme.background.danger
-                }`}
-              >
-                {subscription.status}
-              </span>
+              {billing.label && (
+                <span
+                  className={`rounded-full px-2 py-1 text-[10px] font-bold uppercase tracking-wide ${
+                    activeTheme.text.activeButton
+                  } ${
+                    isWarning
+                      ? activeTheme.background.danger
+                      : activeTheme.background.accent2
+                  }`}
+                >
+                  {billing.label}
+                </span>
+              )}
             </div>
+            {billing.detail && (
+              <p className={`mt-1 text-xs ${activeTheme.text.secondary}`}>
+                {billing.detail}
+              </p>
+            )}
           </div>
 
           <div
@@ -77,13 +92,13 @@ export function SubscriptionSection({ profile, activeTheme, isMobile }) {
                 <span
                   className={`text-sm font-semibold ${activeTheme.text.primary}`}
                 >
-                  Monthly imports
+                  {t("settings.plan.monthlyImports")}
                 </span>
               </div>
               <span className={`text-sm font-bold ${activeTheme.text.primary}`}>
                 {hasUnlimitedImports(subscription.plan)
-                  ? "Unlimited"
-                  : `${remainingImports} left`}
+                  ? t("settings.plan.unlimited")
+                  : t("settings.plan.left", { count: remainingImports })}
               </span>
             </div>
             {!hasUnlimitedImports(subscription.plan) && (

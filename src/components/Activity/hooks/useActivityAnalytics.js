@@ -45,14 +45,7 @@ function getRecentDays(days, count = 14) {
   });
 }
 
-function formatDuration(seconds = 0) {
-  if (!seconds) return "0m";
-  const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes}m`;
-  const hours = Math.floor(minutes / 60);
-  const remaining = minutes % 60;
-  return remaining ? `${hours}h ${remaining}m` : `${hours}h`;
-}
+import { formatDuration } from "../../../lib/format";
 
 // --- Custom Analytics Hook ---
 export function useActivityAnalytics(timelineWindowSize = 14) {

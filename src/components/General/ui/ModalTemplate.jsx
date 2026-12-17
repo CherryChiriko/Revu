@@ -1,6 +1,7 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 export function ModalTemplate({
   isOpen,
@@ -11,6 +12,7 @@ export function ModalTemplate({
   children,
   maxWidth = "max-w-md",
 }) {
+  const { t } = useTranslation();
   if (!isOpen) return null;
 
   return (
@@ -50,7 +52,7 @@ export function ModalTemplate({
             type="button"
             onClick={onClose}
             className={`p-2 sm:p-1.5 -mr-1 -mt-1 rounded-lg transition-colors outline-none focus:ring-2 min-h-8 min-w-8 flex items-center justify-center ${activeTheme.link.hoverBg} ${activeTheme.ring.focus} ${activeTheme.text.secondary}`}
-            aria-label="close"
+            aria-label={t("common.close")}
           >
             <FontAwesomeIcon icon={faXmark} className="w-4 h-4 block" />
           </button>

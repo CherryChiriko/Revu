@@ -1,6 +1,7 @@
 // src/components/PaywallModal.jsx
 import React from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 
 export default function PaywallModal({
   isOpen,
@@ -10,13 +11,11 @@ export default function PaywallModal({
   description,
   badgeText,
   activeTheme,
-  features = [
-    "Unlimited daily Character Practice sessions",
-    "Custom batch sizes (up to 30+ characters per batch)",
-    "Full mastery tracking & analytics",
-  ],
+  features,
 }) {
+  const { t } = useTranslation();
   if (!isOpen) return null;
+  const featureList = features ?? t("paywall.defaultFeatures", { returnObjects: true });
 
   const handleClose = (e) => {
     if (e && e.stopPropagation) e.stopPropagation();
@@ -42,6 +41,7 @@ export default function PaywallModal({
         <button
           type="button"
           onClick={handleClose}
+          aria-label={t("common.close")}
           className={`absolute top-4 right-4 ${activeTheme.text.muted} ${activeTheme.link.hoverText} transition-colors`}
         >
           ✕
@@ -51,20 +51,19 @@ export default function PaywallModal({
         <div
           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${activeTheme.text.warning} bg-amber-500/10 mb-4`}
         >
-          ✨ {badgeText || "PRO FEATURE"}
+          ✨ {badgeText || t("paywall.badge")}
         </div>
 
         {/* Title */}
-        <h3 className={`text-xl font-bold ${activeTheme.text.primary} mb-2`}>
-          {title || "Unlock Unlimited Character Practice"}
+        <h3 className={`text-xl font-bold ${activeTheme.text.primary} mb-2 pr-6`}>
+          {title || t("paywall.title")}
         </h3>
 
         {/* Description */}
         <p
           className={`${activeTheme.text.secondary} text-sm leading-relaxed mb-6`}
         >
-          {description ||
-            "Free plans include 1 Character Practice session per day with up to 5 characters per batch. Upgrade to Pro for unlimited daily sessions and custom batch sizes!"}
+          {description || t("paywall.description")}
         </p>
 
         {/* Feature List Box */}
@@ -77,7 +76,7 @@ export default function PaywallModal({
             activeTheme.text.secondary
           }`}
         >
-          {features.map((f) => (
+          {featureList.map((f) => (
             <div key={f} className="flex items-center gap-2">
               <span className={`${activeTheme.text.ok} font-bold`}>✓</span>
               <span>{f}</span>
@@ -92,14 +91,14 @@ export default function PaywallModal({
             onClick={handleUpgradeClick}
             className={`w-full py-3 px-4 ${activeTheme.button.primary} ${activeTheme.text.activeButton} font-semibold rounded-xl transition-all shadow-md hover:shadow-lg text-sm`}
           >
-            Upgrade to Pro
+            {t("paywall.upgrade")}
           </button>
           <button
             type="button"
             onClick={handleClose}
             className={`w-full py-2.5 px-4 bg-transparent ${activeTheme.text.muted} ${activeTheme.link.hoverText} font-medium text-xs transition-colors`}
           >
-            Maybe Later
+            {t("paywall.later")}
           </button>
         </div>
       </div>

@@ -1,10 +1,11 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export default function ConfirmationDialog({
   title,
   description,
-  confirmText = "Confirm",
-  cancelText = "Cancel",
+  confirmText,
+  cancelText,
   onConfirm,
   onCancel,
   activeTheme,
@@ -12,6 +13,7 @@ export default function ConfirmationDialog({
   positionMode = "fixed", // Defaulted to full-screen window layer
   maxWidth = "max-w-sm", // Layout size control panel
 }) {
+  const { t } = useTranslation();
   const isFixed = positionMode === "fixed";
 
   // Resolve action color variants based on application theme
@@ -46,14 +48,14 @@ export default function ConfirmationDialog({
             onClick={onCancel}
             className={`rounded-xl border ${activeTheme.border.secondary} ${activeTheme.text.secondary} px-4 py-2 text-xs font-bold transition hover:${activeTheme.background.canvas}`}
           >
-            {cancelText}
+            {cancelText ?? t("common.cancel")}
           </button>
           <button
             type="button"
             onClick={onConfirm}
             className={`rounded-xl ${actionButtonCls} px-4 py-2 text-xs font-bold transition-all`}
           >
-            {confirmText}
+            {confirmText ?? t("common.confirm")}
           </button>
         </div>
       </div>

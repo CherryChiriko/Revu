@@ -7,8 +7,10 @@ import {
   faPen,
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
+import { useTranslation } from "react-i18next";
 
 export function DeckMenu({ activeTheme, onEdit, onDelete, compact = false }) {
+  const { t } = useTranslation();
   return (
     <Menu>
       <Menu.Trigger>
@@ -16,7 +18,7 @@ export function DeckMenu({ activeTheme, onEdit, onDelete, compact = false }) {
           className={`flex items-center justify-center rounded transition-all active:scale-90 ${activeTheme.text.secondary} ${
             compact ? "w-5 h-5" : "w-7 h-7"
           } hover:bg-black/5 dark:hover:bg-white/10`}
-          aria-label="Deck menu"
+          aria-label={t("deckMenu.label")}
         >
           <FontAwesomeIcon
             icon={faEllipsisVertical}
@@ -43,7 +45,7 @@ export function DeckMenu({ activeTheme, onEdit, onDelete, compact = false }) {
           <span
             className={`leading-none ${compact ? "text-[11px]" : "text-xs"}`}
           >
-            Edit
+            {t("common.edit")}
           </span>
         </Menu.Item>
 
@@ -60,7 +62,7 @@ export function DeckMenu({ activeTheme, onEdit, onDelete, compact = false }) {
           <span
             className={`leading-none ${compact ? "text-[11px]" : "text-xs"}`}
           >
-            Delete
+            {t("common.delete")}
           </span>
         </Menu.Item>
       </Menu.Items>

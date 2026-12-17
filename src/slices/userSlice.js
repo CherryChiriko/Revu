@@ -5,21 +5,17 @@ import {
   createAsyncThunk,
 } from "@reduxjs/toolkit";
 import { supabase } from "../utils/supabaseClient";
-import { getCurrentBillingMonth, normalizeSubscription } from "../utils/plans";
+import {
+  getCurrentBillingMonth,
+  getExpiryStatus,
+  normalizeSubscription,
+} from "../utils/plans";
+import { PLAN } from "../data/plans";
 import { demoProfile, isDemoUserId } from "../utils/demoMode";
 
-const selectUserState = (state) => state.users;
-
 export const selectExpiryStatus = createSelector(
-  [selectUserState],
-  (usersState) => {
-    const profile = usersState?.profile;
-    return {
-      status: profile?.subscription_status || "free",
-      isExpired: profile?.subscription_status === "expired",
-      cancelAtPeriodEnd: profile?.pro_cancel_at_period_end || false,
-    };
-  },
+  [(state) => state.users?.profile],
+  getExpiryStatus,
 );
 
 export const fetchUserProfile = createAsyncThunk(
@@ -192,8 +188,8 @@ export const selectSubscription = (state) =>
   normalizeSubscription(state.users?.profile);
 
 export const selectIsProUser = (state) => {
-  const sub = normalizeSubscription(state.users?.profile);
-  return sub.planId !== "free" && sub.status !== "expired";
+  // plan_id is the single source of truth; webhooks set it back to free when Pro ends
+  return normalizeSubscription(state.users?.profile).planId !== PLAN.FREE;
 };
 
 export default userSlice.reducer;

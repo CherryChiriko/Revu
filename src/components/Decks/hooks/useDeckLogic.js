@@ -5,6 +5,7 @@ import { fetchDecks, setActiveDeck } from "../../../slices/deckSlice";
 import { selectDeckStreakById } from "../../../slices/streakSlice";
 import { supabase } from "../../../utils/supabaseClient";
 import { ANSWER_SESSION_MODES } from "../../../utils/constants";
+import { useTranslation } from "react-i18next";
 
 const DEFAULT_COUNTS = {
   new: 0,
@@ -15,6 +16,7 @@ const DEFAULT_COUNTS = {
 };
 
 export default function useDeckLogic(id, cards_count, { toast, activeTheme }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -44,7 +46,7 @@ export default function useDeckLogic(id, cards_count, { toast, activeTheme }) {
     async (deckData) => {
       try {
         if (!deckData || !deckData.study_mode) {
-          throw new Error("Deck data is missing or invalid");
+          throw new Error(t("decks.delete.invalid"));
         }
         const table = "cards_" + deckData.study_mode.toLowerCase();
         const { error: cardsError } = await supabase
@@ -61,8 +63,8 @@ export default function useDeckLogic(id, cards_count, { toast, activeTheme }) {
         await dispatch(fetchDecks());
         toast?.current?.show({
           severity: "success",
-          summary: "Deck deleted",
-          detail: `"${deckData?.name || "Deck"}" was removed`,
+          summary: t("decks.delete.deleted"),
+          detail: t("decks.delete.removed", { name: deckData?.name || t("decks.delete.fallbackName") }),
           life: 3000,
         });
       } catch (err) {
@@ -70,13 +72,13 @@ export default function useDeckLogic(id, cards_count, { toast, activeTheme }) {
         setPendingDeleteDeck(null);
         toast?.current?.show({
           severity: "error",
-          summary: "Delete failed",
-          detail: err.message || "Could not delete deck",
+          summary: t("decks.delete.failed"),
+          detail: err.message || t("decks.delete.failedDetail"),
           life: 4000,
         });
       }
     },
-    [dispatch, id, toast],
+    [dispatch, id, toast, t],
   );
 
   const handleAction = useCallback(

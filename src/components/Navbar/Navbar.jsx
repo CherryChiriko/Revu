@@ -11,8 +11,10 @@ import navigationItems from "../../data/navigationItems";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import NavItem from "./NavItem";
+import { useTranslation } from "react-i18next";
 
 const Navbar = () => {
+  const { t } = useTranslation();
   const activeTheme = useSelector(selectActiveTheme);
   const profile = useSelector(selectUserProfile);
   const settings = useSelector(selectSettings);
@@ -21,7 +23,7 @@ const Navbar = () => {
   const menuRef = useRef(null);
 
   const gradient = `bg-gradient-to-r ${activeTheme.gradients.from} ${activeTheme.gradients.to}`;
-  const username = profile?.username || "User";
+  const username = profile?.username || t("nav.defaultUsername");
 
   const logoMask = {
     WebkitMaskImage: `url(${RevuLogo})`,
@@ -124,7 +126,7 @@ const Navbar = () => {
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-label={isMenuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
           >
             <FontAwesomeIcon
               icon={isMenuOpen ? faXmark : faBars}

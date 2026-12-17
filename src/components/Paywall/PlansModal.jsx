@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
-import { plans } from "../../data/plans";
+import { plans, PLAN_CURRENCY } from "../../data/plans";
 import { ModalTemplate } from "../General/ui/ModalTemplate";
 import { useUpgradeToPro } from "../../hooks/useUpgradeToPro";
 import { selectSubscription } from "../../slices/userSlice";
+import { useTranslation } from "react-i18next";
+import { formatPrice } from "../../lib/format";
 
 export default function PlansModal({
   activeTheme,
@@ -14,6 +16,7 @@ export default function PlansModal({
 }) {
   const currentPlanId = useSelector((s) => selectSubscription(s).planId);
   const [billingCycle, setBillingCycle] = useState("monthly");
+  const { t } = useTranslation();
   const {
     startCheckout,
     openBillingPortal,
@@ -51,8 +54,8 @@ export default function PlansModal({
     <ModalTemplate
       isOpen={isOpen}
       onClose={handleClose}
-      title="Choose a plan"
-      subtitle="Your plan syncs across web and Android."
+      title={t("plans.modal.title")}
+      subtitle={t("plans.modal.subtitle")}
       activeTheme={activeTheme}
       maxWidth="max-w-5xl"
     >
@@ -66,13 +69,13 @@ export default function PlansModal({
               key={cycle}
               type="button"
               onClick={() => setBillingCycle(cycle)}
-              className={`rounded-md px-3 py-1.5 text-sm font-bold capitalize transition-colors ${
+              className={`rounded-md px-3 py-1.5 text-sm font-bold transition-colors ${
                 billingCycle === cycle
                   ? activeTheme.button.accent2
                   : activeTheme.text.secondary
               }`}
             >
-              {cycle}
+              {t(`plans.modal.${cycle}`)}
             </button>
           ))}
         </div>
@@ -81,15 +84,17 @@ export default function PlansModal({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {plans.map((plan) => {
             const isCurrent = currentPlanId === plan.id;
-            const price =
-              billingCycle === "annual" ? plan.priceAnnual : plan.priceMonthly;
+            const price = formatPrice(
+              billingCycle === "annual" ? plan.priceAnnual : plan.priceMonthly,
+              PLAN_CURRENCY,
+            );
 
             const periodLabel =
               plan.id === "lifetime"
-                ? "one-time"
+                ? t("plans.modal.oneTime")
                 : billingCycle === "annual"
-                ? "yr"
-                : "mo";
+                ? t("plans.modal.perYear")
+                : t("plans.modal.perMonth");
 
             return (
               <article
@@ -100,21 +105,21 @@ export default function PlansModal({
                     : activeTheme.border.card
                 } ${activeTheme.background.canvas}`}
               >
-                <div className="mt-2 h-16">
-                  <div className="flex items-center justify-between gap-3">
+                <div className="mt-2 min-h-16">
+                  <div className="flex items-center justify-between gap-3 flex-wrap">
                     <h3
                       className={`text-xl font-extrabold ${activeTheme.text.primary}`}
                     >
-                      {plan.name}
+                      {t(`plans.${plan.id}.name`)}
                     </h3>
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${activeTheme.text.secondary} ${activeTheme.background.track}`}
                     >
-                      {plan.badge}
+                      {t(`plans.${plan.id}.badge`)}
                     </span>
                   </div>
                   <p className={`text-xs ${activeTheme.text.secondary}`}>
-                    {plan.description}
+                    {t(`plans.${plan.id}.description`)}
                   </p>
                 </div>
 
@@ -126,12 +131,12 @@ export default function PlansModal({
                   </span>
                   <span className={`text-sm ${activeTheme.text.muted}`}>
                     {" "}
-                    / {periodLabel}
+                    {periodLabel}
                   </span>
                 </div>
 
                 <ul className="space-y-2 text-sm flex-1">
-                  {plan.features.map((feature) => (
+                  {t(`plans.${plan.id}.features`, { returnObjects: true }).map((feature) => (
                     <li key={feature} className="flex items-start gap-2">
                       <FontAwesomeIcon
                         icon={faCheck}
@@ -156,10 +161,10 @@ export default function PlansModal({
                   }`}
                 >
                   {status === "redirecting"
-                    ? "Redirecting..."
+                    ? t("plans.modal.redirecting")
                     : isCurrent
-                    ? "Current plan"
-                    : plan.ctaText}
+                    ? t("settings.plan.current")
+                    : t(`plans.${plan.id}.cta`)}
                 </button>
               </article>
             );
@@ -172,13 +177,13 @@ export default function PlansModal({
             onClick={restorePurchases}
             className={`text-sm font-bold underline ${activeTheme.text.secondary}`}
           >
-            Restore purchases
+            {t("plans.modal.restore")}
           </button>
         )}
 
         {status === "error" && (
           <p className={`text-sm font-bold ${activeTheme.text.danger}`}>
-            Could not complete checkout session. Please try again.
+            {t("plans.modal.checkoutError")}
           </p>
         )}
       </div>

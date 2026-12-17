@@ -3,8 +3,11 @@ import React from "react";
 import { useLogin } from "../hooks/useLogin";
 import { inputCls } from "../../General/ui/FormField";
 import LoadingSpinner from "../../General/ui/LoadingSpinner";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "../../General/ui/LanguageSwitcher";
 
 const LoginPage = ({ activeTheme }) => {
+  const { t } = useTranslation();
   const {
     username,
     setUsername,
@@ -29,6 +32,7 @@ const LoginPage = ({ activeTheme }) => {
     <div
       className={`min-h-[100dvh] flex flex-col items-center justify-center p-4 ${activeTheme.background.app}`}
     >
+      <LanguageSwitcher activeTheme={activeTheme} className="mb-4" />
       {authLoading ? (
         <>
           <LoadingSpinner />
@@ -42,10 +46,10 @@ const LoginPage = ({ activeTheme }) => {
               className={`text-lg md:text-xl ${activeTheme.text.primary} font-bold mb-4 md:mb-6 text-center`}
             >
               {isResetting
-                ? "Reset Password"
+                ? t("auth.resetTitle")
                 : isSigningUp
-                ? "Sign Up"
-                : "Login"}
+                ? t("auth.signUp")
+                : t("auth.login")}
             </h2>
 
             {!isResetting && (
@@ -79,7 +83,7 @@ const LoginPage = ({ activeTheme }) => {
                       d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.94 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.63l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"
                     />
                   </svg>
-                  Continue with Google
+                  {t("auth.google")}
                 </button>
 
                 <button
@@ -90,7 +94,7 @@ const LoginPage = ({ activeTheme }) => {
                   disabled={authLoading}
                   className={`mt-3 w-full flex items-center justify-center gap-2 border py-2.5 rounded-xl font-semibold text-sm transition-all active:scale-[0.98] disabled:opacity-50 ${activeTheme.button.accent} ${activeTheme.text.activeButton}`}
                 >
-                  Try demo
+                  {t("auth.demo")}
                 </button>
 
                 <div className="flex items-center gap-3 mt-4">
@@ -98,7 +102,7 @@ const LoginPage = ({ activeTheme }) => {
                   <span
                     className={`text-[10px] font-bold tracking-widest ${activeTheme.text.secondary}`}
                   >
-                    OR
+                    {t("auth.or")}
                   </span>
                   <div className={`flex-1 h-px ${activeTheme.border.card}`} />
                 </div>
@@ -112,7 +116,7 @@ const LoginPage = ({ activeTheme }) => {
                     <label
                       className={`${activeTheme.text.secondary} block mb-1.5 text-xs font-bold uppercase tracking-wider`}
                     >
-                      Username
+                      {t("settings.account.username")}
                     </label>
                     <input
                       type="text"
@@ -121,7 +125,7 @@ const LoginPage = ({ activeTheme }) => {
                       )} text-base md:text-sm`}
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      placeholder="Enter your username"
+                      placeholder={t("auth.usernamePlaceholder")}
                       required={!isResetting}
                     />
                   </div>
@@ -132,7 +136,7 @@ const LoginPage = ({ activeTheme }) => {
                     <label
                       className={`${activeTheme.text.secondary} block mb-1.5 text-xs font-bold uppercase tracking-wider`}
                     >
-                      Email
+                      {t("settings.account.email")}
                     </label>
                     <input
                       type="email"
@@ -141,7 +145,7 @@ const LoginPage = ({ activeTheme }) => {
                       )} text-base md:text-sm`}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Enter your email"
+                      placeholder={t("auth.emailPlaceholder")}
                       required
                     />
                   </div>
@@ -152,7 +156,7 @@ const LoginPage = ({ activeTheme }) => {
                     <label
                       className={`${activeTheme.text.secondary} block mb-1.5 text-xs font-bold uppercase tracking-wider`}
                     >
-                      Password
+                      {t("auth.password")}
                     </label>
                     <input
                       type="password"
@@ -161,7 +165,7 @@ const LoginPage = ({ activeTheme }) => {
                       )} text-base md:text-sm`}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Enter your password"
+                      placeholder={t("auth.passwordPlaceholder")}
                       required={!isResetting}
                     />
                   </div>
@@ -184,10 +188,10 @@ const LoginPage = ({ activeTheme }) => {
                 }`}
               >
                 {isResetting
-                  ? "Send Reset Email"
+                  ? t("auth.sendReset")
                   : isSigningUp
-                  ? "Sign Up"
-                  : "Login"}
+                  ? t("auth.signUp")
+                  : t("auth.login")}
               </button>
             </form>
 
@@ -197,7 +201,7 @@ const LoginPage = ({ activeTheme }) => {
                   className={`${activeTheme.text.accent1} underline text-xs font-medium`}
                   onClick={switchToResetMode}
                 >
-                  Forgot password?
+                  {t("auth.forgot")}
                 </button>
               )}
 
@@ -206,7 +210,7 @@ const LoginPage = ({ activeTheme }) => {
                   className={`${activeTheme.text.accent1} hover:underline font-semibold text-xs`}
                   onClick={exitResetMode}
                 >
-                  Back to Login
+                  {t("auth.backToLogin")}
                 </button>
               )}
 
@@ -216,8 +220,8 @@ const LoginPage = ({ activeTheme }) => {
                   onClick={handleToggleMode}
                 >
                   {isSigningUp
-                    ? "Already have an account? Login"
-                    : "Don't have an account? Sign Up"}
+                    ? t("auth.haveAccount")
+                    : t("auth.noAccount")}
                 </button>
               )}
             </div>

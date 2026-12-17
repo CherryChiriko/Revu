@@ -3,15 +3,17 @@ import { faImage } from "@fortawesome/free-solid-svg-icons";
 import { SettingCard } from "../../General/ui/SettingCard";
 import { AvatarDisplay } from "../../General/ui/AvatarDisplay";
 import { AvatarPick } from "./AvatarPick";
+import { useTranslation } from "react-i18next";
 
 export function AvatarSection({ profile, settings, activeTheme, isMobile }) {
   const [pickerOpen, setPickerOpen] = useState(false);
+  const { t } = useTranslation();
 
   return (
     <>
       <SettingCard
         icon={faImage}
-        title="Avatar"
+        title={t("settings.avatar.title")}
         activeTheme={activeTheme}
         onSave={() => setPickerOpen(true)}
         saveState="idle"

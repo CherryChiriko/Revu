@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export const Bar = ({
   current,
@@ -7,6 +8,7 @@ export const Bar = ({
   isLabelOn = true,
   compact = false,
 }) => {
+  const { t } = useTranslation();
   const progressPercentage =
     total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0;
 
@@ -45,7 +47,7 @@ export const Bar = ({
           <span
             className={`text-xs font-semibold tracking-wide uppercase ${activeTheme.text.muted}`}
           >
-            Progress
+            {t("common.progress")}
           </span>
           <div
             className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${activeTheme.background.canvas} ${activeTheme.text.primary} border ${activeTheme.border.secondary}`}

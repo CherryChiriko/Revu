@@ -1,71 +1,54 @@
+// Display copy (name, badge, description, features, CTA) lives in src/locales/*.json under plans.<id>.
+// Prices are numbers in `currency`, formatted per locale with lib/format.formatPrice.
+export const PLAN_CURRENCY = "USD";
+
 export const plans = [
   {
     id: "free",
-    name: "Free",
-    badge: "Get Started",
-    description: "Everything you need to actually learn - free forever.",
-    priceMonthly: "$0",
-    priceAnnual: "$0",
+    priceMonthly: 0,
+    priceAnnual: 0,
     period: "month",
     importLimit: 200,
-    features: [
-      "Unlimited manual deck creation",
-      "Full spaced repetition study engine",
-      "Learn & review session modes",
-      "Streaks & basic progress tracking",
-      "Import up to 200 cards/month",
-      "1 Character Practice session per day",
-      "Free decks from the marketplace",
-      "Dark & light themes",
-    ],
-    ctaText: "Start Free",
     ctaVariant: "secondary",
     highlighted: false,
   },
   {
     id: "pro",
-    name: "Pro",
-    badge: "Most Popular",
-    description:
-      "For learners who study every day and want no limits.",
-    priceMonthly: "$4.99",
-    priceAnnual: "$39.99",
+    priceMonthly: 4.99,
+    priceAnnual: 39.99,
     period: "month",
     importLimit: Infinity,
-    features: [
-      "Unlimited CSV, Excel & marketplace imports",
-      "Unlimited Character Practice",
-      "Weak Cards sessions for every deck",
-      "Extra themes",
-      "All avatars & photo upload",
-      "Custom deck covers",
-    ],
-    ctaText: "Upgrade to Pro",
     ctaVariant: "accent",
     highlighted: true,
   },
   {
     id: "lifetime",
-    name: "Lifetime",
-    badge: "Early Supporter",
-    description: "Pay once, own Pro forever. Limited to Revu's early days.",
-    priceMonthly: "$89",
-    priceAnnual: "$89",
+    priceMonthly: 89,
+    priceAnnual: 89,
     period: "one-time",
     importLimit: Infinity,
-    features: [
-      "Everything in Pro, forever",
-      "All future Pro features included",
-      "Locked-in early supporter pricing",
-      "Priority feature requests",
-      "Support an independent app you like",
-    ],
-    ctaText: "Become a Founding Member",
     ctaVariant: "primary",
     highlighted: false,
   },
 ];
 
-export const DEFAULT_PLAN_ID = "free";
+// Mirrors the Postgres enums in sql/plan_enums_migration.sql.
+// PLAN = what the user has access to right now. Only webhooks change it.
+export const PLAN = Object.freeze({
+  FREE: "free",
+  PRO: "pro",
+  LIFETIME: "lifetime",
+});
+
+// SUB_STATUS = why they have it. Free users are NONE or EXPIRED; paid users are the rest.
+export const SUB_STATUS = Object.freeze({
+  NONE: "none", //          never paid
+  ACTIVE: "active", //      paid, renews (lifetime is always active)
+  CANCELING: "canceling", // still Pro, ends at period end, won't renew
+  PAST_DUE: "past_due", //  payment failed, still Pro while the store retries
+  EXPIRED: "expired", //    was Pro, it ended → back on Free
+});
+
+export const DEFAULT_PLAN_ID = PLAN.FREE;
 
 export const PLAN_IDS = plans.map((plan) => plan.id);
