@@ -144,6 +144,10 @@
         "title": "Character cards",
         "body": "Designed specifically for Chinese, character cards guide you through a specialized three-step learning process:\n\n1. Animation: Visualize the character being drawn.\n2. Outline: Trace it yourself following the proper stroke order.\n3. Draw: Write it entirely from memory.\n\nIf you struggle, a hint will appear. Your rating is automatically calculated based on your precision!"
       },
+      "modes": {
+        "title": "Answer modes",
+        "body": "Choose how you answer standard cards when recalling them:\n\nFlip: just reveal the answer.\nFreehand: write your answer, then compare.\nType: type it and it's checked for you.\nQuiz: pick from multiple choices.\n\nPick a mode under a deck in large view, or from the deck's ⋮ menu. New cards are always shown with a flip first."
+      },
       "s3": {
         "title": "Help",
         "body": "Click on the ? icon to see this tutorial again."
@@ -544,6 +548,7 @@
     "weak": "Weak cards",
     "weakTitle": "Drill the cards you struggle with most",
     "answerModes": {
+      "short": { "flip": "Flip", "freehand": "Freehand", "text": "Type", "quiz": "Quiz" },
       "label": "Answer mode",
       "flip": "Flip: just reveal the answer",
       "freehand": "Freehand: write your answer, then compare",

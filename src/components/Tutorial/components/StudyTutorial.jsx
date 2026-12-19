@@ -2,7 +2,7 @@ import React from "react";
 import { useTutorial } from "../hooks/useTutorial";
 import { STUDY_TOUR_STEPS } from "../constants/study_steps";
 import TourModal from "../../General/ui/TourModal";
-import { TutorialFlipCardDemo } from "./TutorialFlipDemo";
+import { TutorialFlipCardDemo, TutorialAnswerModeDemo } from "./TutorialFlipDemo";
 import { TutorialCharDemo } from "./TutorialCharDemo";
 
 export default function StudyTutorial({ activeTheme, onClose }) {
@@ -10,6 +10,7 @@ export default function StudyTutorial({ activeTheme, onClose }) {
   const renderDemo = (step) => {
     if (step === 1) return <TutorialFlipCardDemo activeTheme={activeTheme} />;
     if (step === 2) return <TutorialCharDemo activeTheme={activeTheme} />;
+    if (step === 3) return <TutorialAnswerModeDemo activeTheme={activeTheme} />;
     return null;
   };
 

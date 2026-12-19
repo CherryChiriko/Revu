@@ -44,6 +44,7 @@ export default function CompactVariant({
             activeTheme={activeTheme}
           />
           <DeckMenu
+            deck={deck}
             activeTheme={activeTheme}
             onEdit={(e) => handleAction(e, "edit", deck)}
             onDelete={(e) => handleAction(e, "delete", deck)}

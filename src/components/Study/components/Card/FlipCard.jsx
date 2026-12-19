@@ -34,7 +34,7 @@ const FlipCard = ({
   const choices = useMemo(() => pickChoices(card, quizPool), [card?.id]);
   // answer modes only apply to the rated pass; quiz needs at least one wrong option
   const mode =
-    displayState !== "quiz" || variant === "demo"
+    displayState !== "quiz"
       ? "flip"
       : answerMode === "quiz" && choices.length < 2
       ? "text"

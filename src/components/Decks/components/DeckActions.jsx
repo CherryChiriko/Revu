@@ -18,12 +18,33 @@ import { supabase } from "../../../utils/supabaseClient";
 import { updateDeckLocally } from "../../../slices/deckSlice";
 
 // Labels: decks.answerModes.<type>
-const ANSWER_MODE_BUTTONS = [
+export const ANSWER_MODE_BUTTONS = [
   ["flip", faClone],
   ["freehand", faPenNib],
   ["text", faKeyboard],
   ["quiz", faListCheck],
 ];
+
+export function useAnswerMode(deck) {
+  const dispatch = useDispatch();
+  const answerMode = deck?.answer_mode || "flip";
+
+  const selectAnswerMode = async (e, mode) => {
+    e?.stopPropagation?.();
+    if (!deck || mode === answerMode) return;
+    dispatch(updateDeckLocally({ id: deck.id, answer_mode: mode }));
+    const { error } = await supabase
+      .from("decks")
+      .update({ answer_mode: mode })
+      .eq("id", deck.id);
+    if (error) {
+      console.error("Saving answer mode failed", error);
+      dispatch(updateDeckLocally({ id: deck.id, answer_mode: answerMode }));
+    }
+  };
+
+  return [answerMode, selectAnswerMode];
+}
 
 export function DeckActions({
   deck,
@@ -40,22 +61,7 @@ export function DeckActions({
   const [showPaywall, setShowPaywall] = useState(false);
   const [paywallKind, setPaywallKind] = useState("character");
   const { canStartPractice, isPro } = useCharacterPracticeAccess();
-  const dispatch = useDispatch();
-  const answerMode = deck?.answer_mode || "flip";
-
-  const selectAnswerMode = async (e, mode) => {
-    e.stopPropagation();
-    if (!deck || mode === answerMode) return;
-    dispatch(updateDeckLocally({ id: deck.id, answer_mode: mode }));
-    const { error } = await supabase
-      .from("decks")
-      .update({ answer_mode: mode })
-      .eq("id", deck.id);
-    if (error) {
-      console.error("Saving answer mode failed", error);
-      dispatch(updateDeckLocally({ id: deck.id, answer_mode: answerMode }));
-    }
-  };
+  const [answerMode, selectAnswerMode] = useAnswerMode(deck);
 
   const onButtonClick = (e, actionType) => {
     if (actionType === "weak" && !isPro) {
@@ -89,11 +95,13 @@ export function DeckActions({
 
   return (
     <>
-      {large && !isCharacterMode && (
+      {large && (
+        // character decks keep an invisible row so all large cards match in height
         <div
           role="radiogroup"
           aria-label={t("decks.answerModes.label")}
-          className="mt-3 flex gap-2"
+          aria-hidden={isCharacterMode || undefined}
+          className={`mt-3 flex gap-2 ${isCharacterMode ? "invisible" : ""}`}
         >
           {ANSWER_MODE_BUTTONS.map(([type, icon]) => {
             const selected = answerMode === type;
@@ -102,6 +110,7 @@ export function DeckActions({
                 key={type}
                 role="radio"
                 aria-checked={selected}
+                disabled={isCharacterMode}
                 onClick={(e) => selectAnswerMode(e, type)}
                 title={t(`decks.answerModes.${type}`)}
                 aria-label={t(`decks.answerModes.${type}`)}

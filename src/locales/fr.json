@@ -144,6 +144,10 @@
         "title": "Cartes de caractères",
         "body": "Conçues pour le chinois, les cartes de caractères vous guident en trois étapes :\n\n1. Animation : regardez le caractère se tracer.\n2. Contour : tracez-le vous-même en suivant l'ordre des traits.\n3. Dessin : écrivez-le entièrement de mémoire.\n\nSi vous bloquez, un indice apparaît. Votre note est calculée automatiquement selon votre précision !"
       },
+      "modes": {
+        "title": "Modes de réponse",
+        "body": "Choisissez comment répondre aux cartes standard lors du rappel :\n\nRetourner : révélez simplement la réponse.\nLibre : écrivez votre réponse, puis comparez.\nSaisie : tapez-la, elle est vérifiée pour vous.\nQuiz : choisissez parmi plusieurs réponses.\n\nChoisissez un mode sous un deck en grande vue, ou depuis le menu ⋮ du deck. Les nouvelles cartes sont toujours d'abord présentées en mode retourner."
+      },
       "s3": {
         "title": "Aide",
         "body": "Cliquez sur l'icône ? pour revoir ce tutoriel."
@@ -544,6 +548,7 @@
     "weak": "Cartes difficiles",
     "weakTitle": "Retravaillez les cartes qui vous posent le plus de difficultés",
     "answerModes": {
+      "short": { "flip": "Retourner", "freehand": "Libre", "text": "Saisie", "quiz": "Quiz" },
       "label": "Mode de réponse",
       "flip": "Retourner : révélez simplement la réponse",
       "freehand": "Écriture libre : écrivez votre réponse, puis comparez",

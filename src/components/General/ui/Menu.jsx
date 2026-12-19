@@ -5,6 +5,7 @@ import React, {
   createContext,
   useContext,
 } from "react";
+import { createPortal } from "react-dom";
 
 const MenuContext = createContext(null);
 function useMenuContext() {
@@ -20,19 +21,32 @@ function useMenuContext() {
 export default function Menu({ children }) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
+  const itemsRef = useRef(null);
 
   useEffect(() => {
+    if (!isOpen) return;
     const handleClickOutside = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) {
+      if (
+        !menuRef.current?.contains(e.target) &&
+        !itemsRef.current?.contains(e.target)
+      ) {
         setIsOpen(false);
       }
     };
-    if (isOpen) document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    // the portalled dropdown is fixed-positioned, so close it rather than let it drift
+    const close = () => setIsOpen(false);
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("resize", close);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("resize", close);
+    };
   }, [isOpen]);
 
   return (
-    <MenuContext.Provider value={{ isOpen, setIsOpen }}>
+    <MenuContext.Provider value={{ isOpen, setIsOpen, menuRef, itemsRef }}>
       <div className="relative inline-block text-left" ref={menuRef}>
         {children}
       </div>
@@ -57,12 +71,17 @@ Menu.Trigger = function MenuTrigger({ children }) {
 };
 
 Menu.Items = function MenuItems({ children, activeTheme, width = "w-40" }) {
-  const { isOpen } = useMenuContext(); // <-- Updated
-  if (!isOpen) return null;
+  const { isOpen, menuRef, itemsRef } = useMenuContext();
+  if (!isOpen || !menuRef.current) return null;
 
-  return (
+  // Portalled to <body> so card transforms / overflow can't clip or restack it
+  const rect = menuRef.current.getBoundingClientRect();
+  return createPortal(
     <div
-      className={`absolute right-0 mt-2 ${width}
+      ref={itemsRef}
+      onClick={(e) => e.stopPropagation()}
+      style={{ top: rect.bottom + 8, right: window.innerWidth - rect.right }}
+      className={`fixed ${width}
         rounded-xl shadow-md border overflow-hidden
         
         origin-top-right z-[100] p-1.5 flex flex-col gap-0.5
@@ -70,7 +89,8 @@ Menu.Items = function MenuItems({ children, activeTheme, width = "w-40" }) {
         ${activeTheme.border.secondary}`}
     >
       {children}
-    </div>
+    </div>,
+    document.body,
   );
 };
 

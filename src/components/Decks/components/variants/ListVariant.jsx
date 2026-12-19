@@ -103,6 +103,7 @@ export default function ListVariant({ deck, activeTheme, logic, onOpenPlans }) {
             compact
           />
           <DeckMenu
+            deck={deck}
             activeTheme={activeTheme}
             onEdit={(e) => handleAction(e, "edit", deck)}
             onDelete={(e) => handleAction(e, "delete", deck)}

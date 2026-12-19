@@ -6,11 +6,25 @@ import {
   faEllipsisVertical,
   faPen,
   faTrash,
+  faCheck,
 } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
+import {
+  ANSWER_MODE_BUTTONS,
+  useAnswerMode,
+} from "../../Decks/components/DeckActions";
 
-export function DeckMenu({ activeTheme, onEdit, onDelete, compact = false }) {
+export function DeckMenu({
+  deck,
+  activeTheme,
+  onEdit,
+  onDelete,
+  compact = false,
+}) {
   const { t } = useTranslation();
+  const [answerMode, selectAnswerMode] = useAnswerMode(deck);
+  const iconClass = compact ? "w-2.5 h-2.5" : "w-3 h-3";
+  const textClass = `leading-none ${compact ? "text-[11px]" : "text-xs"}`;
   return (
     <Menu>
       <Menu.Trigger>
@@ -29,9 +43,33 @@ export function DeckMenu({ activeTheme, onEdit, onDelete, compact = false }) {
 
       <Menu.Items
         activeTheme={activeTheme}
-        width={compact ? "w-28" : "w-32"}
+        width={compact ? "w-36" : "w-40"}
         className="py-0.5"
       >
+        {deck && deck.study_mode !== "C" &&
+          ANSWER_MODE_BUTTONS.map(([type, icon], i) => (
+            <Menu.Item
+              key={type}
+              action={(e) => selectAnswerMode(e, type)}
+              activeTheme={activeTheme}
+              divider={i === ANSWER_MODE_BUTTONS.length - 1}
+            >
+              <FontAwesomeIcon
+                icon={icon}
+                className={`${iconClass} ${activeTheme.text.secondary}`}
+              />
+              <span className={`${textClass} flex-1`}>
+                {t(`decks.answerModes.short.${type}`)}
+              </span>
+              {answerMode === type && (
+                <FontAwesomeIcon
+                  icon={faCheck}
+                  className={iconClass}
+                  aria-label={t("decks.answerModes.label")}
+                />
+              )}
+            </Menu.Item>
+          ))}
         <Menu.Item
           action={onEdit}
           activeTheme={activeTheme}
