@@ -32,6 +32,7 @@ import Dashboard from "./components/Dashboard/Dashboard";
 import DeckListView from "./components/Decks/views/DeckListView";
 import DeckDetails from "./components/DeckDetails/views/DeckDetails";
 import ImportView from "./components/Import/views/ImportView";
+import ImportPublicDeck from "./components/Import/views/ImportPublicDeck";
 import StudySession from "./components/Study/views/StudySession";
 import { SettingsPage } from "./components/Settings/SettingsPage";
 import SettingsView from "./components/Settings/views/SettingsView";
@@ -73,6 +74,7 @@ const AppRoutes = ({
       path="/decks/:deckId"
       element={<DeckDetails activeTheme={activeTheme} />}
     />
+    <Route path="/import/deck/:deckId" element={<ImportPublicDeck />} />
     <Route path="/study" element={<StudySession />} />
     <Route path="/activity" element={<ActivityPage />} />
     <Route path="/settings" element={<SettingsView />}>
@@ -133,6 +135,20 @@ function App() {
   const status = useSelector(selectDeckStatus);
   const error = useSelector(selectDeckError);
   const previousUserIdRef = useRef(null);
+
+  // Import links from the website (/import/deck/:id) must survive sign-in. Email login keeps
+  // the URL, but Google sign-in returns to the site root, so remember the link and resume it.
+  const PENDING_IMPORT = "revu.pendingImport";
+  useEffect(() => {
+    if (authLoading) return;
+    if (!session && location.pathname.startsWith("/import/deck/")) {
+      sessionStorage.setItem(PENDING_IMPORT, location.pathname);
+    } else if (session) {
+      const pending = sessionStorage.getItem(PENDING_IMPORT);
+      sessionStorage.removeItem(PENDING_IMPORT);
+      if (pending && location.pathname !== pending) navigate(pending, { replace: true });
+    }
+  }, [session, authLoading]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const publicPaths = ["/reset-password"];
   const isPublicPath = publicPaths.includes(location.pathname);

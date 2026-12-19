@@ -7,6 +7,7 @@ import { useBulkCardActions } from "../hooks/useBulkCardActions";
 import { PROGRESS } from "../../../utils/constants";
 import DeckHeaderSection from "../components/sections/DeckHeaderSection";
 import DeckStatsSection from "../components/sections/DeckStatsSection";
+import SharedDeckNotice from "../components/sections/SharedDeckNotice";
 import CardGridSection from "../components/sections/CardGridSection";
 import CardDetails from "../../CardDetails/views/CardDetails";
 import DeckDetailsTutorial from "../../Tutorial/components/DeckDetailsTutorial";
@@ -127,6 +128,7 @@ export default function DeckDetails({ activeTheme }) {
   };
 
   if (!state.deck) return null;
+  const isShared = Boolean(state.deck.is_linked);
 
   return (
     <div
@@ -149,6 +151,8 @@ export default function DeckDetails({ activeTheme }) {
           activeTheme={activeTheme}
           onDeckDeleted={() => navigate(-1)}
         />
+
+        {isShared && <SharedDeckNotice deck={state.deck} activeTheme={activeTheme} />}
 
         <div className="flex flex-row justify-between items-start gap-2">
           <div ref={filterRef} className="flex-1 min-w-0">
@@ -216,7 +220,7 @@ export default function DeckDetails({ activeTheme }) {
           totalCount={state.totalCardCount}
           onLoadMore={state.loadMore}
           onCardClick={setSelectedCard}
-          onAddCard={() => setIsAddingCard(true)}
+          onAddCard={isShared ? undefined : () => setIsAddingCard(true)}
           activeTheme={activeTheme}
           refs={{ addRef: addRef, cardRef: cardRef }}
           selectionMode={selectionMode}
@@ -235,6 +239,7 @@ export default function DeckDetails({ activeTheme }) {
           progressTable={progressTable}
           onClose={() => setSelectedCard(null)}
           onUpdate={state.handleCardUpdate}
+          readOnly={isShared}
           activeTheme={activeTheme}
         />
       )}
@@ -290,7 +295,7 @@ export default function DeckDetails({ activeTheme }) {
               <FontAwesomeIcon icon={faRotateLeft} className="w-3 h-3" />
               {t("deckDetails.reset")}
             </button>
-            <button
+            {!isShared && <button
               type="button"
               disabled={isProcessing}
               onClick={() => setPendingBulkAction("delete")}
@@ -300,7 +305,7 @@ export default function DeckDetails({ activeTheme }) {
             >
               <FontAwesomeIcon icon={faTrashCan} className="w-3 h-3" />
               {t("common.delete")}
-            </button>
+            </button>}
           </div>
         </div>
       )}

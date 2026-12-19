@@ -15,7 +15,14 @@ export default function PaywallModal({
 }) {
   const { t } = useTranslation();
   if (!isOpen) return null;
-  const featureList = features ?? t("paywall.defaultFeatures", { returnObjects: true });
+  const rawFeatures =
+    features ?? t("paywall.defaultFeatures", { returnObjects: true });
+
+  const featureList = Array.isArray(rawFeatures)
+    ? rawFeatures
+    : rawFeatures && typeof rawFeatures === "object"
+    ? Object.values(rawFeatures)
+    : [];
 
   const handleClose = (e) => {
     if (e && e.stopPropagation) e.stopPropagation();
@@ -55,7 +62,9 @@ export default function PaywallModal({
         </div>
 
         {/* Title */}
-        <h3 className={`text-xl font-bold ${activeTheme.text.primary} mb-2 pr-6`}>
+        <h3
+          className={`text-xl font-bold ${activeTheme.text.primary} mb-2 pr-6`}
+        >
           {title || t("paywall.title")}
         </h3>
 
@@ -76,10 +85,13 @@ export default function PaywallModal({
             activeTheme.text.secondary
           }`}
         >
-          {featureList.map((f) => (
-            <div key={f} className="flex items-center gap-2">
+          {featureList.map((f, idx) => (
+            <div
+              key={`${String(f)}-${idx}`}
+              className="flex items-center gap-2"
+            >
               <span className={`${activeTheme.text.ok} font-bold`}>✓</span>
-              <span>{f}</span>
+              <span>{String(f)}</span>
             </div>
           ))}
         </div>

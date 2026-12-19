@@ -42,6 +42,7 @@ export function SettingsPage({
 
   return (
     <>
+      <SubscriptionExpiryView onManageBilling={handleManageBilling} />
       {/* ── Row 3: Avatar · Account · Theme ────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {!isDemo && (
@@ -101,8 +102,6 @@ export function SettingsPage({
           isMobile={isMobile}
         />
       </div>
-
-      <SubscriptionExpiryView onManageBilling={handleManageBilling} />
     </>
   );
 }

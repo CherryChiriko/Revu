@@ -8,7 +8,7 @@ import { DeckMenu } from "../../../DeckMenu/components/DeckMenu";
 import DeckDelete from "../../../DeckMenu/components/DeckDelete";
 import DeckMetaEditor from "../DeckMetaEditor";
 import { supabase } from "../../../../utils/supabaseClient";
-import { STUDY_MODES } from "../../../../utils/constants";
+import { PROGRESS, STUDY_MODES, TABLES } from "../../../../utils/constants";
 import { useTranslation, Trans } from "react-i18next";
 
 export default function DeckHeaderSection({
@@ -31,7 +31,8 @@ export default function DeckHeaderSection({
   const handleDeleteDeck = async () => {
     if (!pendingDelete) return;
     try {
-      const table = "cards_" + (deck?.study_mode ?? "a").toLowerCase();
+      // Shared decks: remove only this user's progress, the cards belong to everyone
+      const table = (deck?.is_linked ? PROGRESS : TABLES)[deck?.study_mode ?? "A"];
       await supabase.from(table).delete().eq("deck_id", deckId);
       await supabase.from("decks").delete().eq("id", deckId);
       if (onDeckDeleted) onDeckDeleted();

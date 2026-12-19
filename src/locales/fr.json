@@ -550,7 +550,7 @@
     },
     "weakPaywall": {
       "title": "Les cartes difficiles sont une fonctionnalité Pro",
-      "description": "Retravaillez les cartes sur lesquelles vous butez, à tout moment — pas seulement quand elles sont à réviser.",
+      "description": "Retravaillez les cartes sur lesquelles vous butez, à tout moment, pas seulement quand elles sont à réviser.",
       "features": {
         "0": "Sessions de cartes difficiles pour chaque paquet",
         "1": "Entraînement aux caractères illimité",
@@ -781,7 +781,12 @@
     "bulkResetBody": "Cela efface toute la progression des cartes sélectionnées, qui redeviennent nouvelles.",
     "bulkDeleteBody": "Cela supprime définitivement les cartes sélectionnées et leur progression. Action irréversible.",
     "bulkResetFailed": "Impossible de réinitialiser les cartes sélectionnées.",
-    "bulkDeleteFailed": "Impossible de supprimer les cartes sélectionnées."
+    "bulkDeleteFailed": "Impossible de supprimer les cartes sélectionnées.",
+    "shared": {
+      "info": "Paquet officiel Revu : les cartes sont partagées, votre progression vous appartient. Pour modifier les cartes, créez une copie depuis Import.",
+      "progress": "{{unlocked, number}} cartes ajoutées sur {{total, number}}",
+      "addMore": "Ajouter des cartes"
+    }
   },
   "import": {
     "title": "Importer un paquet",
@@ -942,6 +947,24 @@
       "fromDeck": "Créer à partir d'un paquet",
       "newDesc": "Créez un paquet vide et ajoutez des cartes plus tard.",
       "fromDeckDesc": "Choisissez un paquet et réglez les options de copie."
+    },
+    "publicDeck": {
+      "importing": "Ajout du paquet à votre bibliothèque…",
+      "failed": "Impossible d’importer ce paquet",
+      "toDecks": "Voir mes paquets",
+      "demo": "Créez un compte gratuit pour importer des paquets.",
+      "checking": "Vérification du paquet…",
+      "partialTitle": "Ajouter une partie de « {{name}} » maintenant ?",
+      "partialBody_one": "Ce paquet contient {{total, number}} cartes. L’offre Gratuite permet d’importer jusqu’à {{limit, number}} cartes par mois, et il vous en reste {{count, number}}.",
+      "partialBody_other": "Ce paquet contient {{total, number}} cartes. L’offre Gratuite permet d’importer jusqu’à {{limit, number}} cartes par mois, et il vous en reste {{count, number}}.",
+      "partialLater": "Vous pourrez ajouter les cartes suivantes le mois prochain, au renouvellement de votre quota. Votre progression est conservée.",
+      "addSome_one": "Ajouter {{count, number}} carte",
+      "addSome_other": "Ajouter {{count, number}} cartes",
+      "upgrade": "Obtenir le paquet complet avec Pro",
+      "noneTitle": "Vous avez utilisé vos imports gratuits du mois",
+      "noneBody": "L’offre Gratuite permet d’importer jusqu’à {{limit, number}} cartes par mois. Votre quota se renouvelle le mois prochain.",
+      "notFound": "Ce paquet n’existe plus ou n’est pas public.",
+      "tooBig": "Ce paquet a été publié par un autre utilisateur et ne peut être ajouté qu’en entier. Il contient {{total, number}} cartes et vous pouvez encore en ajouter {{count, number}} ce mois-ci."
     }
   }
 }

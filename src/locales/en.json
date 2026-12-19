@@ -781,7 +781,12 @@
     "bulkResetBody": "This clears all progress on the selected cards and returns them to New.",
     "bulkDeleteBody": "This permanently removes the selected cards and their progress. This can't be undone.",
     "bulkResetFailed": "Could not reset the selected cards.",
-    "bulkDeleteFailed": "Could not delete the selected cards."
+    "bulkDeleteFailed": "Could not delete the selected cards.",
+    "shared": {
+      "info": "Official Revu deck: the cards are shared, your progress is yours. To edit the cards, make a copy from Import.",
+      "progress": "{{unlocked, number}} of {{total, number}} cards added",
+      "addMore": "Add more cards"
+    }
   },
   "import": {
     "title": "Import Deck",
@@ -942,6 +947,24 @@
       "fromDeck": "Create from deck",
       "newDesc": "Create an empty deck and add cards later.",
       "fromDeckDesc": "Select a deck and configure your copy options."
+    },
+    "publicDeck": {
+      "importing": "Adding the deck to your library…",
+      "failed": "We couldn’t import this deck",
+      "toDecks": "Go to my decks",
+      "demo": "Create a free account to import decks.",
+      "checking": "Checking this deck…",
+      "partialTitle": "Add part of “{{name}}” now?",
+      "partialBody_one": "This deck has {{total, number}} cards. The Free plan adds up to {{limit, number}} imported cards a month, and you have {{count, number}} left.",
+      "partialBody_other": "This deck has {{total, number}} cards. The Free plan adds up to {{limit, number}} imported cards a month, and you have {{count, number}} left.",
+      "partialLater": "You can add the next cards when your allowance renews next month. Your progress is kept.",
+      "addSome_one": "Add {{count, number}} card",
+      "addSome_other": "Add {{count, number}} cards",
+      "upgrade": "Get the full deck with Pro",
+      "noneTitle": "You’ve used this month’s free imports",
+      "noneBody": "The Free plan adds up to {{limit, number}} imported cards a month. Your allowance renews next month.",
+      "notFound": "This deck no longer exists or isn’t public.",
+      "tooBig": "This deck was published by another learner and can only be added in full. It has {{total, number}} cards and you can add {{count, number}} more this month."
     }
   }
 }

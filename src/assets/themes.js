@@ -15,7 +15,7 @@ const themes = [
       accent1: "bg-sky-500",
       accent2: "bg-purple-500",
       accent3: "bg-indigo-500",
-      danger: "bg-[#2c0b0e]",
+      danger: "bg-red-600",
     },
 
     text: {
@@ -81,7 +81,7 @@ const themes = [
       accent1: "bg-sky-400",
       accent2: "bg-purple-400",
       accent3: "bg-indigo-400",
-      danger: "bg-red-50",
+      danger: "bg-red-500",
       muted: "bg-gray-100",
     },
 
@@ -122,7 +122,7 @@ const themes = [
       danger: "bg-red-500 hover:bg-red-600 active:bg-red-700 text-white",
     },
     border: {
-      card: "border-gray-700",
+      card: "border-gray-200",
       muted: "border-gray-100",
       secondary: "border-gray-300",
       danger: "border-red-300",
@@ -174,7 +174,8 @@ themes.push(
       secondary: "bg-slate-800 hover:bg-slate-700 active:bg-slate-800",
       disabled: "bg-slate-800 text-slate-500 cursor-not-allowed",
       accent: "bg-cyan-600 hover:bg-cyan-700 active:bg-cyan-700 text-white",
-      accent2: "bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-white",
+      accent2:
+        "bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-white",
     },
     border: {
       ...dark.border,
@@ -222,10 +223,12 @@ themes.push(
     button: {
       ...light.button,
       primary: "bg-rose-500 hover:bg-rose-600 active:bg-rose-700",
-      secondary: "bg-rose-100 hover:bg-rose-200 active:bg-rose-300 text-stone-800",
+      secondary:
+        "bg-rose-100 hover:bg-rose-200 active:bg-rose-300 text-stone-800",
       accent: "bg-pink-400 hover:bg-pink-500 active:bg-pink-600 text-white",
       disabled: "bg-rose-50 text-stone-400 cursor-not-allowed",
-      accent2: "bg-fuchsia-400 hover:bg-fuchsia-500 active:bg-fuchsia-600 text-white",
+      accent2:
+        "bg-fuchsia-400 hover:bg-fuchsia-500 active:bg-fuchsia-600 text-white",
     },
     border: {
       ...light.border,

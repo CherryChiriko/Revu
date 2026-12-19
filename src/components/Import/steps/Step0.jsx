@@ -104,7 +104,7 @@ const Step0 = ({ activeTheme, logic, onSelectNew, onSelectExisting }) => {
               <option value="" disabled>
                 {t("import.chooseDeck")}
               </option>
-              {logic.allDecks.map((d) => (
+              {logic.allDecks.filter((d) => !d.is_linked).map((d) => (
                 <option key={d.deck_id} value={d.deck_id}>
                   {d.name} · {d.language} · Mode {d.study_mode}
                 </option>

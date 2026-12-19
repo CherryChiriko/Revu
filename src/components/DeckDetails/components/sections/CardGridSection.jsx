@@ -28,9 +28,11 @@ export default function CardGridSection({
     return (
       <div className="space-y-3">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
-          <div ref={refs?.addRef} className="flex flex-col w-full h-full">
-            <AddCardTile onClick={onAddCard} activeTheme={activeTheme} />
-          </div>
+          {onAddCard && (
+            <div ref={refs?.addRef} className="flex flex-col w-full h-full">
+              <AddCardTile onClick={onAddCard} activeTheme={activeTheme} />
+            </div>
+          )}
         </div>
         <p className={`text-xs ${activeTheme.text.muted} text-center`}>
           {t("deckDetails.noCards")}
@@ -50,7 +52,7 @@ export default function CardGridSection({
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
           {/* Hide the add-card tile while selecting so it can't be mistaken for a card */}
-          {!selectionMode && (
+          {!selectionMode && onAddCard && (
             <div ref={refs?.addRef} className="flex flex-col w-full h-full">
               <AddCardTile onClick={onAddCard} activeTheme={activeTheme} />
             </div>

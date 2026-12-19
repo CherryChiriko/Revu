@@ -18,7 +18,8 @@ import ConfirmationDialog from "../../General/ui/ConfirmationDialog";
 import { useTranslation } from "react-i18next";
 
 export default function CardDetails(props) {
-  const { studyMode, activeTheme, onClose, userId } = props;
+  // readOnly: card of a shared official deck, so no editing or deleting it
+  const { studyMode, activeTheme, onClose, userId, readOnly = false } = props;
 
   const [currentCard, setCurrentCard] = useState(props.card);
   const { t } = useTranslation();
@@ -120,14 +121,14 @@ export default function CardDetails(props) {
 
             {/* Edit + Suspend — stack on mobile */}
             <div className="flex flex-col md:flex-row gap-2">
-              <button
+              {!readOnly && <button
                 type="button"
                 onClick={startEditing}
                 className={`flex-1 py-2.5 px-3 rounded-xl border text-sm font-semibold flex items-center justify-center gap-2 transition-colors ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`}
               >
                 <FontAwesomeIcon icon={faPencil} className="text-xs" />
                 {t("common.edit")}
-              </button>
+              </button>}
 
               <button
                 type="button"
@@ -170,14 +171,14 @@ export default function CardDetails(props) {
                   />
                   {t("cardDetails.resetProgress")}
                 </button>
-                <button
+                {!readOnly && <button
                   type="button"
                   onClick={() => setConfirmTarget("delete")}
                   className={`py-2.5 px-3 rounded-xl ${activeTheme.button.danger} font-bold flex items-center justify-center gap-1.5`}
                 >
                   <FontAwesomeIcon icon={faTrashCan} />
                   {t("cardDetails.deleteCard")}
-                </button>
+                </button>}
               </div>
             </div>
           </>

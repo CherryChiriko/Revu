@@ -133,12 +133,18 @@ export function useQuickCreate(onClose) {
   };
 
   const fetchAllSourceCards = async (deckId, mode) => {
-    const table = TABLES[mode];
-    const { data, error } = await supabase
-      .from(table)
-      .select("*")
-      .eq("deck_id", deckId)
-      .order("created_at", { ascending: true });
+    let query = supabase.from(TABLES[mode]);
+    if (selectedDeck?.is_linked) {
+      // Shared deck: copy the cards this user has unlocked
+      const progress = PROGRESS[mode];
+      query = query
+        .select(`*, progress:${progress}!${progress}_card_id_fkey!inner(user_id)`)
+        .eq("progress.user_id", selectedDeck.user_id)
+        .eq("progress.deck_id", deckId);
+    } else {
+      query = query.select("*").eq("deck_id", deckId);
+    }
+    const { data, error } = await query.order("created_at", { ascending: true });
     if (error) throw error;
     return data ?? [];
   };

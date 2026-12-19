@@ -5,6 +5,38 @@ import { getCardStatus } from "../utils/cardUtils";
 import { CHUNK_SIZE, PROGRESS, TABLES } from "../utils/constants";
 import { demoCards, isDemoUserId } from "../utils/demoMode";
 
+// Linked decks (sql/shared_decks_migration.sql) have no cards of their own: the user's
+// progress rows say which cards of the official deck are unlocked.
+async function loadLinkedCards({ deck_id, study_mode, user_id, sessionMode, page, pageSize }) {
+  const progressTable = PROGRESS[study_mode];
+  let query = supabase
+    .from(TABLES[study_mode])
+    .select(`*, progress:${progressTable}!${progressTable}_card_id_fkey!inner(*)`)
+    .eq("progress.user_id", user_id)
+    .eq("progress.deck_id", deck_id)
+    .order("created_at", { ascending: true })
+    .order("id", { ascending: true });
+
+  if (sessionMode === "learn") query = query.eq("progress.status", "new");
+  if (sessionMode === "review") query = query.eq("progress.status", "due");
+  if (typeof page === "number" && typeof pageSize === "number") {
+    query = query.range(page * pageSize, (page + 1) * pageSize - 1);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+
+  return (data ?? []).map(({ progress: [progress], ...card }) => ({
+    ...card,
+    ...progress,
+    status: getCardStatus(progress),
+    card_id: card.id,
+  }));
+}
+
+const isLinkedDeck = (state, deckId) =>
+  Boolean(state.decks.decks.find((d) => d.deck_id === deckId)?.is_linked);
+
 async function loadCardsForDeck({
   deck_id,
   study_mode,
@@ -12,6 +44,7 @@ async function loadCardsForDeck({
   sessionMode,
   page,
   pageSize,
+  linked = false, // shared official deck: cards live in another deck, see loadLinkedCards
 }) {
   if (!deck_id || !study_mode || !user_id) {
     throw new Error("Missing required parameters");
@@ -37,6 +70,10 @@ async function loadCardsForDeck({
 
   if (!table || !progressTable) {
     throw new Error(`Invalid study mode: ${study_mode}`);
+  }
+
+  if (linked) {
+    return loadLinkedCards({ deck_id, study_mode, user_id, sessionMode, page, pageSize });
   }
 
   const relationToken =
@@ -199,7 +236,7 @@ export const fetchCards = createAsyncThunk(
       page = 0,
       pageSize = CHUNK_SIZE,
     },
-    { rejectWithValue },
+    { getState, rejectWithValue },
   ) => {
     try {
       return await loadCardsForDeck({
@@ -209,6 +246,7 @@ export const fetchCards = createAsyncThunk(
         sessionMode,
         page,
         pageSize,
+        linked: isLinkedDeck(getState(), deck_id),
       });
     } catch (err) {
       console.error("[fetchCards] Error:", err);
@@ -222,7 +260,7 @@ export const fetchCardsPage = createAsyncThunk(
   "cards/fetchCardsPage",
   async (
     { deck_id, study_mode, user_id, page = 0, pageSize = 50 },
-    { rejectWithValue },
+    { getState, rejectWithValue },
   ) => {
     try {
       return await loadCardsForDeck({
@@ -231,6 +269,7 @@ export const fetchCardsPage = createAsyncThunk(
         user_id,
         page,
         pageSize,
+        linked: isLinkedDeck(getState(), deck_id),
       });
     } catch (err) {
       console.error("[fetchCardsPage] Error:", err);
@@ -244,7 +283,7 @@ export const fetchMoreCards = createAsyncThunk(
   "cards/fetchMoreCards",
   async (
     { deck_id, study_mode, user_id, sessionMode, page, pageSize },
-    { rejectWithValue },
+    { getState, rejectWithValue },
   ) => {
     try {
       return await loadCardsForDeck({
@@ -254,6 +293,7 @@ export const fetchMoreCards = createAsyncThunk(
         sessionMode,
         page,
         pageSize,
+        linked: isLinkedDeck(getState(), deck_id),
       });
     } catch (err) {
       console.error("[fetchMoreCards] Error:", err);

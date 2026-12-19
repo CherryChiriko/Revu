@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchDecks, setActiveDeck } from "../../../slices/deckSlice";
 import { selectDeckStreakById } from "../../../slices/streakSlice";
 import { supabase } from "../../../utils/supabaseClient";
-import { ANSWER_SESSION_MODES } from "../../../utils/constants";
+import { ANSWER_SESSION_MODES, PROGRESS, TABLES } from "../../../utils/constants";
 import { useTranslation } from "react-i18next";
 
 const DEFAULT_COUNTS = {
@@ -48,7 +48,10 @@ export default function useDeckLogic(id, cards_count, { toast, activeTheme }) {
         if (!deckData || !deckData.study_mode) {
           throw new Error(t("decks.delete.invalid"));
         }
-        const table = "cards_" + deckData.study_mode.toLowerCase();
+        // Shared decks: remove only this user's progress, the cards belong to everyone
+        const table = deckData.is_linked
+          ? PROGRESS[deckData.study_mode]
+          : TABLES[deckData.study_mode];
         const { error: cardsError } = await supabase
           .from(table)
           .delete()
