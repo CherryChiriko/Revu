@@ -8,19 +8,25 @@ import {
   faPenNib,
   faKeyboard,
   faListCheck,
+  faClone,
 } from "@fortawesome/free-solid-svg-icons";
 import { useCharacterPracticeAccess } from "../../../hooks/useCharacterPracticeAccess";
 import PaywallModal from "../../Paywall/PaywallModal";
 import { useTranslation } from "react-i18next";
+import { useDispatch } from "react-redux";
+import { supabase } from "../../../utils/supabaseClient";
+import { updateDeckLocally } from "../../../slices/deckSlice";
 
 // Labels: decks.answerModes.<type>
 const ANSWER_MODE_BUTTONS = [
+  ["flip", faClone],
   ["freehand", faPenNib],
   ["text", faKeyboard],
   ["quiz", faListCheck],
 ];
 
 export function DeckActions({
+  deck,
   showLearn,
   showReview,
   handleAction,
@@ -34,6 +40,22 @@ export function DeckActions({
   const [showPaywall, setShowPaywall] = useState(false);
   const [paywallKind, setPaywallKind] = useState("character");
   const { canStartPractice, isPro } = useCharacterPracticeAccess();
+  const dispatch = useDispatch();
+  const answerMode = deck?.answer_mode || "flip";
+
+  const selectAnswerMode = async (e, mode) => {
+    e.stopPropagation();
+    if (!deck || mode === answerMode) return;
+    dispatch(updateDeckLocally({ id: deck.id, answer_mode: mode }));
+    const { error } = await supabase
+      .from("decks")
+      .update({ answer_mode: mode })
+      .eq("id", deck.id);
+    if (error) {
+      console.error("Saving answer mode failed", error);
+      dispatch(updateDeckLocally({ id: deck.id, answer_mode: answerMode }));
+    }
+  };
 
   const onButtonClick = (e, actionType) => {
     if (actionType === "weak" && !isPro) {
@@ -67,6 +89,34 @@ export function DeckActions({
 
   return (
     <>
+      {large && !isCharacterMode && (
+        <div
+          role="radiogroup"
+          aria-label={t("decks.answerModes.label")}
+          className="mt-3 flex gap-2"
+        >
+          {ANSWER_MODE_BUTTONS.map(([type, icon]) => {
+            const selected = answerMode === type;
+            return (
+              <button
+                key={type}
+                role="radio"
+                aria-checked={selected}
+                onClick={(e) => selectAnswerMode(e, type)}
+                title={t(`decks.answerModes.${type}`)}
+                aria-label={t(`decks.answerModes.${type}`)}
+                className={`flex-1 py-1.5 rounded-lg flex items-center justify-center border ${
+                  selected
+                    ? `${activeTheme.button.primary} ${activeTheme.text.activeButton}`
+                    : `${activeTheme.border.secondary} ${activeTheme.text.secondary}`
+                }`}
+              >
+                <FontAwesomeIcon icon={icon} />
+              </button>
+            );
+          })}
+        </div>
+      )}
       <div className={large ? "mt-3 flex gap-3" : "flex flex-wrap gap-2"}>
         {showLearn && (
           <button
@@ -106,20 +156,6 @@ export function DeckActions({
             <FontAwesomeIcon icon={faBullseye} />
           </button>
         )}
-        {large &&
-          showReview &&
-          !isCharacterMode &&
-          ANSWER_MODE_BUTTONS.map(([type, icon]) => (
-            <button
-              key={type}
-              onClick={(e) => onButtonClick(e, type)}
-              title={t(`decks.answerModes.${type}`)}
-              aria-label={t(`decks.answerModes.${type}`)}
-              className={`px-3 rounded-lg font-semibold flex items-center justify-center border ${activeTheme.border.secondary} ${activeTheme.text.secondary}`}
-            >
-              <FontAwesomeIcon icon={icon} />
-            </button>
-          ))}
       </div>
 
       <PaywallModal

@@ -544,6 +544,8 @@
     "weak": "Weak cards",
     "weakTitle": "Drill the cards you struggle with most",
     "answerModes": {
+      "label": "Answer mode",
+      "flip": "Flip: just reveal the answer",
       "freehand": "Freehand: write your answer, then compare",
       "text": "Type: type your answer, then it’s checked",
       "quiz": "Quiz: multiple choice"

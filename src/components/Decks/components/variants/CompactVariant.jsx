@@ -59,6 +59,7 @@ export default function CompactVariant({
 
       <div className="flex justify-between items-center mt-3">
         <DeckActions
+          deck={deck}
           activeTheme={activeTheme}
           showLearn={showLearn}
           showReview={showReview}

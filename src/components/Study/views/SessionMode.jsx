@@ -233,7 +233,13 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
             autoFlipDelay={autoFlipDelay}
             strokeAnimationSpeed={strokeAnimationSpeed}
             language={activeDeck.language}
-            answerMode={ANSWER_SESSION_MODES.includes(mode) ? mode : "flip"}
+            answerMode={
+              ANSWER_SESSION_MODES.includes(mode)
+                ? mode
+                : currentPhase?.displayState === "quiz" && activeDeck?.study_mode !== "C"
+                  ? activeDeck?.answer_mode || "flip"
+                  : "flip"
+            }
             quizPool={quizPool}
           />
         </div>

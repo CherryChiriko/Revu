@@ -86,6 +86,7 @@ const FullVariant = ({ deck, activeTheme, logic, onOpenPlans }) => {
 
       <div className="flex-grow flex flex-col justify-end">
         <DeckActions
+          deck={deck}
           activeTheme={activeTheme}
           showLearn={showLearn}
           showReview={showReview}

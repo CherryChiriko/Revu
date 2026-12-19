@@ -544,6 +544,8 @@
     "weak": "Cartes difficiles",
     "weakTitle": "Retravaillez les cartes qui vous posent le plus de difficultés",
     "answerModes": {
+      "label": "Mode de réponse",
+      "flip": "Retourner : révélez simplement la réponse",
       "freehand": "Écriture libre : écrivez votre réponse, puis comparez",
       "text": "Saisie : tapez votre réponse, elle est vérifiée automatiquement",
       "quiz": "Quiz : choix multiple"

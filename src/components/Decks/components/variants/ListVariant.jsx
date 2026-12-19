@@ -123,6 +123,7 @@ export default function ListVariant({ deck, activeTheme, logic, onOpenPlans }) {
         </div>
         <div className="shrink-0">
           <DeckActions
+            deck={deck}
             activeTheme={activeTheme}
             showLearn={showLearn}
             showReview={showReview}
