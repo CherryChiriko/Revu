@@ -682,7 +682,23 @@
       "body": "\"{{name}}\" has no new or due cards."
     }
   },
+  "partOfSpeech": {
+    "noun": "noun",
+    "verb": "verb",
+    "adjective": "adjective",
+    "adverb": "adverb",
+    "pronoun": "pronoun",
+    "numeral": "numeral",
+    "measure word": "measure word",
+    "preposition": "preposition",
+    "conjunction": "conjunction",
+    "particle": "particle",
+    "interjection": "interjection",
+    "auxiliary verb": "auxiliary verb",
+    "phrase": "phrase"
+  },
   "cardInfo": {
+    "partOfSpeech": "Part of speech",
     "front": "Front",
     "back": "Back / Meaning",
     "noDefinition": "No definition provided.",

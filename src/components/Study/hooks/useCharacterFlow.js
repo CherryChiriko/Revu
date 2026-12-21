@@ -26,7 +26,8 @@ export function useCharacterFlow({
   const timeoutRef = useRef(null);
 
   const characters = useMemo(
-    () => (card?.front || "").split(""),
+    // Punctuation (因为……所以……) has no strokes to draw
+    () => [...(card?.front || "")].filter((ch) => !/[\p{P}\s]/u.test(ch)),
     [card?.front],
   );
 
@@ -102,10 +103,26 @@ export function useCharacterFlow({
       // 👈 CRITICAL FIX: Emit event for analytics logging
       onCharacterComplete?.(currentCharacter, mistakes);
 
-      playAudio?.();
+      // Audio plays for the whole word: at the start of the phase (above) and
+      // once more when the last character is done — never per character.
+      // On the last character, wait for it to finish (capped) so it isn't cut
+      // off by the next card.
+      const audioDone = isLastCharacter
+        ? Promise.race([
+            Promise.resolve(playAudio?.()),
+            new Promise((res) => setTimeout(res, 5000)),
+          ])
+        : Promise.resolve();
+      const minDelay = new Promise((res) => setTimeout(res, 600));
 
-      timeoutRef.current = setTimeout(() => {
+      // Token in timeoutRef: clearing it (continue, phase/card change) cancels
+      // this pending advance. clearTimeout on a non-id is a harmless no-op.
+      const token = {};
+      timeoutRef.current = token;
+
+      Promise.all([audioDone, minDelay]).then(() => {
         if (phaseGenerationRef.current !== generation) return;
+        if (timeoutRef.current !== token) return;
         timeoutRef.current = null;
 
         const current = stateRef.current;
@@ -127,7 +144,7 @@ export function useCharacterFlow({
             onPassComplete?.();
           }
         }
-      }, 600);
+      });
     },
     [
       onReveal,
@@ -198,7 +215,7 @@ export function useCharacterFlow({
 
   const renderWordProgress = () => {
     return (
-      <div className="flex space-x-2 text-2xl justify-center items-center">
+      <div className="flex gap-1.5 text-2xl md:text-3xl font-medium justify-center items-center leading-tight">
         {characters.map((ch, idx) => {
           const isCurrent = idx === currentIndex;
           if (displayState === "quiz") {

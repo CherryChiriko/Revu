@@ -5,6 +5,7 @@ import { faGaugeHigh, faSeedling } from "@fortawesome/free-solid-svg-icons";
 import { STATUS_TILE } from "../../DeckDetails/components/SharedStyles";
 import { getMasterySummary } from "../../../utils/cardMastery";
 import { useTranslation } from "react-i18next";
+import { partOfSpeechLabel } from "../../../utils/partOfSpeech";
 
 const getCardStrengthLabel = (easeFactor, status) => {
   if (status === "new") return "cardInfo.strength.new";
@@ -83,6 +84,22 @@ export function CardInfo({ card, isC, activeTheme }) {
             </label>
             <p className={`text-sm md:text-base ${activeTheme.text.secondary}`}>
               {card.reading}
+            </p>
+          </section>
+        </>
+      )}
+
+      {card.part_of_speech && (
+        <>
+          <div className={`h-px ${activeTheme.background.track}`} />
+          <section className="space-y-1 md:space-y-1.5">
+            <label
+              className={`text-[10px] font-black uppercase tracking-widest ${activeTheme.text.accent3}`}
+            >
+              {t("cardInfo.partOfSpeech")}
+            </label>
+            <p className={`text-sm md:text-base ${activeTheme.text.secondary}`}>
+              {partOfSpeechLabel(card.part_of_speech, t)}
             </p>
           </section>
         </>

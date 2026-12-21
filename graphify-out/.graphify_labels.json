@@ -40,5 +40,7 @@
   "38": "index.js",
   "39": "selectActiveTheme",
   "40": "getTodayISO",
-  "42": "activitySlice.js"
+  "41": "useActivityAnalytics.js",
+  "42": "activitySlice.js",
+  "43": "deckSlice.js"
 }

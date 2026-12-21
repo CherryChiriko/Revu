@@ -30,36 +30,48 @@ export const useCardAudio = (card, language) => {
   const audioRef = useRef(null);
   const isPro = useSelector(selectIsProUser);
 
-  const playUrl = (url) => {
+  // Resolves once playback has started; `ended` resolves when it finishes.
+  const playUrl = async (url) => {
     audioRef.current?.pause();
-    audioRef.current = new Audio(url);
-    return audioRef.current.play();
+    const audio = new Audio(url);
+    audioRef.current = audio;
+    const ended = new Promise((res) => {
+      audio.onended = res;
+      audio.onerror = res;
+      audio.onpause = res;
+    });
+    await audio.play();
+    return ended;
   };
 
   const speakInBrowser = useCallback(() => {
-    if (!card?.front || !window.speechSynthesis) return;
+    if (!card?.front || !window.speechSynthesis) return Promise.resolve();
     const utterance = new SpeechSynthesisUtterance(card.front);
     const code = LANG_CODES[language?.trim().toLowerCase()];
     if (code) utterance.lang = code;
+    const ended = new Promise((res) => {
+      utterance.onend = res;
+      utterance.onerror = res;
+    });
     window.speechSynthesis.speak(utterance);
+    return ended;
   }, [card?.front, language]);
 
+  // Returns a promise that resolves when playback ends (or fails).
   const play = useCallback(async () => {
     window.speechSynthesis?.cancel();
     if (card?.audioUrl) {
-      playUrl(card.audioUrl).catch(() => {});
-      return;
+      return playUrl(card.audioUrl).catch(() => {});
     }
     if (!card?.front) return;
     if (isPro) {
       try {
-        await playUrl(await getNeuralUrl(card.front.trim(), language));
-        return;
+        return await playUrl(await getNeuralUrl(card.front.trim(), language));
       } catch {
         // fall through to browser voice
       }
     }
-    speakInBrowser();
+    return speakInBrowser();
   }, [card?.audioUrl, card?.front, language, isPro, speakInBrowser]);
 
   useEffect(

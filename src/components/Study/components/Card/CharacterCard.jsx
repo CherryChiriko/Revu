@@ -10,6 +10,7 @@ import RevealButton from "../Controls/RevealButton";
 import ContinueButton from "../Controls/ContinueButton";
 import { useCharacterFlow } from "../../hooks/useCharacterFlow";
 import { useTranslation } from "react-i18next";
+import { partOfSpeechLabel } from "../../../../utils/partOfSpeech";
 
 const CharacterCard = ({
   card,
@@ -28,8 +29,8 @@ const CharacterCard = ({
 
   // Automated playback hook handler — gated by autoPlayAudio toggle
   const playAudio = useCallback(() => {
-    if (!autoPlayAudio) return;
-    triggerAudio();
+    if (!autoPlayAudio) return Promise.resolve();
+    return triggerAudio();
   }, [autoPlayAudio, triggerAudio]);
 
   // Explicit user click handler — ignores autoPlayAudio toggle so button always works
@@ -62,29 +63,27 @@ const CharacterCard = ({
 
   return (
     <div
-      className={`relative w-full h-full mx-auto md:max-w-2xl rounded-xl ${activeTheme.background.secondary} p-2 md:p-8 flex flex-col justify-between items-center shadow-2xl transition-all duration-300 overflow-hidden`}
+      className={`relative w-full h-full mx-auto md:max-w-2xl rounded-2xl ${activeTheme.background.secondary} p-3 md:p-6 flex flex-col items-center shadow-2xl transition-all duration-300 overflow-hidden`}
     >
-      {/* Header — compact on mobile, centered reading, absolute audio */}
-      <div className="w-full flex items-center justify-center relative shrink-0 px-1 md:px-2">
-        <p
-          className={`text-base md:text-xl font-bold leading-tight ${activeTheme.text.primary} text-center`}
-        >
-          {card?.reading}
-        </p>
-
+      {/* Header — word progress + reading, audio button pinned right */}
+      <div className="w-full grid grid-cols-[2.5rem_1fr_2.5rem] items-center shrink-0">
+        <span aria-hidden />
+        <div className={`flex flex-col items-center gap-0.5 ${activeTheme.text.primary}`}>
+          {renderWordProgress()}
+          <p className={`text-sm md:text-base tracking-wide ${activeTheme.text.secondary}`}>
+            {card?.reading}
+          </p>
+        </div>
         <button
           onClick={handleManualPlay}
-          className="absolute right-0 p-1.5 md:p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"
+          className={`justify-self-end w-10 h-10 flex items-center justify-center rounded-full ${activeTheme.button.secondary} ${activeTheme.text.primary} transition-colors`}
           aria-label={t("study.playAudio")}
         >
-          <FontAwesomeIcon
-            icon={faVolumeHigh}
-            className="w-4 h-4 md:w-5 md:h-5"
-          />
+          <FontAwesomeIcon icon={faVolumeHigh} className="w-4 h-4" />
         </button>
       </div>
 
-      <div className="relative flex justify-center items-center w-full flex-1 min-h-0 my-1 px-1 md:px-0">
+      <div className="relative flex justify-center items-center w-full flex-1 min-h-0 my-2 md:my-4">
         <HanziCanvas
           character={currentCharacter}
           language={language}
@@ -96,20 +95,23 @@ const CharacterCard = ({
         />
       </div>
 
-      {/* Controls — compact, shrink-0 so they don't steal canvas space */}
-      <div
-        className={`flex flex-col w-full justify-center items-center shrink-0 px-1 md:px-4 mt-1 md:mt-4 text-center space-y-1.5 md:space-y-3 ${activeTheme.text.primary}`}
-      >
-        {renderWordProgress()}
+      {/* Meaning + action */}
+      <div className="flex flex-col w-full items-center shrink-0 text-center gap-2 md:gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-2 px-2">
+          {card?.part_of_speech && (
+            <span
+              className={`text-[11px] md:text-xs uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full border ${activeTheme.border.muted} ${activeTheme.text.accent3}`}
+            >
+              {partOfSpeechLabel(card.part_of_speech, t)}
+            </span>
+          )}
+          <p className={`text-sm md:text-base ${activeTheme.text.primary}`}>
+            {card?.back}
+          </p>
+        </div>
 
-        <p
-          className={`text-xs md:text-sm italic ${activeTheme.text.secondary}`}
-        >
-          {card?.back}
-        </p>
-
-        {/* 🔒 Reserve space so hiding the button never collapses this area */}
-        <div className="flex items-center justify-center pb-1 min-h-[44px] md:min-h-[52px]">
+        {/* Reserve space so hiding the button never collapses this area */}
+        <div className="flex items-center justify-center min-h-[44px] md:min-h-[52px]">
           {!showContinueButtons && !revealed && (
             <RevealButton onReveal={handleReveal} activeTheme={activeTheme} />
           )}

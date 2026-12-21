@@ -21,6 +21,7 @@
 | `front` | `text` |  |
 | `reading` | `text` |  Nullable |
 | `back` | `text` |  Nullable |
+| `part_of_speech` | `text` |  Nullable |
 | `audioUrl` | `text` |  Nullable |
 | `tones` | `_int4` |  Nullable |
 | `strokeColors` | `_text` |  Nullable |

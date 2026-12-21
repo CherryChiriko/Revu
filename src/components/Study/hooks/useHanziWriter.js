@@ -2,7 +2,15 @@ import { useEffect, useRef } from "react";
 const BASE_WRITER_CONFIG = {
   padding: 5,
   delayBetweenStrokes: 100,
+  // Snappier quiz feedback than the library defaults (300/400/200ms), so
+  // fast writers aren't waiting on fades, plus a bit more leniency for
+  // quick, less precise strokes.
+  drawingFadeDuration: 120,
+  strokeFadeDuration: 150,
+  strokeHighlightDuration: 100,
+  leniency: 1.25,
   drawingColor: "rgba(0,0,0,0)",
+  drawingWidth: 6,
   highlightWrongColor: "#ff4d4d",
 };
 const getJson = (url) =>

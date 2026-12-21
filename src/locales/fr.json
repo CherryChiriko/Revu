@@ -682,7 +682,23 @@
       "body": "« {{name}} » n'a aucune carte nouvelle ou à réviser."
     }
   },
+  "partOfSpeech": {
+    "noun": "nom",
+    "verb": "verbe",
+    "adjective": "adjectif",
+    "adverb": "adverbe",
+    "pronoun": "pronom",
+    "numeral": "numéral",
+    "measure word": "classificateur",
+    "preposition": "préposition",
+    "conjunction": "conjonction",
+    "particle": "particule",
+    "interjection": "interjection",
+    "auxiliary verb": "verbe auxiliaire",
+    "phrase": "expression"
+  },
   "cardInfo": {
+    "partOfSpeech": "Nature du mot",
     "front": "Recto",
     "back": "Verso / Sens",
     "noDefinition": "Aucune définition.",
