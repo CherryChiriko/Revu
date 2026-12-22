@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchDecks, setActiveDeck } from "../../../slices/deckSlice";
 import { selectDeckStreakById } from "../../../slices/streakSlice";
-import { supabase } from "../../../utils/supabaseClient";
-import { ANSWER_SESSION_MODES, PROGRESS, TABLES } from "../../../utils/constants";
+import { removeDeck } from "../../../utils/removeDeck";
+import { ANSWER_SESSION_MODES } from "../../../utils/constants";
 import { useTranslation } from "react-i18next";
 
 const DEFAULT_COUNTS = {
@@ -48,25 +48,12 @@ export default function useDeckLogic(id, cards_count, { toast, activeTheme }) {
         if (!deckData || !deckData.study_mode) {
           throw new Error(t("decks.delete.invalid"));
         }
-        // Shared decks: remove only this user's progress, the cards belong to everyone
-        const table = deckData.is_linked
-          ? PROGRESS[deckData.study_mode]
-          : TABLES[deckData.study_mode];
-        const { error: cardsError } = await supabase
-          .from(table)
-          .delete()
-          .eq("deck_id", id);
-        if (cardsError) throw cardsError;
-        const { error: decksError } = await supabase
-          .from("decks")
-          .delete()
-          .eq("id", id);
-        if (decksError) throw decksError;
+        await removeDeck({ ...deckData, id });
         setPendingDeleteDeck(null);
         await dispatch(fetchDecks());
         toast?.current?.show({
           severity: "success",
-          summary: t("decks.delete.deleted"),
+          summary: t(deckData.is_official ? "decks.delete.hidden" : "decks.delete.deleted"),
           detail: t("decks.delete.removed", { name: deckData?.name || t("decks.delete.fallbackName") }),
           life: 3000,
         });

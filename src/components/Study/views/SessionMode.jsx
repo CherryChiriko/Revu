@@ -172,6 +172,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
           activeTheme={activeTheme}
           isLoading={status === "loading"}
           isCharacterLearn={activeDeck?.study_mode === "C" && mode === "learn"}
+          isWeak={mode === "weak"}
         />
       </div>
     );

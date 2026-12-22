@@ -3,7 +3,6 @@ import { useSelector } from "react-redux";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLock } from "@fortawesome/free-solid-svg-icons";
 import { selectIsProUser } from "../../../slices/userSlice";
-import { useUpgradeToPro } from "../../../hooks/useUpgradeToPro";
 import PaywallModal from "../../Paywall/PaywallModal";
 import { SettingCard } from "../../General/ui/SettingCard";
 import { setTheme } from "../../../slices/themeSlice";
@@ -20,7 +19,6 @@ export function ThemeSection({
   userId, // Pass user ID (e.g. profile?.id) here
 }) {
   const isPro = useSelector(selectIsProUser);
-  const { startCheckout } = useUpgradeToPro();
   const [showPaywall, setShowPaywall] = useState(false);
   const { t } = useTranslation();
 
@@ -81,7 +79,6 @@ export function ThemeSection({
       <PaywallModal
         isOpen={showPaywall}
         onClose={() => setShowPaywall(false)}
-        onUpgrade={() => startCheckout("pro", "monthly")}
         activeTheme={activeTheme}
         title={t("settings.theme.paywallTitle")}
         description={t("settings.theme.paywallDescription")}

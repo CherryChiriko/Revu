@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "../../../utils/supabaseClient";
+import { setOfficialDeckHidden } from "../../../utils/removeDeck";
 import { fetchDeckCounts, fetchDecks } from "../../../slices/deckSlice";
 import { selectActiveTheme } from "../../../slices/themeSlice";
 import { fetchUserProfile, selectUserProfile } from "../../../slices/userSlice";
@@ -35,9 +36,13 @@ export default function ImportPublicDeck() {
 
   const runImport = async () => {
     setView({ step: "importing" });
-    const userId = session.user.id;
     const { data: id, error } = await supabase.rpc("import_deck", { p_deck_id: deckId });
     if (error) return fail(error.message);
+    reloadAndOpen(id);
+  };
+
+  const reloadAndOpen = (id) => {
+    const userId = session.user.id;
     // Reload decks, counts and the limit counter. App.js shows its loader until the decks are
     // in, which unmounts this screen, so go to the deck now rather than after the reload.
     dispatch(fetchDecks({ user_id: userId }));
@@ -52,7 +57,7 @@ export default function ImportPublicDeck() {
     const [source, mine] = await Promise.all([
       supabase
         .from("decks")
-        .select("name, cards_count, is_official")
+        .select("name, cards_count, is_official, user_id")
         .eq("id", deckId)
         .eq("is_public", true)
         .maybeSingle(),
@@ -66,6 +71,11 @@ export default function ImportPublicDeck() {
     if (!source.data) return fail(t("import.publicDeck.notFound"));
 
     const { name, cards_count: total, is_official: official } = source.data;
+    // Your own deck: nothing to import. If you removed it from your profile, put it back.
+    if (source.data.user_id === session.user.id) {
+      if (official) await setOfficialDeckHidden(deckId, false);
+      return reloadAndOpen(deckId);
+    }
     const existing = official ? mine.data.find((d) => d.is_linked) : mine.data[0];
     const missing = official ? total - (existing?.cards_count ?? 0) : total;
     if (existing && (!official || missing <= 0)) return open(existing.id);

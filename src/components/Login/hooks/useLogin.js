@@ -5,7 +5,9 @@ export function useLogin() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isSigningUp, setIsSigningUp] = useState(false);
+  const [isSigningUp, setIsSigningUp] = useState(
+    window.location.pathname === "/signup", // link from the website
+  );
   const [isResetting, setIsResetting] = useState(false);
 
   const {

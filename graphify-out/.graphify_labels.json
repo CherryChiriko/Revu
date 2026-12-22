@@ -1,6 +1,6 @@
 {
   "0": "activitySlice.js",
-  "1": "App.js",
+  "1": "demoMode.js",
   "2": "deckSlice.js",
   "3": "dependencies",
   "4": "constants.js",
@@ -11,14 +11,13 @@
   "9": "CompactVariant.jsx",
   "10": "ImportView.jsx",
   "11": "index.js",
-  "12": "CardGridSection.jsx",
+  "12": "CardInfo.jsx",
   "13": "Learn More",
   "14": "manifest.json",
   "15": "cardMastery.js",
   "16": "xp.js",
   "17": "importSchemas.js",
   "18": "seed.js",
-  "19": "README.md",
   "20": "Achievements.jsx",
   "21": "MissedMode.jsx",
   "22": "Onbo.jsx",
@@ -38,9 +37,5 @@
   "36": "index.ts",
   "37": "README.md",
   "38": "index.js",
-  "39": "selectActiveTheme",
-  "40": "getTodayISO",
-  "41": "useActivityAnalytics.js",
-  "42": "activitySlice.js",
-  "43": "deckSlice.js"
+  "39": "selectActiveTheme"
 }

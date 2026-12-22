@@ -24,12 +24,6 @@ export function useCharacterPracticeAccess() {
   return {
     isPro,
     hasPracticedToday,
-    canStartPractice,
-
-    // Free Character Learn = 5 cards/words per session.
-    // Pro = no additional Character-specific cap here;
-
-    maxCardsPerSession: isPro ? Infinity : 5,
-    maxAllowedSessions: isPro ? Infinity : 1,
+    canStartPractice, // cards per session: TIER_LIMITS, applied in useStudySession
   };
 }

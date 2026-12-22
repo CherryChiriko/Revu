@@ -118,6 +118,7 @@
 | `active_cards_count` | `int4` |  |
 | `familiar_count` | `int4` |  |
 | `solid_count` | `int4` |  |
+| `hidden_by_owner` | `bool` |  |
 
 ## Table `daily_user_stats`
 

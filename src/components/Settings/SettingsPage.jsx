@@ -29,12 +29,13 @@ export function SettingsPage({
 }) {
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
   const isDemo = isDemoModeEnabled();
-  const { startCheckout, openBillingPortal } = useUpgradeToPro();
+  const navigate = useNavigate();
+  const { openBillingPortal } = useUpgradeToPro();
   const expiry = useSelector(selectExpiryStatus);
 
   const handleManageBilling = () => {
     if (expiry.state === "expired") {
-      startCheckout("pro", "monthly"); // or open the plans modal instead
+      navigate("/settings?plan=pro"); // opens the plans list, so prices are shown first
     } else {
       openBillingPortal();
     }

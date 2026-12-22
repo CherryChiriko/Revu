@@ -119,7 +119,8 @@ export const fetchDecks = createAsyncThunk(
 
       if (error) throw error;
 
-      return (data || []).map(normalizeDeck);
+      // Official decks their owner removed from their profile (see utils/removeDeck.js)
+      return (data || []).filter((d) => !d.hidden_by_owner).map(normalizeDeck);
     } catch (err) {
       return rejectWithValue(err.message);
     }

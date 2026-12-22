@@ -1,21 +1,25 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
-import { plans, PLAN_CURRENCY } from "../../data/plans";
+import { ANNUAL_SAVINGS, plans, PLAN_CURRENCY } from "../../data/plans";
 import { ModalTemplate } from "../General/ui/ModalTemplate";
 import { useUpgradeToPro } from "../../hooks/useUpgradeToPro";
-import { selectSubscription } from "../../slices/userSlice";
+import { selectSubscription, selectUserProfile } from "../../slices/userSlice";
+import { getNativePrices } from "../../utils/nativeBilling";
 import { useTranslation } from "react-i18next";
-import { formatPrice } from "../../lib/format";
+import { formatPercent, formatPrice } from "../../lib/format";
 
 export default function PlansModal({
   activeTheme,
   isOpenOverride,
   onCloseOverride,
+  initialCycle = "annual",
 }) {
   const currentPlanId = useSelector((s) => selectSubscription(s).planId);
-  const [billingCycle, setBillingCycle] = useState("monthly");
+  const [billingCycle, setBillingCycle] = useState(
+    initialCycle === "monthly" ? "monthly" : "annual",
+  );
   const { t } = useTranslation();
   const {
     startCheckout,
@@ -27,6 +31,16 @@ export default function PlansModal({
 
   // Control visibility via passed prop (default to false if omitted)
   const isOpen = isOpenOverride ?? false;
+
+  // Android: Play prices by "plan:cycle"; {} while loading or if the store can't be reached.
+  const userId = useSelector(selectUserProfile)?.id;
+  const [storePrices, setStorePrices] = useState({});
+  useEffect(() => {
+    if (!isOpen || !isNativeBilling || !userId) return;
+    getNativePrices(userId)
+      .then(setStorePrices)
+      .catch((err) => console.error("Loading Play prices failed:", err));
+  }, [isOpen, isNativeBilling, userId]);
 
   const handleClose = () => {
     onCloseOverride?.();
@@ -76,6 +90,13 @@ export default function PlansModal({
               }`}
             >
               {t(`plans.modal.${cycle}`)}
+              {cycle === "annual" && !isNativeBilling && (
+                <span className="ml-1.5 text-xs opacity-80">
+                  {t("plans.modal.save", {
+                    percent: formatPercent(ANNUAL_SAVINGS),
+                  })}
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -84,10 +105,22 @@ export default function PlansModal({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {plans.map((plan) => {
             const isCurrent = currentPlanId === plan.id;
-            const price = formatPrice(
-              billingCycle === "annual" ? plan.priceAnnual : plan.priceMonthly,
-              PLAN_CURRENCY,
-            );
+            const isFree = plan.id === "free";
+            const storePrice =
+              storePrices[
+                plan.id === "lifetime" ? plan.id : `${plan.id}:${billingCycle}`
+              ];
+            const isPriceMissing = isNativeBilling && !isFree && !storePrice;
+            const price = !isNativeBilling
+              ? formatPrice(
+                  billingCycle === "annual"
+                    ? plan.priceAnnual
+                    : plan.priceMonthly,
+                  PLAN_CURRENCY,
+                )
+              : isFree
+              ? t("plans.free.name")
+              : storePrice;
 
             const periodLabel =
               plan.id === "lifetime"
@@ -124,26 +157,48 @@ export default function PlansModal({
                 </div>
 
                 <div>
-                  <span
-                    className={`text-3xl font-black ${activeTheme.text.primary}`}
-                  >
-                    {price}
-                  </span>
-                  <span className={`text-sm ${activeTheme.text.muted}`}>
-                    {" "}
-                    {periodLabel}
-                  </span>
+                  {isPriceMissing ? (
+                    <span className={`text-sm ${activeTheme.text.muted}`}>
+                      {t("plans.modal.priceUnavailable")}
+                    </span>
+                  ) : (
+                    <>
+                      <span
+                        className={`text-3xl font-black ${activeTheme.text.primary}`}
+                      >
+                        {price}
+                      </span>
+                      {!isFree && (
+                        <span className={`text-sm ${activeTheme.text.muted}`}>
+                          {" "}
+                          {periodLabel}
+                        </span>
+                      )}
+                    </>
+                  )}
+                  {plan.id === "pro" &&
+                    billingCycle === "annual" &&
+                    !isNativeBilling && (
+                      <p className={`text-xs ${activeTheme.text.muted}`}>
+                        {t("plans.modal.equivalent", {
+                          price: formatPrice(
+                            plan.priceAnnual / 12,
+                            PLAN_CURRENCY,
+                          ),
+                        })}
+                      </p>
+                    )}
                 </div>
 
                 <ul className="space-y-2 text-sm flex-1">
-                  {t(`plans.${plan.id}.features`, { returnObjects: true }).map((feature) => (
-                    <li key={feature} className="flex items-start gap-2">
+                  {plan.features.map(({ key, count }) => (
+                    <li key={key} className="flex items-start gap-2">
                       <FontAwesomeIcon
                         icon={faCheck}
                         className={`mt-0.5 shrink-0 ${activeTheme.text.ok}`}
                       />
                       <span className={activeTheme.text.secondary}>
-                        {feature}
+                        {t(`plans.${plan.id}.features.${key}`, { count })}
                       </span>
                     </li>
                   ))}
@@ -152,7 +207,12 @@ export default function PlansModal({
                 <button
                   type="button"
                   onClick={() => handleSelectPlan(plan.id)}
-                  disabled={status === "redirecting" || isCurrent}
+                  disabled={
+                    status === "redirecting" ||
+                    isCurrent ||
+                    isPriceMissing ||
+                    currentPlanId === "lifetime"
+                  }
                   className={`w-full rounded-lg px-4 py-2.5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
                     isCurrent
                       ? activeTheme.button.disabled
@@ -170,6 +230,10 @@ export default function PlansModal({
             );
           })}
         </div>
+
+        <p className={`text-xs ${activeTheme.text.muted}`}>
+          {t(isNativeBilling ? "plans.modal.renewalPlay" : "plans.modal.renewal")}
+        </p>
 
         {isNativeBilling && (
           <button

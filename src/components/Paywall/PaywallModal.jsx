@@ -1,7 +1,8 @@
 // src/components/PaywallModal.jsx
-import React from "react";
+import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
+import PlansModal from "./PlansModal";
 
 export default function PaywallModal({
   isOpen,
@@ -14,7 +15,25 @@ export default function PaywallModal({
   features,
 }) {
   const { t } = useTranslation();
+  const [showPlans, setShowPlans] = useState(false);
   if (!isOpen) return null;
+
+  if (showPlans) {
+    return createPortal(
+      <div onClick={(e) => e.stopPropagation()}>
+        <PlansModal
+          activeTheme={activeTheme}
+          isOpenOverride
+          onCloseOverride={() => {
+            setShowPlans(false);
+            onClose();
+          }}
+        />
+      </div>,
+      document.body,
+    );
+  }
+
   const rawFeatures =
     features ?? t("paywall.defaultFeatures", { returnObjects: true });
 
@@ -31,8 +50,8 @@ export default function PaywallModal({
 
   const handleUpgradeClick = (e) => {
     if (e && e.stopPropagation) e.stopPropagation();
-    console.log("Handle Upgrade Clicked");
-    onUpgrade();
+    if (onUpgrade) onUpgrade();
+    else setShowPlans(true);
   };
 
   return createPortal(

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useSearchParams } from "react-router-dom";
 import {
   fetchUserProfile,
   selectExpiryStatus,
@@ -19,6 +20,13 @@ import { expiryCopy } from "../../../utils/plans";
 export function SubscriptionSection({ profile, activeTheme, isMobile }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t } = useTranslation();
+  // /settings?plan=pro&cycle=annual opens the plans list
+  const [searchParams, setSearchParams] = useSearchParams();
+  const isLinked = searchParams.has("plan");
+  const closePlans = () => {
+    setIsModalOpen(false);
+    if (isLinked) setSearchParams({}, { replace: true });
+  };
   const subscription = normalizeSubscription(profile);
   const remainingImports = getRemainingImports(profile);
   const billing = expiryCopy(useSelector(selectExpiryStatus), t);
@@ -29,9 +37,12 @@ export function SubscriptionSection({ profile, activeTheme, isMobile }) {
   useEffect(() => {
     // Check if user just returned from successful Stripe redirect
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("checkout") === "success" && profile?.id) {
-      dispatch(fetchUserProfile(profile.id));
-    }
+    if (urlParams.get("checkout") !== "success" || !profile?.id) return;
+    // The Stripe webhook can land after the redirect, so look more than once.
+    const timers = [0, 3000, 8000].map((ms) =>
+      setTimeout(() => dispatch(fetchUserProfile(profile.id)), ms),
+    );
+    return () => timers.forEach(clearTimeout);
   }, [dispatch, profile?.id]);
 
   return (
@@ -121,8 +132,9 @@ export function SubscriptionSection({ profile, activeTheme, isMobile }) {
       </SettingCard>
 
       <PlansModal
-        isOpenOverride={isModalOpen}
-        onCloseOverride={() => setIsModalOpen(false)}
+        isOpenOverride={isModalOpen || isLinked}
+        onCloseOverride={closePlans}
+        initialCycle={searchParams.get("cycle") ?? undefined}
         activeTheme={activeTheme}
       />
     </>

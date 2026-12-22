@@ -13,9 +13,11 @@ import {
 import { useCharacterPracticeAccess } from "../../../hooks/useCharacterPracticeAccess";
 import PaywallModal from "../../Paywall/PaywallModal";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { supabase } from "../../../utils/supabaseClient";
 import { updateDeckLocally } from "../../../slices/deckSlice";
+import { selectUserProfile } from "../../../slices/userSlice";
+import { canUseFreeWeak } from "../../../utils/weakTaster";
 
 // Labels: decks.answerModes.<type>
 export const ANSWER_MODE_BUTTONS = [
@@ -61,10 +63,11 @@ export function DeckActions({
   const [showPaywall, setShowPaywall] = useState(false);
   const [paywallKind, setPaywallKind] = useState("character");
   const { canStartPractice, isPro } = useCharacterPracticeAccess();
+  const userId = useSelector(selectUserProfile)?.id;
   const [answerMode, selectAnswerMode] = useAnswerMode(deck);
 
   const onButtonClick = (e, actionType) => {
-    if (actionType === "weak" && !isPro) {
+    if (actionType === "weak" && !isPro && !canUseFreeWeak(userId)) {
       e.stopPropagation();
       e.preventDefault();
       setPaywallKind("weak");
@@ -182,7 +185,7 @@ export function DeckActions({
             }
           : {
               title: t("decks.dailyLimit.title"),
-              description: t("decks.dailyLimit.description", { count: 1 }),
+              description: t("decks.dailyLimit.description"),
             })}
       />
     </>

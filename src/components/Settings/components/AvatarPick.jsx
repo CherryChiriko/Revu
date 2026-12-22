@@ -9,7 +9,6 @@ import {
   faLock,
 } from "@fortawesome/free-solid-svg-icons";
 import { selectIsProUser } from "../../../slices/userSlice";
-import { useUpgradeToPro } from "../../../hooks/useUpgradeToPro";
 import PaywallModal from "../../Paywall/PaywallModal";
 import { supabase } from "../../../utils/supabaseClient";
 import { updateSettings } from "../../../slices/settingsSlice";
@@ -73,7 +72,6 @@ export function AvatarPick({
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const isPro = useSelector(selectIsProUser);
-  const { startCheckout } = useUpgradeToPro();
   const [showPaywall, setShowPaywall] = useState(false);
   const fileRef = useRef(null);
   const [uploading, setUploading] = useState(false);
@@ -438,7 +436,6 @@ export function AvatarPick({
       <PaywallModal
         isOpen={showPaywall}
         onClose={() => setShowPaywall(false)}
-        onUpgrade={() => startCheckout("pro", "monthly")}
         activeTheme={activeTheme}
         title={t("settings.avatar.paywallTitle")}
         description={t("settings.avatar.paywallDescription")}

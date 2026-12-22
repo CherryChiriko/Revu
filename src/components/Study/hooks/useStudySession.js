@@ -31,6 +31,7 @@ import { PHASES, ANSWER_SESSION_MODES } from "../../../utils/constants";
 import { fetchUserProfile, selectIsProUser } from "../../../slices/userSlice";
 import { isDemoUserId } from "../../../utils/demoMode";
 import { TIER_LIMITS } from "../../../utils/tierLimits";
+import { canUseFreeWeak, markFreeWeakUsed } from "../../../utils/weakTaster";
 
 const REVIEW_PHASE = [{ displayState: "quiz", allowRating: true }];
 
@@ -43,7 +44,7 @@ const shuffleArray = (array) => {
   return shuffled;
 };
 
-// Pro "Weak cards" session: studied, unsuspended cards with the highest FSRS difficulty, weakest first.
+// "Weak cards" session (free: a short one per week, Pro: unlimited): studied, unsuspended cards with the highest FSRS difficulty, weakest first.
 export const selectWeakCards = (cards) =>
   cards
     .filter(
@@ -75,7 +76,9 @@ export default function useStudySession({ deck, navMode, userId }) {
   const navigate = useNavigate();
 
   const isPro = useSelector(selectIsProUser);
-  const isWeakMode = navMode === "weak" && isPro;
+  // Read once per user, so finishing the free session does not switch modes on the summary screen.
+  const hasFreeWeak = useMemo(() => canUseFreeWeak(userId), [userId]);
+  const isWeakMode = navMode === "weak" && (isPro || hasFreeWeak);
   // weak sessions behave like reviews (quiz phase, logged as review)
   // freehand / text / quiz sessions are reviews answered a different way
   const isReviewMode =
@@ -110,6 +113,8 @@ export default function useStudySession({ deck, navMode, userId }) {
   const effectiveChunkSize =
     isCharacterLearn && !isPro
       ? Math.min(chunkSize, TIER_LIMITS.FREE.MAX_CHARACTER_PRACTICE_CARDS)
+      : isWeakMode && !isPro
+      ? Math.min(chunkSize, TIER_LIMITS.FREE.MAX_WEAK_CARDS)
       : chunkSize;
 
   useEffect(() => {
@@ -289,6 +294,8 @@ export default function useStudySession({ deck, navMode, userId }) {
     const resolvedUserId = userIdRef.current;
     if (!resolvedUserId) return;
 
+    if (isWeakMode && !isPro) markFreeWeakUsed(resolvedUserId);
+
     const updatesSnapshot = [...sessionUpdates];
     const deckSnapshot = deck;
     const reviewEventsSnapshot = [...reviewEventsRef.current];
@@ -434,7 +441,9 @@ export default function useStudySession({ deck, navMode, userId }) {
     deck,
     dispatch,
     isCharacterLearn,
+    isPro,
     isReviewMode,
+    isWeakMode,
     learnLimit,
     reviewLimit,
     sessionFinished,

@@ -64,6 +64,8 @@ Deno.serve(async (req) => {
     update = isLifetime
       ? { plan_id: "lifetime", subscription_status: "active", billing_interval: null, pro_current_period_end: null }
       : { plan_id: "pro", subscription_status: "active", pro_current_period_end: periodEnd };
+    // A free user has no live Stripe subscription; a stale id would block EXPIRATION below.
+    if (profile.plan_id === "free") update.stripe_subscription_id = null;
   } else if (event.type === "CANCELLATION") {
     // Auto-renew turned off; Pro stays until expiration.
     update = { subscription_status: "canceling", pro_current_period_end: periodEnd };

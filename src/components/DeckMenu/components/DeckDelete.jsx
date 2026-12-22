@@ -11,6 +11,8 @@ export default function DeckDelete({
 }) {
   const { t } = useTranslation();
   if (!deckData) return null;
+  // Official decks are only hidden from the owner's profile (see utils/removeDeck.js)
+  const official = Boolean(deckData.is_official);
 
   return (
     <div
@@ -25,9 +27,15 @@ export default function DeckDelete({
         <ConfirmationDialog
           activeTheme={activeTheme}
           variant="danger"
-          title={deckData.name ? t("deckMenu.deleteTitle", { name: deckData.name }) : t("deckMenu.deleteThis")}
-          description={t("deckMenu.deleteDescription")}
-          confirmText={t("deckMenu.deleteDeck")}
+          title={
+            official
+              ? t("deckMenu.removeTitle", { name: deckData.name })
+              : deckData.name
+                ? t("deckMenu.deleteTitle", { name: deckData.name })
+                : t("deckMenu.deleteThis")
+          }
+          description={t(official ? "deckMenu.removeDescription" : "deckMenu.deleteDescription")}
+          confirmText={t(official ? "deckMenu.removeDeck" : "deckMenu.deleteDeck")}
           cancelText={t("common.cancel")}
           onConfirm={onConfirm}
           onCancel={onCancel}

@@ -7,8 +7,9 @@ import { faTags } from "@fortawesome/free-solid-svg-icons";
 import { DeckMenu } from "../../../DeckMenu/components/DeckMenu";
 import DeckDelete from "../../../DeckMenu/components/DeckDelete";
 import DeckMetaEditor from "../DeckMetaEditor";
-import { supabase } from "../../../../utils/supabaseClient";
-import { PROGRESS, STUDY_MODES, TABLES } from "../../../../utils/constants";
+import { fetchDecks } from "../../../../slices/deckSlice";
+import { removeDeck } from "../../../../utils/removeDeck";
+import { STUDY_MODES } from "../../../../utils/constants";
 import { useTranslation, Trans } from "react-i18next";
 
 export default function DeckHeaderSection({
@@ -24,6 +25,7 @@ export default function DeckHeaderSection({
   const dispatch = useDispatch();
   const [isEditingMeta, setIsEditingMeta] = useState(false);
   const [pendingDelete, setPendingDelete] = useState(null);
+  const [deleteError, setDeleteError] = useState(null);
 
   const studyMode = deck?.study_mode || "A";
   const totalCardCount = Number(deck?.cards_count || 0);
@@ -31,13 +33,14 @@ export default function DeckHeaderSection({
   const handleDeleteDeck = async () => {
     if (!pendingDelete) return;
     try {
-      // Shared decks: remove only this user's progress, the cards belong to everyone
-      const table = (deck?.is_linked ? PROGRESS : TABLES)[deck?.study_mode ?? "A"];
-      await supabase.from(table).delete().eq("deck_id", deckId);
-      await supabase.from("decks").delete().eq("id", deckId);
+      setDeleteError(null);
+      await removeDeck({ ...deck, id: deckId });
+      // Leave first: reloading the decks unmounts this screen
       if (onDeckDeleted) onDeckDeleted();
+      dispatch(fetchDecks());
     } catch (err) {
       console.error("Delete failed:", err);
+      setDeleteError(err.message || t("decks.delete.failedDetail"));
     } finally {
       setPendingDelete(null);
     }
@@ -140,6 +143,12 @@ export default function DeckHeaderSection({
           </div>
         )}
       </div>
+
+      {deleteError && (
+        <p role="alert" className="mt-3 text-sm text-red-500">
+          {t("decks.delete.failed")}: {deleteError}
+        </p>
+      )}
 
       <DeckDelete
         deckData={pendingDelete}

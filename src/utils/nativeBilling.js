@@ -34,6 +34,20 @@ async function ensureConfigured(userId) {
 const isCancelled = (err) =>
   err?.userCancelled === true || String(err?.code) === "1";
 
+// Google Play requires in-app prices to match the purchase sheet (local currency, tax included),
+// so Android shows these strings instead of the USD prices in data/plans.js.
+// Returns { "pro:monthly": "5,99 €", "pro:annual": …, lifetime: … }; missing products are left out.
+export async function getNativePrices(userId) {
+  await ensureConfigured(userId);
+  const { current } = await Purchases.getOfferings();
+  return Object.fromEntries(
+    Object.entries(PACKAGE_IDS).flatMap(([key, id]) => {
+      const pkg = current?.availablePackages?.find((p) => p.identifier === id);
+      return pkg ? [[key, pkg.product.priceString]] : [];
+    }),
+  );
+}
+
 // Returns "purchased" or "cancelled"; throws on real errors.
 export async function purchaseNative(userId, planId, billingCycle) {
   await ensureConfigured(userId);

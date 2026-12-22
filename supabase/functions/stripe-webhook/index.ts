@@ -105,14 +105,30 @@ serve(async (req) => {
 
       if (session.mode === 'payment') {
         // Lifetime: one-time payment, never expires
+        const { data: profile, error: readError } = await supabaseAdmin
+          .from('profiles')
+          .select('stripe_subscription_id')
+          .eq('id', userId)
+          .single();
+        if (readError) throw new Error(`DB read failed: ${readError.message}`);
+
         const { error } = await supabaseAdmin.from('profiles').update({
-          stripe_customer_id: session.customer as string,
+          // one-time payments may have no customer; keep the existing one
+          ...(session.customer ? { stripe_customer_id: session.customer as string } : {}),
           plan_id: 'lifetime',
           subscription_status: 'active',
           billing_interval: null,
           pro_current_period_end: null,
         }).eq('id', userId);
         if (error) throw new Error(`DB update failed: ${error.message}`);
+
+        // Stop the Pro subscription, or they would keep paying for it on top of Lifetime.
+        if (profile.stripe_subscription_id) {
+          const old = await stripe.subscriptions.retrieve(profile.stripe_subscription_id);
+          if (!['canceled', 'incomplete_expired'].includes(old.status)) {
+            await stripe.subscriptions.cancel(old.id);
+          }
+        }
       } else {
         const subscription = await stripe.subscriptions.retrieve(session.subscription as string);
         const billing = billingFromSubscription(subscription);

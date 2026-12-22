@@ -270,9 +270,14 @@
       "subtitle": "Your plan syncs across web and Android.",
       "monthly": "Monthly",
       "annual": "Annual",
+      "save": "Save {{percent}}",
       "oneTime": "/ one-time",
       "perYear": "/ yr",
       "perMonth": "/ mo",
+      "equivalent": "Works out at {{price}} a month",
+      "priceUnavailable": "Price unavailable",
+      "renewal": "Pro renews automatically at this price until you cancel. Cancel any time in Settings; you keep Pro until the end of the period you paid for. Lifetime is a one-time payment.",
+      "renewalPlay": "Pro renews automatically at this price until you cancel. Cancel any time in Google Play > Subscriptions; you keep Pro until the end of the period you paid for. Lifetime is a one-time payment.",
       "redirecting": "Redirecting…",
       "restore": "Restore purchases",
       "checkoutError": "Could not complete checkout session. Please try again."
@@ -280,45 +285,43 @@
     "free": {
       "name": "Free",
       "badge": "Get Started",
-      "description": "Everything you need to actually learn — free forever.",
+      "description": "Everything you need to build a daily study habit.",
       "features": {
-        "0": "Unlimited manual deck creation",
-        "1": "Full spaced repetition study engine",
-        "2": "Learn & review session modes",
-        "3": "Streaks & basic progress tracking",
-        "4": "Import up to 200 cards/month",
-        "5": "1 Character Practice session per day",
-        "6": "Free decks from the marketplace",
-        "7": "Dark & light themes"
+        "decks": "Unlimited decks and cards you make yourself",
+        "standard": "Unlimited learning and reviews for standard cards",
+        "characters": "Up to {{count, number}} new character cards a day, unlimited character reviews",
+        "engine": "Full FSRS spaced repetition and 5 study modes",
+        "imports": "Import up to {{count, number}} cards a month (CSV, Excel and marketplace)",
+        "weak": "1 Weak Cards session a week (up to {{count, number}} cards)",
+        "stats": "Stats, heatmap, streaks and XP",
+        "themes": "Dark & light themes"
       },
       "cta": "Start Free"
     },
     "pro": {
       "name": "Pro",
-      "badge": "Most Popular",
-      "description": "For learners who study every day and want no limits.",
+      "badge": "Recommended",
+      "description": "For learners who want to go faster, especially with characters.",
       "features": {
-        "0": "Unlimited CSV, Excel & marketplace imports",
-        "1": "Unlimited Character Practice",
-        "2": "Weak Cards sessions for every deck",
-        "3": "Extra themes",
-        "4": "All avatars & photo upload",
-        "5": "Custom deck covers"
+        "characters": "Learn as many new characters as you want",
+        "weak": "Unlimited Weak Cards sessions: drill your hardest cards any time",
+        "imports": "Unlimited CSV, Excel and marketplace imports",
+        "audio": "Natural voice audio",
+        "look": "Extra themes, all avatars, photo upload and deck covers"
       },
       "cta": "Upgrade to Pro"
     },
     "lifetime": {
       "name": "Lifetime",
-      "badge": "Early Supporter",
-      "description": "Pay once, own Pro forever. Limited to Revu’s early days.",
+      "badge": "Launch Offer",
+      "description": "Pay once and keep Pro.",
       "features": {
-        "0": "Everything in Pro, forever",
-        "1": "All future Pro features included",
-        "2": "Locked-in early supporter pricing",
-        "3": "Priority feature requests",
-        "4": "Support an independent app you like"
+        "everything": "Everything in Pro",
+        "oneTime": "One payment, no subscription",
+        "launchPrice": "Launch price: we may raise it later",
+        "support": "Support an independent app"
       },
-      "cta": "Become a Founding Member"
+      "cta": "Get Lifetime"
     }
   },
   "billing": {
@@ -360,12 +363,12 @@
   },
   "paywall": {
     "badge": "PRO FEATURE",
-    "title": "Unlock Unlimited Character Practice",
-    "description": "Free plans include 1 Character Practice session per day with up to 5 characters per batch. Upgrade to Pro for unlimited daily sessions and custom batch sizes!",
+    "title": "Get more with Pro",
+    "description": "Remove the limits on new characters and imports, and drill your hardest cards any time.",
     "defaultFeatures": {
-      "0": "Unlimited daily Character Practice sessions",
-      "1": "Custom batch sizes (up to 30+ characters per batch)",
-      "2": "Full mastery tracking & analytics"
+      "0": "Unlimited new characters",
+      "1": "Unlimited Weak Cards sessions",
+      "2": "Unlimited imports"
     },
     "upgrade": "Upgrade to Pro",
     "later": "Maybe Later"
@@ -556,18 +559,17 @@
       "quiz": "Quiz: multiple choice"
     },
     "weakPaywall": {
-      "title": "Weak Cards is a Pro feature",
-      "description": "Drill the cards you keep getting wrong, any time — not just when they’re due.",
+      "title": "You’ve used this week’s free Weak Cards session",
+      "description": "Your next free session opens 7 days after the last one. With Pro, drill the cards you keep getting wrong any time.",
       "features": {
-        "0": "Weak Cards sessions for every deck",
-        "1": "Unlimited Character Practice",
+        "0": "Unlimited Weak Cards sessions",
+        "1": "Unlimited new characters",
         "2": "Unlimited imports"
       }
     },
     "dailyLimit": {
       "title": "Daily Limit Reached",
-      "description_one": "You’ve used your {{count}} free Character Practice session for today. Upgrade to Pro for unlimited daily sessions and custom batch sizes!",
-      "description_other": "You’ve used your {{count}} free Character Practice sessions for today. Upgrade to Pro for unlimited daily sessions and custom batch sizes!"
+      "description": "You’ve finished today’s free session of new characters. You can still review for free. Pro removes the daily limit."
     },
     "edit": {
       "updated": "Deck updated successfully.",
@@ -585,6 +587,7 @@
     "delete": {
       "invalid": "Deck data is missing or invalid",
       "deleted": "Deck deleted",
+      "hidden": "Removed from your profile",
       "removed": "“{{name}}” was removed",
       "fallbackName": "Deck",
       "failed": "Delete failed",
@@ -619,6 +622,9 @@
     "deleteThis": "Delete this deck?",
     "deleteDescription": "This deck and all its cards will be permanently removed. This cannot be undone.",
     "deleteDeck": "Delete deck",
+    "removeTitle": "Remove “{{name}}” from your profile?",
+    "removeDescription": "It stays on the marketplace, and learners keep their cards and progress. To get it back, open it from the marketplace.",
+    "removeDeck": "Remove from profile",
     "newDeck": "New deck",
     "newDeckHint": "Create an empty deck",
     "fromDeck": "Create from deck",
@@ -653,7 +659,7 @@
       "learned_other": "You learned <b>{{count}}</b> words today.",
       "learnMore": "Learn More",
       "limitTitle": "Daily Limit Reached",
-      "limitDescription": "You've used your free Character Practice session for today. Upgrade to Pro for unlimited sessions and larger practice batches."
+      "limitDescription": "You’ve finished today’s free session of new characters. You can still review for free. Pro removes the daily limit."
     },
     "loadingCards": "Loading cards…",
     "loadingDeck": "Loading cards for \"{{name}}\"…",

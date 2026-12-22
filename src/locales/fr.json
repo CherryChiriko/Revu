@@ -270,9 +270,14 @@
       "subtitle": "Votre offre est synchronisée entre le Web et Android.",
       "monthly": "Mensuel",
       "annual": "Annuel",
+      "save": "−{{percent}}",
       "oneTime": "/ paiement unique",
       "perYear": "/ an",
       "perMonth": "/ mois",
+      "equivalent": "Soit {{price}} par mois",
+      "priceUnavailable": "Prix indisponible",
+      "renewal": "Pro est renouvelé automatiquement à ce prix jusqu’à résiliation. Résiliez à tout moment dans les paramètres ; vous gardez Pro jusqu’à la fin de la période payée. L’offre À vie est un paiement unique.",
+      "renewalPlay": "Pro est renouvelé automatiquement à ce prix jusqu’à résiliation. Résiliez à tout moment dans Google Play > Abonnements ; vous gardez Pro jusqu’à la fin de la période payée. L’offre À vie est un paiement unique.",
       "redirecting": "Redirection…",
       "restore": "Restaurer les achats",
       "checkoutError": "Impossible de finaliser le paiement. Veuillez réessayer."
@@ -280,45 +285,43 @@
     "free": {
       "name": "Gratuit",
       "badge": "Pour commencer",
-      "description": "Tout ce qu’il faut pour vraiment apprendre — gratuit pour toujours.",
+      "description": "Tout ce qu’il faut pour étudier chaque jour.",
       "features": {
-        "0": "Création manuelle de paquets illimitée",
-        "1": "Moteur complet de répétition espacée",
-        "2": "Sessions d’apprentissage et de révision",
-        "3": "Séries et suivi de progression de base",
-        "4": "Import jusqu’à 200 cartes par mois",
-        "5": "1 session d’entraînement aux caractères par jour",
-        "6": "Paquets gratuits de la boutique",
-        "7": "Thèmes sombre et clair"
+        "decks": "Création de paquets et de cartes illimitée",
+        "standard": "Apprentissage et révisions illimités des cartes standard",
+        "characters": "Jusqu’à {{count, number}} nouvelles cartes de caractères par jour, révisions illimitées",
+        "engine": "Répétition espacée FSRS complète et 5 modes d’étude",
+        "imports": "Import jusqu’à {{count, number}} cartes par mois (CSV, Excel et boutique)",
+        "weak": "1 session de cartes difficiles par semaine (jusqu’à {{count, number}} cartes)",
+        "stats": "Statistiques, carte d’activité, séries et XP",
+        "themes": "Thèmes sombre et clair"
       },
       "cta": "Commencer gratuitement"
     },
     "pro": {
       "name": "Pro",
-      "badge": "Le plus populaire",
-      "description": "Pour celles et ceux qui étudient chaque jour et ne veulent aucune limite.",
+      "badge": "Recommandé",
+      "description": "Pour avancer plus vite, surtout avec les caractères.",
       "features": {
-        "0": "Imports CSV, Excel et boutique illimités",
-        "1": "Entraînement aux caractères illimité",
-        "2": "Sessions de cartes difficiles pour chaque paquet",
-        "3": "Thèmes supplémentaires",
-        "4": "Tous les avatars et import de photos",
-        "5": "Couvertures de paquets personnalisées"
+        "characters": "Autant de nouveaux caractères que vous voulez",
+        "weak": "Sessions de cartes difficiles illimitées, à tout moment",
+        "imports": "Imports CSV, Excel et boutique illimités",
+        "audio": "Audio à voix naturelle",
+        "look": "Thèmes supplémentaires, tous les avatars, import de photos et couvertures de paquets"
       },
       "cta": "Passer à Pro"
     },
     "lifetime": {
       "name": "À vie",
-      "badge": "Soutien de la première heure",
-      "description": "Payez une fois, profitez de Pro pour toujours. Réservé aux débuts de Revu.",
+      "badge": "Offre de lancement",
+      "description": "Payez une fois et gardez Pro.",
       "features": {
-        "0": "Tout Pro, pour toujours",
-        "1": "Toutes les futures fonctionnalités Pro incluses",
-        "2": "Tarif de lancement garanti",
-        "3": "Demandes de fonctionnalités prioritaires",
-        "4": "Soutenez une application indépendante que vous aimez"
+        "everything": "Tout ce que contient Pro",
+        "oneTime": "Un seul paiement, sans abonnement",
+        "launchPrice": "Tarif de lancement : il pourra augmenter plus tard",
+        "support": "Soutenez une application indépendante"
       },
-      "cta": "Devenir membre fondateur"
+      "cta": "Choisir l’offre À vie"
     }
   },
   "billing": {
@@ -360,12 +363,12 @@
   },
   "paywall": {
     "badge": "FONCTIONNALITÉ PRO",
-    "title": "Entraînement aux caractères illimité",
-    "description": "Les offres gratuites incluent 1 session d’entraînement aux caractères par jour, avec jusqu’à 5 caractères par lot. Passez à Pro pour des sessions quotidiennes illimitées et des lots personnalisés !",
+    "title": "Allez plus loin avec Pro",
+    "description": "Apprenez de nouveaux caractères et importez sans limite, et retravaillez vos cartes difficiles à tout moment.",
     "defaultFeatures": {
-      "0": "Sessions d’entraînement aux caractères illimitées",
-      "1": "Taille de lot personnalisée (jusqu’à 30 caractères ou plus)",
-      "2": "Suivi complet de la maîtrise et statistiques"
+      "0": "Nouveaux caractères illimités",
+      "1": "Sessions de cartes difficiles illimitées",
+      "2": "Imports illimités"
     },
     "upgrade": "Passer à Pro",
     "later": "Plus tard"
@@ -556,18 +559,17 @@
       "quiz": "Quiz : choix multiple"
     },
     "weakPaywall": {
-      "title": "Les cartes difficiles sont une fonctionnalité Pro",
-      "description": "Retravaillez les cartes sur lesquelles vous butez, à tout moment, pas seulement quand elles sont à réviser.",
+      "title": "Vous avez utilisé votre session gratuite de cartes difficiles",
+      "description": "La prochaine session gratuite sera disponible 7 jours après la dernière. Avec Pro, retravaillez vos cartes difficiles à tout moment.",
       "features": {
-        "0": "Sessions de cartes difficiles pour chaque paquet",
-        "1": "Entraînement aux caractères illimité",
+        "0": "Sessions de cartes difficiles illimitées",
+        "1": "Nouveaux caractères illimités",
         "2": "Imports illimités"
       }
     },
     "dailyLimit": {
       "title": "Limite quotidienne atteinte",
-      "description_one": "Vous avez utilisé votre session gratuite d’entraînement aux caractères du jour. Passez à Pro pour des sessions quotidiennes illimitées et des lots personnalisés !",
-      "description_other": "Vous avez utilisé vos {{count}} sessions gratuites d’entraînement aux caractères du jour. Passez à Pro pour des sessions quotidiennes illimitées et des lots personnalisés !"
+      "description": "Vous avez terminé la session gratuite de nouveaux caractères du jour. Les révisions restent gratuites. Pro supprime la limite quotidienne."
     },
     "edit": {
       "updated": "Paquet mis à jour.",
@@ -585,6 +587,7 @@
     "delete": {
       "invalid": "Données du paquet manquantes ou invalides",
       "deleted": "Paquet supprimé",
+      "hidden": "Retiré de votre profil",
       "removed": "« {{name}} » a été supprimé",
       "fallbackName": "Paquet",
       "failed": "Échec de la suppression",
@@ -619,6 +622,9 @@
     "deleteThis": "Supprimer ce paquet ?",
     "deleteDescription": "Ce paquet et toutes ses cartes seront définitivement supprimés. Cette action est irréversible.",
     "deleteDeck": "Supprimer le paquet",
+    "removeTitle": "Retirer « {{name}} » de votre profil ?",
+    "removeDescription": "Il reste dans la boutique, et les apprenants gardent leurs cartes et leur progression. Pour le retrouver, ouvrez-le depuis la boutique.",
+    "removeDeck": "Retirer du profil",
     "newDeck": "Nouveau paquet",
     "newDeckHint": "Créer un paquet vide",
     "fromDeck": "À partir d’un paquet",
@@ -653,7 +659,7 @@
       "learned_other": "Vous avez appris <b>{{count}}</b> mots aujourd'hui.",
       "learnMore": "Apprendre plus",
       "limitTitle": "Limite quotidienne atteinte",
-      "limitDescription": "Vous avez utilisé votre session gratuite d'entraînement aux caractères pour aujourd'hui. Passez à Pro pour des sessions illimitées et des lots plus grands."
+      "limitDescription": "Vous avez terminé la session gratuite de nouveaux caractères du jour. Les révisions restent gratuites. Pro supprime la limite quotidienne."
     },
     "loadingCards": "Chargement des cartes…",
     "loadingDeck": "Chargement des cartes de « {{name}} »…",

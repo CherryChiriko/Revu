@@ -14,18 +14,20 @@ export default function SessionComplete({
   activeTheme,
   isLoading = false,
   isCharacterLearn = false,
+  isWeak = false,
 }) {
   const [showPaywall, setShowPaywall] = useState(false);
   const { t } = useTranslation();
 
   // Destructure canStartPractice directly from the hook
-  const { canStartPractice } = useCharacterPracticeAccess();
+  const { canStartPractice, isPro } = useCharacterPracticeAccess();
 
   const handleLearnMoreClick = () => {
     if (isLoading) return;
 
     // Block only if it's Character Learn mode AND the user cannot start another practice
-    if (isCharacterLearn && !canStartPractice) {
+    // or if this was the week's free Weak Cards session
+    if ((isCharacterLearn && !canStartPractice) || (isWeak && !isPro)) {
       setShowPaywall(true);
       return;
     }
@@ -125,8 +127,10 @@ export default function SessionComplete({
         isOpen={showPaywall}
         onClose={() => setShowPaywall(false)}
         activeTheme={activeTheme}
-        title={t("study.complete.limitTitle")}
-        description={t("study.complete.limitDescription")}
+        title={t(isWeak ? "decks.weakPaywall.title" : "study.complete.limitTitle")}
+        description={t(
+          isWeak ? "decks.weakPaywall.description" : "study.complete.limitDescription",
+        )}
       />
     </>
   );

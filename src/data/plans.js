@@ -1,6 +1,13 @@
-// Display copy (name, badge, description, features, CTA) lives in src/locales/*.json under plans.<id>.
+import { TIER_LIMITS } from "../utils/tierLimits";
+
+// The one place for prices and plan contents: revu-website imports this file and the plans.* copy.
+// Prices must match the Stripe prices (STRIPE_PRICE_*) and the Google Play products.
+// Display copy (name, badge, description, features.<key>, CTA) lives in src/locales/*.json under plans.<id>.
 // Prices are numbers in `currency`, formatted per locale with lib/format.formatPrice.
 export const PLAN_CURRENCY = "USD";
+
+// Imported cards a month on Free. Also enforced by import_deck() in sql/shared_decks_migration.sql.
+export const FREE_IMPORT_LIMIT = 200;
 
 export const plans = [
   {
@@ -8,29 +15,55 @@ export const plans = [
     priceMonthly: 0,
     priceAnnual: 0,
     period: "month",
-    importLimit: 200,
+    importLimit: FREE_IMPORT_LIMIT,
+    features: [
+      { key: "decks" },
+      { key: "standard" },
+      { key: "characters", count: TIER_LIMITS.FREE.MAX_CHARACTER_PRACTICE_CARDS },
+      { key: "engine" },
+      { key: "imports", count: FREE_IMPORT_LIMIT },
+      { key: "weak", count: TIER_LIMITS.FREE.MAX_WEAK_CARDS },
+      { key: "stats" },
+      { key: "themes" },
+    ],
     ctaVariant: "secondary",
     highlighted: false,
   },
   {
     id: "pro",
-    priceMonthly: 4.99,
-    priceAnnual: 39.99,
+    priceMonthly: 5.99,
+    priceAnnual: 44.99,
     period: "month",
     importLimit: Infinity,
+    features: [
+      { key: "characters" },
+      { key: "weak" },
+      { key: "imports" },
+      { key: "audio" },
+      { key: "look" },
+    ],
     ctaVariant: "accent",
     highlighted: true,
   },
   {
     id: "lifetime",
-    priceMonthly: 89,
-    priceAnnual: 89,
+    priceMonthly: 119,
+    priceAnnual: 119,
     period: "one-time",
     importLimit: Infinity,
+    features: [
+      { key: "everything" },
+      { key: "oneTime" },
+      { key: "launchPrice" },
+      { key: "support" },
+    ],
     ctaVariant: "primary",
     highlighted: false,
   },
 ];
+
+const pro = plans.find((plan) => plan.id === "pro");
+export const ANNUAL_SAVINGS = 1 - pro.priceAnnual / (pro.priceMonthly * 12);
 
 // Mirrors the Postgres enums in sql/plan_enums_migration.sql.
 // PLAN = what the user has access to right now. Only webhooks change it.

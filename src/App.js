@@ -1,6 +1,12 @@
 import React, { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import {
+  Navigate,
+  Routes,
+  Route,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import { selectActiveTheme, setTheme } from "./slices/themeSlice";
 import {
   clearUser,
@@ -54,6 +60,14 @@ import { useBackButton } from "./hooks/useBackButton";
 import { useTranslation } from "react-i18next";
 import { systemLanguage } from "./i18n";
 
+// /signup?plan=pro&cycle=annual — the website's plan buttons. Paid plans open the plans list.
+const SignupRedirect = () => {
+  const { search } = useLocation();
+  const plan = new URLSearchParams(search).get("plan");
+  const isPaid = plan === "pro" || plan === "lifetime";
+  return <Navigate to={isPaid ? `/settings${search}` : "/"} replace />;
+};
+
 // ─── Stable route tree ────────────────────────────────────────────────────────
 const AppRoutes = ({
   profile,
@@ -75,6 +89,7 @@ const AppRoutes = ({
       element={<DeckDetails activeTheme={activeTheme} />}
     />
     <Route path="/import/deck/:deckId" element={<ImportPublicDeck />} />
+    <Route path="/signup" element={<SignupRedirect />} />
     <Route path="/study" element={<StudySession />} />
     <Route path="/activity" element={<ActivityPage />} />
     <Route path="/settings" element={<SettingsView />}>
@@ -136,17 +151,18 @@ function App() {
   const error = useSelector(selectDeckError);
   const previousUserIdRef = useRef(null);
 
-  // Import links from the website (/import/deck/:id) must survive sign-in. Email login keeps
+  // Links from the website (/import/deck/:id, /signup?plan=…) must survive sign-in. Email login keeps
   // the URL, but Google sign-in returns to the site root, so remember the link and resume it.
-  const PENDING_IMPORT = "revu.pendingImport";
+  const PENDING_LINK = "revu.pendingImport";
   useEffect(() => {
     if (authLoading) return;
-    if (!session && location.pathname.startsWith("/import/deck/")) {
-      sessionStorage.setItem(PENDING_IMPORT, location.pathname);
+    const here = location.pathname + location.search;
+    if (!session && /^\/(import\/deck\/|signup$)/.test(location.pathname)) {
+      sessionStorage.setItem(PENDING_LINK, here);
     } else if (session) {
-      const pending = sessionStorage.getItem(PENDING_IMPORT);
-      sessionStorage.removeItem(PENDING_IMPORT);
-      if (pending && location.pathname !== pending) navigate(pending, { replace: true });
+      const pending = sessionStorage.getItem(PENDING_LINK);
+      sessionStorage.removeItem(PENDING_LINK);
+      if (pending && here !== pending) navigate(pending, { replace: true });
     }
   }, [session, authLoading]); // eslint-disable-line react-hooks/exhaustive-deps
 
