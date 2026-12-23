@@ -1,5 +1,6 @@
 {
   "0": "activitySlice.js",
+  "1": "settingsSlice.js",
   "2": "deckSlice.js",
   "3": "dependencies",
   "4": "constants.js",
@@ -17,7 +18,6 @@
   "16": "xp.js",
   "17": "importSchemas.js",
   "18": "seed.js",
-  "19": "activitySlice.js",
   "20": "Achievements.jsx",
   "21": "MissedMode.jsx",
   "22": "Onbo.jsx",

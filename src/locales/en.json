@@ -907,11 +907,13 @@
     },
     "step0": {
       "title": "Import mode",
-      "body": "Choose whether to create a new deck or add cards to an existing one.",
+      "body": "Create a new deck, add cards to an existing one, or pick a premade deck.",
       "new": "New deck",
       "newDesc": "Create a new deck and populate it from your file.",
       "existing": "Add to existing deck",
       "existingDesc": "The cards you import will be added to an existing deck without modifying what you already have.",
+      "premade": "Premade deck",
+      "premadeDesc": "Browse ready-made decks and add one to your library. No file needed.",
       "appendInfo_one": "Cards will be appended to <b>{{name}}</b> (Mode {{mode}} · {{count}} card currently). New cards will use the same card format as this deck.",
       "appendInfo_other": "Cards will be appended to <b>{{name}}</b> (Mode {{mode}} · {{count}} cards currently). New cards will use the same card format as this deck."
     },
@@ -977,6 +979,27 @@
       "fromDeck": "Create from deck",
       "newDesc": "Create an empty deck and add cards later.",
       "fromDeckDesc": "Select a deck and configure your copy options."
+    },
+    "browse": {
+      "title": "Premade decks",
+      "description": "Pick a ready-made deck and add it to your library.",
+      "search": "Search by name or language…",
+      "filterLabel": "Filter by language",
+      "official": "Official",
+      "community": "Community",
+      "empty": "No decks match your search.",
+      "none": "Decks are coming soon.",
+      "error": "We couldn’t load the decks.",
+      "retry": "Try again",
+      "loading": "Loading decks…",
+      "cardCount_one": "{{count, number}} card",
+      "cardCount_other": "{{count, number}} cards",
+      "remaining_one": "Free plan: you can add {{count, number}} more card this month.",
+      "remaining_other": "Free plan: you can add {{count, number}} more cards this month.",
+      "needsPro": "More than {{count, number}} cards: needs Pro.",
+      "add": "Add to my decks",
+      "addMore": "Add more cards",
+      "open": "Open"
     },
     "publicDeck": {
       "importing": "Adding the deck to your library…",

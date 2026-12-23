@@ -4,11 +4,14 @@ import {
   faSquarePlus,
   faLayerGroup,
   faArrowRight,
+  faStore,
 } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation, Trans } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 const Step0 = ({ activeTheme, logic, onSelectNew, onSelectExisting }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const MODES = [
     {
       id: "new",
@@ -21,6 +24,13 @@ const Step0 = ({ activeTheme, logic, onSelectNew, onSelectExisting }) => {
       icon: faLayerGroup,
       title: t("import.step0.existing"),
       description: t("import.step0.existingDesc"),
+    },
+    {
+      id: "premade",
+      icon: faStore,
+      title: t("import.step0.premade"),
+      description: t("import.step0.premadeDesc"),
+      onClick: () => navigate("/decks/browse"), // no file to upload, so it leaves the wizard
     },
   ];
 
@@ -42,14 +52,14 @@ const Step0 = ({ activeTheme, logic, onSelectNew, onSelectExisting }) => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {MODES.map((mode) => {
           const isSelected = logic.importMode === mode.id;
           return (
             <button
               key={mode.id}
               type="button"
-              onClick={() => logic.setImportMode(mode.id)}
+              onClick={mode.onClick ?? (() => logic.setImportMode(mode.id))}
               className={`text-left flex flex-col gap-3 rounded-xl border p-5 transition-all duration-200 outline-none min-h-[120px] active:scale-[0.98]
                 ${
                   isSelected

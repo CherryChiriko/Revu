@@ -38,6 +38,7 @@ import Dashboard from "./components/Dashboard/Dashboard";
 import DeckListView from "./components/Decks/views/DeckListView";
 import DeckDetails from "./components/DeckDetails/views/DeckDetails";
 import ImportView from "./components/Import/views/ImportView";
+import BrowseDecksView from "./components/Import/views/BrowseDecksView";
 import ImportPublicDeck from "./components/Import/views/ImportPublicDeck";
 import StudySession from "./components/Study/views/StudySession";
 import { SettingsPage } from "./components/Settings/SettingsPage";
@@ -84,6 +85,7 @@ const AppRoutes = ({
       path="/decks/import"
       element={<ImportView activeTheme={activeTheme} />}
     />
+    <Route path="/decks/browse" element={<BrowseDecksView />} />
     <Route
       path="/decks/:deckId"
       element={<DeckDetails activeTheme={activeTheme} />}

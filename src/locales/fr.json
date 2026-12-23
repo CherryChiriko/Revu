@@ -156,7 +156,7 @@
     "onboarding": {
       "s0": {
         "title": "Bienvenue sur Revu",
-        "body": "Revu est une application de cartes mémoire qui s'appuie sur une méthode scientifique pour renforcer votre mémoire.\n\nAu lieu de bachoter, vous révisez chaque carte juste avant de l'oublier : vos sessions sont rapides et très efficaces."
+        "body": "Revu est une application de cartes mémoire qui s'appuie sur une méthode scientifique pour renforcer votre mémoire.\n\nAu lieu d'etudier tout d'un coup, vous révisez chaque carte juste avant de l'oublier : vos sessions sont rapides et très efficaces."
       },
       "s1": {
         "title": "Cartes standard",
@@ -172,7 +172,7 @@
       },
       "s4": {
         "title": "Étapes des cartes",
-        "body": "À mesure que votre mémoire progresse, les cartes passent par trois paliers : Familière, Solide et Maîtrisée.\n\nVotre tableau de bord répartit les cartes en files :\n• Les cartes « Nouvelles » attendent d'être introduites en mode Apprendre.\n• Les cartes « À réviser » ont atteint leur intervalle et sont prêtes à être testées.\n• Les cartes « En attente » n'ont pas encore besoin de vous."
+        "body": "À mesure que votre mémoire progresse, les cartes passent par trois paliers : Familière, Solide et Maîtrisée.\n\nVotre tableau de board répartit les cartes en dossiers :\n• Les cartes « Nouvelles » attendent d'être introduites en mode Apprendre.\n• Les cartes « À réviser » ont atteint leur date d'échéance et sont prêtes à être testées.\n• Les cartes « En attente » n'ont pas encore besoin de vous."
       },
       "s5": {
         "title": "Séries",
@@ -907,11 +907,13 @@
     },
     "step0": {
       "title": "Mode d'import",
-      "body": "Créez un nouveau paquet ou ajoutez des cartes à un paquet existant.",
+      "body": "Créez un nouveau paquet, ajoutez des cartes à un paquet existant ou choisissez un paquet prêt à l’emploi.",
       "new": "Nouveau paquet",
       "newDesc": "Créez un nouveau paquet et remplissez-le avec votre fichier.",
       "existing": "Ajouter à un paquet existant",
       "existingDesc": "Les cartes importées seront ajoutées à un paquet existant sans modifier son contenu actuel.",
+      "premade": "Paquet prêt à l’emploi",
+      "premadeDesc": "Parcourez les paquets existants et ajoutez-en un à votre bibliothèque. Aucun fichier requis.",
       "appendInfo_one": "Les cartes seront ajoutées à <b>{{name}}</b> (mode {{mode}} · {{count}} carte actuellement). Elles utiliseront le même format que ce paquet.",
       "appendInfo_other": "Les cartes seront ajoutées à <b>{{name}}</b> (mode {{mode}} · {{count}} cartes actuellement). Elles utiliseront le même format que ce paquet."
     },
@@ -977,6 +979,27 @@
       "fromDeck": "Créer à partir d'un paquet",
       "newDesc": "Créez un paquet vide et ajoutez des cartes plus tard.",
       "fromDeckDesc": "Choisissez un paquet et réglez les options de copie."
+    },
+    "browse": {
+      "title": "Paquets prêts à l’emploi",
+      "description": "Choisissez un paquet et ajoutez-le à votre bibliothèque.",
+      "search": "Rechercher par nom ou par langue…",
+      "filterLabel": "Filtrer par langue",
+      "official": "Officiel",
+      "community": "Communauté",
+      "empty": "Aucun paquet ne correspond à votre recherche.",
+      "none": "Les paquets arrivent bientôt.",
+      "error": "Impossible de charger les paquets.",
+      "retry": "Réessayer",
+      "loading": "Chargement des paquets…",
+      "cardCount_one": "{{count, number}} carte",
+      "cardCount_other": "{{count, number}} cartes",
+      "remaining_one": "Offre gratuite : vous pouvez encore ajouter {{count, number}} carte ce mois-ci.",
+      "remaining_other": "Offre gratuite : vous pouvez encore ajouter {{count, number}} cartes ce mois-ci.",
+      "needsPro": "Plus de {{count, number}} cartes : nécessite Pro.",
+      "add": "Ajouter à mes paquets",
+      "addMore": "Ajouter des cartes",
+      "open": "Ouvrir"
     },
     "publicDeck": {
       "importing": "Ajout du paquet à votre bibliothèque…",

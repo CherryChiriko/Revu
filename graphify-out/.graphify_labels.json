@@ -18,6 +18,7 @@
   "16": "xp.js",
   "17": "importSchemas.js",
   "18": "seed.js",
+  "19": "activitySlice.js",
   "20": "Achievements.jsx",
   "21": "MissedMode.jsx",
   "22": "Onbo.jsx",
@@ -37,5 +38,8 @@
   "36": "index.ts",
   "37": "README.md",
   "38": "index.js",
-  "39": "selectActiveTheme"
+  "39": "selectActiveTheme",
+  "40": "store.js",
+  "41": "format.js",
+  "42": "progressSlice.js"
 }

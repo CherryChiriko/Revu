@@ -359,9 +359,17 @@ export default function DeckListView() {
                 </div>
               </>
             ) : (
-              <p className={`${activeTheme.text.secondary} text-sm`}>
-                {t("decks.list.getStarted")}
-              </p>
+              <>
+                <p className={`${activeTheme.text.secondary} text-sm`}>
+                  {t("decks.list.getStarted")}
+                </p>
+                <button
+                  onClick={() => navigate("/decks/browse")}
+                  className={`mt-4 px-5 py-2.5 rounded-xl font-semibold text-sm ${activeTheme.button.accent2}`}
+                >
+                  {t("import.browse.title")}
+                </button>
+              </>
             )}
           </div>
         )}
