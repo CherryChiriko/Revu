@@ -412,6 +412,7 @@
     "google": "Continuer avec Google",
     "demo": "Essayer la démo",
     "or": "OU",
+    "usernameOrEmail": "Nom d’utilisateur ou e-mail",
     "usernamePlaceholder": "Saisissez votre nom d’utilisateur",
     "emailPlaceholder": "Saisissez votre adresse e-mail",
     "password": "Mot de passe",

@@ -202,94 +202,111 @@ export default function useAuth() {
     };
   }, [dispatch]);
 
-  const signup = useCallback(async (username, email, password) => {
-    setAuthLoading(true);
-    setError(null);
-    setSuccessMessage(null);
-    try {
-      if (!username || !email || !password)
-        throw new Error(t("auth.errors.allFields"));
-      if (password.length < 6)
-        throw new Error(t("auth.errors.passwordShort", { count: 6 }));
+  const signup = useCallback(
+    async (username, email, password) => {
+      setAuthLoading(true);
+      setError(null);
+      setSuccessMessage(null);
+      try {
+        if (!username || !email || !password)
+          throw new Error(t("auth.errors.allFields"));
+        if (password.length < 6)
+          throw new Error(t("auth.errors.passwordShort", { count: 6 }));
 
-      const { data: existingUser } = await supabase
-        .from("profiles")
-        .select("id")
-        .eq("username", username)
-        .single();
-      if (existingUser) throw new Error(t("auth.errors.usernameExists"));
+        const { data: existingUser } = await supabase
+          .from("profiles")
+          .select("id")
+          .eq("username", username)
+          .single();
+        if (existingUser) throw new Error(t("auth.errors.usernameExists"));
 
-      const { data: authData, error: signUpError } = await supabase.auth.signUp(
-        {
-          email,
-          password,
-          options: { data: { username } },
-        },
-      );
-      if (signUpError) throw signUpError;
-      if (!authData.user) throw new Error(t("auth.errors.createFailed"));
+        const { data: authData, error: signUpError } =
+          await supabase.auth.signUp({
+            email,
+            password,
+            options: { data: { username } },
+          });
+        if (signUpError) throw signUpError;
+        if (!authData.user) throw new Error(t("auth.errors.createFailed"));
 
-      const { error: profileError } = await supabase.from("profiles").insert([
-        {
-          id: authData.user.id,
-          username,
-          email,
-          global_streak: 0,
-          global_max_streak: 0,
-        },
-      ]);
-      if (profileError) throw profileError;
+        const { error: profileError } = await supabase.from("profiles").insert([
+          {
+            id: authData.user.id,
+            username,
+            email,
+            global_streak: 0,
+            global_max_streak: 0,
+          },
+        ]);
+        if (profileError) throw profileError;
 
-      setSuccessMessage(t("auth.accountCreated"));
+        setSuccessMessage(t("auth.accountCreated"));
 
-      const { data: loginData, error: loginError } =
-        await supabase.auth.signInWithPassword({ email, password });
-      if (loginError) throw loginError;
-      if (!loginData.session) throw new Error(t("auth.errors.loginAfterSignup"));
+        const { data: loginData, error: loginError } =
+          await supabase.auth.signInWithPassword({ email, password });
+        if (loginError) throw loginError;
+        if (!loginData.session)
+          throw new Error(t("auth.errors.loginAfterSignup"));
 
-      return true;
-    } catch (err) {
-      setError(err.message || t("auth.errors.signupFailed"));
-      return false;
-    } finally {
-      setAuthLoading(false);
-    }
-  }, [t]);
+        return true;
+      } catch (err) {
+        setError(err.message || t("auth.errors.signupFailed"));
+        return false;
+      } finally {
+        setAuthLoading(false);
+      }
+    },
+    [t],
+  );
 
-  const login = useCallback(async (username, password) => {
-    setAuthLoading(true);
-    setError(null);
-    setSuccessMessage(null);
-    try {
-      if (!username || !password)
-        throw new Error(t("auth.errors.credentialsRequired"));
+  const login = useCallback(
+    async (identifier, password) => {
+      setAuthLoading(true);
+      setError(null);
+      setSuccessMessage(null);
+      try {
+        const trimmedIdentifier = identifier?.trim();
+        if (!trimmedIdentifier || !password)
+          throw new Error(t("auth.errors.credentialsRequired"));
 
-      const { data: profile, error: profileError } = await supabase
-        .from("profiles")
-        .select("email")
-        .eq("username", username)
-        .single();
-      if (profileError || !profile)
-        throw new Error(t("auth.errors.invalidCredentials"));
+        let emailToUse = trimmedIdentifier;
 
-      const { data: authData, error: signInError } =
-        await supabase.auth.signInWithPassword({
-          email: profile.email,
-          password,
-        });
-      if (signInError) throw signInError;
-      if (!authData.session)
-        throw new Error(t("auth.errors.loginCheck"));
+        if (trimmedIdentifier.includes("@")) {
+          // User entered an email — skip the profiles lookup and normalize casing
+          emailToUse = trimmedIdentifier.toLowerCase();
+        } else {
+          // User entered a username — resolve it to an email from profiles
+          const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("email")
+            .eq("username", trimmedIdentifier)
+            .maybeSingle();
 
-      setSuccessMessage(t("auth.loginSuccess"));
-      return true;
-    } catch (err) {
-      setError(err.message || t("auth.errors.loginFailed"));
-      return false;
-    } finally {
-      setAuthLoading(false);
-    }
-  }, [t]);
+          if (profileError || !profile?.email)
+            throw new Error(t("auth.errors.invalidCredentials"));
+
+          emailToUse = profile.email;
+        }
+
+        const { data: authData, error: signInError } =
+          await supabase.auth.signInWithPassword({
+            email: emailToUse,
+            password,
+          });
+        if (signInError) throw signInError;
+        if (!authData.session) throw new Error(t("auth.errors.loginCheck"));
+
+        setSuccessMessage(t("auth.loginSuccess"));
+        return true;
+      } catch (err) {
+        setError(err.message || t("auth.errors.loginFailed"));
+        return false;
+      } finally {
+        setAuthLoading(false);
+      }
+    },
+    [t],
+  );
 
   const loginWithGoogle = useCallback(async () => {
     setAuthLoading(true);
@@ -360,28 +377,31 @@ export default function useAuth() {
     return true;
   }, [dispatch]);
 
-  const resetPassword = useCallback(async (email) => {
-    setAuthLoading(true);
-    setError(null);
-    setSuccessMessage(null);
-    try {
-      if (!email) throw new Error(t("auth.errors.emailRequired"));
-      const { error: resetError } = await supabase.auth.resetPasswordForEmail(
-        email,
-        {
-          redirectTo: `${window.location.origin}/reset-password`,
-        },
-      );
-      if (resetError) throw resetError;
-      setSuccessMessage(t("auth.resetSent"));
-      return true;
-    } catch (err) {
-      setError(err.message || t("auth.errors.resetFailed"));
-      return false;
-    } finally {
-      setAuthLoading(false);
-    }
-  }, [t]);
+  const resetPassword = useCallback(
+    async (email) => {
+      setAuthLoading(true);
+      setError(null);
+      setSuccessMessage(null);
+      try {
+        if (!email) throw new Error(t("auth.errors.emailRequired"));
+        const { error: resetError } = await supabase.auth.resetPasswordForEmail(
+          email,
+          {
+            redirectTo: `${window.location.origin}/reset-password`,
+          },
+        );
+        if (resetError) throw resetError;
+        setSuccessMessage(t("auth.resetSent"));
+        return true;
+      } catch (err) {
+        setError(err.message || t("auth.errors.resetFailed"));
+        return false;
+      } finally {
+        setAuthLoading(false);
+      }
+    },
+    [t],
+  );
 
   const logout = useCallback(async () => {
     const wasDemo = isDemoSession(session);
