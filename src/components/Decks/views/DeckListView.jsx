@@ -26,6 +26,7 @@ import DeckPageTutorial from "../../Tutorial/components/DeckPageTutorial";
 
 import { selectUserProfile, completeTutorial } from "../../../slices/userSlice";
 import { useTranslation } from "react-i18next";
+import Pagination from "../../General/Pagination";
 
 export default function DeckListView() {
   const activeTheme = useSelector(selectActiveTheme);
@@ -323,27 +324,13 @@ export default function DeckListView() {
               onOpenPlans={() => setShowPlansModal(true)}
             />
 
-            {totalPages > 1 && (
-              <div className="flex justify-center items-center gap-2 mt-4">
-                <button
-                  onClick={() => setPage(currentPage - 1)}
-                  disabled={currentPage <= 1}
-                  className={`inline-flex items-center text-sm font-semibold px-3 py-1.5 rounded-lg border transition-colors disabled:opacity-40 ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`}
-                >
-                  {t("tour.previous")}
-                </button>
-                <span className={`${activeTheme.text.secondary} text-sm px-2`}>
-                  {t("common.pageOf", { page: currentPage, total: totalPages })}
-                </span>
-                <button
-                  onClick={() => setPage(currentPage + 1)}
-                  disabled={currentPage >= totalPages}
-                  className={`inline-flex items-center text-sm font-semibold px-3 py-1.5 rounded-lg border transition-colors disabled:opacity-40 ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`}
-                >
-                  {t("tour.next")}
-                </button>
-              </div>
-            )}
+            <Pagination
+              page={currentPage}
+              total={totalPages}
+              onChange={setPage}
+              activeTheme={activeTheme}
+              className="mt-4"
+            />
           </div>
         ) : (
           <div

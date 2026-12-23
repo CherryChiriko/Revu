@@ -75,3 +75,10 @@ bash
 npx cap sync
 
 Then re-run on your device/emulator. The icon should appear on the home screen.
+
+
+=========================================================================================
+
+Remember that Stripe is in TEST mode. 
+Should go live and put the new price_(...) (price ids) in supabase->edge functions->secrets
+Update API as well

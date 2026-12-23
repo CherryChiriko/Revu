@@ -17,13 +17,13 @@ import {
   faClock,
   faBullseye,
   faArrowRight,
-  faArrowLeft,
   faCircleQuestion,
 } from "@fortawesome/free-solid-svg-icons";
 import RevuLogo from "../../assets/revu2.png";
 import { selectTotalActivity } from "../../slices/activitySlice";
 
 import DeckCard from "../Decks/components/DeckCard";
+import Pagination from "../General/Pagination";
 import { Heatmap } from "./Heatmap";
 import { XPBar } from "./XPBar";
 import { StatCard } from "./StatCard";
@@ -245,40 +245,13 @@ const Dashboard = () => {
                   toast={toast}
                 />
 
-                {totalDeckPages > 1 && (
-                  <div className="flex items-center justify-between mt-3 md:mt-4 gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setDeckPage((prev) => Math.max(1, prev - 1))
-                      }
-                      disabled={deckPage <= 1}
-                      className={`flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-full ${activeTheme.button.secondary} ${activeTheme.text.secondary} ${deckPage <= 1 ? "opacity-50 cursor-not-allowed" : "hover:shadow-lg"}`}
-                    >
-                      <FontAwesomeIcon icon={faArrowLeft} className="text-sm" />
-                    </button>
-                    <div
-                      className={`${activeTheme.text.secondary} text-xs md:text-sm`}
-                    >
-                      {t("common.pageOf", { page: deckPage, total: totalDeckPages })}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setDeckPage((prev) =>
-                          Math.min(totalDeckPages, prev + 1),
-                        )
-                      }
-                      disabled={deckPage >= totalDeckPages}
-                      className={`flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-full ${activeTheme.button.secondary} ${activeTheme.text.secondary} ${deckPage >= totalDeckPages ? "opacity-50 cursor-not-allowed" : "hover:shadow-lg"}`}
-                    >
-                      <FontAwesomeIcon
-                        icon={faArrowRight}
-                        className="text-sm"
-                      />
-                    </button>
-                  </div>
-                )}
+                <Pagination
+                  page={deckPage}
+                  total={totalDeckPages}
+                  onChange={setDeckPage}
+                  activeTheme={activeTheme}
+                  className="!mt-1 md:!mt-2"
+                />
                 <Toast ref={toast} position="top-center" />
               </>
             )}

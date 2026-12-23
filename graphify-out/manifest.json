@@ -70,8 +70,8 @@
     "semantic_hash": ""
   },
   "src/components/Dashboard/Dashboard.jsx": {
-    "mtime": 1797457801.8843932,
-    "ast_hash": "ceea920a943e630186d9f1c1fa77f5c7",
+    "mtime": 1798003571.945084,
+    "ast_hash": "bd40d212785c5e806cfc1cc4d79b39b1",
     "semantic_hash": ""
   },
   "src/components/Dashboard/Heatmap.jsx": {
@@ -110,8 +110,8 @@
     "semantic_hash": ""
   },
   "src/components/DeckDetails/components/sections/DeckHeaderSection.jsx": {
-    "mtime": 1797658900.745636,
-    "ast_hash": "2afdad0515980e3e10aa306748f28464",
+    "mtime": 1797982145.5822027,
+    "ast_hash": "99baf9306dcaa13c2423a3ac1fcf8679",
     "semantic_hash": ""
   },
   "src/components/DeckDetails/components/sections/DeckStatsSection.jsx": {
@@ -150,8 +150,8 @@
     "semantic_hash": ""
   },
   "src/components/DeckMenu/components/DeckDelete.jsx": {
-    "mtime": 1797457940.6577075,
-    "ast_hash": "9bbb56c161fec7d35056b99e86654d0b",
+    "mtime": 1797982145.5842416,
+    "ast_hash": "9f3fda2b041b5b94929e9fdc9b230819",
     "semantic_hash": ""
   },
   "src/components/DeckMenu/components/DeckMenu.jsx": {
@@ -200,8 +200,8 @@
     "semantic_hash": ""
   },
   "src/components/Decks/hooks/useDeckLogic.js": {
-    "mtime": 1797658967.3188853,
-    "ast_hash": "9201c080e473e809b3ecf03f6ad65049",
+    "mtime": 1797982145.5797584,
+    "ast_hash": "d9a89504e113b65e5660868aec673760",
     "semantic_hash": ""
   },
   "src/components/Decks/hooks/useListController.js": {
@@ -210,8 +210,8 @@
     "semantic_hash": ""
   },
   "src/components/Decks/views/DeckListView.jsx": {
-    "mtime": 1797457924.3318074,
-    "ast_hash": "a99c810dd3c9ce7b0646862d7dd46a1f",
+    "mtime": 1798003571.9460769,
+    "ast_hash": "3f78047ee9126442bf318d329883f8f6",
     "semantic_hash": ""
   },
   "src/components/General/routing/ScrollToTop.jsx": {
@@ -610,8 +610,8 @@
     "semantic_hash": ""
   },
   "src/slices/deckSlice.js": {
-    "mtime": 1788489873.8852901,
-    "ast_hash": "174984673965c9852ca92728f5f1d873",
+    "mtime": 1797982145.5862405,
+    "ast_hash": "566f3f44056735a6563cd898e9470029",
     "semantic_hash": ""
   },
   "src/slices/progressSlice.js": {
@@ -950,8 +950,8 @@
     "semantic_hash": ""
   },
   "instructions.txt": {
-    "mtime": 1788487209.308808,
-    "ast_hash": "2a78973045495ef73e8ff29876019d9c",
+    "mtime": 1797984127.5303557,
+    "ast_hash": "71e2e159a93eef620b551470899b3166",
     "semantic_hash": ""
   },
   "assets/icon-only.png": {
@@ -1125,8 +1125,8 @@
     "semantic_hash": ""
   },
   "sql/schema.md": {
-    "mtime": 1797666784.7276788,
-    "ast_hash": "e0347bbaa3ab7c1644f5e05b7cf958b8",
+    "mtime": 1797982145.5942788,
+    "ast_hash": "aa8dd82d0b1358cb9a5da81cb0dc7482",
     "semantic_hash": ""
   },
   "supabase/functions/tts/index.ts": {
@@ -1255,13 +1255,13 @@
     "semantic_hash": ""
   },
   "src/locales/en.json": {
-    "mtime": 1797981272.4508898,
-    "ast_hash": "7914f963ddfbf0f872a3c229387d9acf",
+    "mtime": 1797982145.5897462,
+    "ast_hash": "aae99ebc43500783ddf9e162a117f978",
     "semantic_hash": ""
   },
   "src/locales/fr.json": {
-    "mtime": 1797981272.468261,
-    "ast_hash": "60e4fd6bdb3bf28ade38643ed7934d76",
+    "mtime": 1797982145.5922644,
+    "ast_hash": "921614475f18231ccd5bc3423027f6e9",
     "semantic_hash": ""
   },
   "sql/settings_enums_migration.sql": {
@@ -1295,8 +1295,8 @@
     "semantic_hash": ""
   },
   "src/components/Import/views/ImportPublicDeck.jsx": {
-    "mtime": 1797658992.0306842,
-    "ast_hash": "6d4ae9b2ac699ba0bc5e5ed2a84d9528",
+    "mtime": 1797982145.5882409,
+    "ast_hash": "c2b1137e1605aace56359bf281af9086",
     "semantic_hash": ""
   },
   "src/utils/partOfSpeech.js": {
@@ -1317,6 +1317,31 @@
   "src/utils/weakTaster.test.js": {
     "mtime": 1797981272.5122602,
     "ast_hash": "8843dca8b3d1b462b434569da5acbb80",
+    "semantic_hash": ""
+  },
+  "sql/hidden_official_decks_migration.sql": {
+    "mtime": 1797982145.2955859,
+    "ast_hash": "0acd067be90e012e188916752267ca61",
+    "semantic_hash": ""
+  },
+  "src/components/Study/hooks/useStudySession.test.js": {
+    "mtime": 1797982290.0756176,
+    "ast_hash": "0ef928ce50fa42aab6783eff0ac9ec29",
+    "semantic_hash": ""
+  },
+  "src/utils/removeDeck.js": {
+    "mtime": 1797982145.3441184,
+    "ast_hash": "70eb4e4a85b8fe4ce8f847f0eeeaa517",
+    "semantic_hash": ""
+  },
+  "src/utils/removeDeck.test.js": {
+    "mtime": 1797982145.3931408,
+    "ast_hash": "1844bd3ec75b79a909453844d964633e",
+    "semantic_hash": ""
+  },
+  "src/components/General/Pagination.jsx": {
+    "mtime": 1798004275.948209,
+    "ast_hash": "069e24c08e937900336466561d706d90",
     "semantic_hash": ""
   }
 }

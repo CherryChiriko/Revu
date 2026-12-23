@@ -1,6 +1,6 @@
 {
   "0": "activitySlice.js",
-  "1": "demoMode.js",
+  "1": "settingsSlice.js",
   "2": "deckSlice.js",
   "3": "dependencies",
   "4": "constants.js",
