@@ -25,6 +25,7 @@ const defaultSettings = {
   autoflipSpeed: 3.0,
   characterAnimationSpeed: 1.0,
   autoPlayAudio: true,
+  writeKana: true, // false: the る of 登る is shown, only the kanji is written
   // ── Display ───────────────────────────────────────────────
   dateFormat: "monday",
   defaultDeckView: "large",

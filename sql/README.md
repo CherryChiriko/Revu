@@ -30,6 +30,8 @@ select public.update_streaks_after_session(
 
 `partial_import_migration.sql` lets learners import chosen cards of a marketplace deck and add the rest later. Run it after `shared_decks_migration.sql`, and run it again if you ever re-run that file or `marketplace_migration.sql`: they bring back the old `import_deck(uuid)`, and two versions make imports fail.
 
+`import_as_standard_migration.sql` lets learners import a character deck as standard cards. Run it last of the import migrations, and again after re-running `partial_import_migration.sql` or anything before it, for the same reason.
+
 Keep `supabase_sql.sql` as the canonical migration/source-of-truth file.
 
 `temp_schema_breaking_changes.sql` is a one-time cleanup for the current unreleased schema. Run `supabase_sql.sql` first so the new functions exist, then run the temp schema cleanup once, then delete the temp query/file after it succeeds.

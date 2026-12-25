@@ -8,25 +8,31 @@ import { supabase } from "../../../../utils/supabaseClient";
 export default function SharedDeckNotice({ deck, activeTheme }) {
   const { t } = useTranslation();
   const [total, setTotal] = useState(null);
+  const [asStandard, setAsStandard] = useState(false); // standard copy of a character deck
   const unlocked = deck.cards_count ?? 0;
 
   useEffect(() => {
     let active = true;
-    Promise.all([
-      supabase
+    (async () => {
+      const { data: source } = await supabase
         .from("decks")
-        .select("cards_count")
+        .select("cards_count, study_mode")
         .eq("id", deck.source_deck_id)
-        .maybeSingle(),
-      supabase.rpc("imported_deck_id", { p_deck_id: deck.source_deck_id }),
-    ]).then(([source, target]) => {
+        .maybeSingle();
+      const converted = source?.study_mode === "C" && deck.study_mode === "A";
+      const { data: target } = await supabase.rpc("imported_deck_id", {
+        p_deck_id: deck.source_deck_id,
+        ...(converted && { p_mode: "A" }),
+      });
       // Clones also carry source_deck_id, but new cards don't go to them
-      if (active && target.data === deck.id) setTotal(source.data?.cards_count ?? null);
-    });
+      if (!active || target !== deck.id) return;
+      setAsStandard(converted);
+      setTotal(source?.cards_count ?? null);
+    })();
     return () => {
       active = false;
     };
-  }, [deck.id, deck.source_deck_id]);
+  }, [deck.id, deck.source_deck_id, deck.study_mode]);
 
   if (!deck.is_linked && !(total > unlocked)) return null;
 
@@ -43,7 +49,7 @@ export default function SharedDeckNotice({ deck, activeTheme }) {
             {t("deckDetails.shared.progress", { unlocked, total })}
           </span>
           <Link
-            to={`/import/deck/${deck.source_deck_id}`}
+            to={`/import/deck/${deck.source_deck_id}${asStandard ? "?as=standard" : ""}`}
             className={`px-3 py-2 rounded-lg font-semibold whitespace-nowrap ${activeTheme.button.accent2}`}
           >
             {t("deckDetails.shared.addMore")}

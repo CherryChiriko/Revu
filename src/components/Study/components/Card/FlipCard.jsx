@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import RatingButtons from "../Controls/RatingButtons";
 import AnswerInput from "./AnswerInput";
-import { isCorrectAnswer, pickChoices } from "../../../../utils/answerCheck";
+import { isCorrectAnswer, isReadingCard, pickChoices } from "../../../../utils/answerCheck";
 import RevealButton from "../Controls/RevealButton";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFastForward, faVolumeHigh } from "@fortawesome/free-solid-svg-icons";
@@ -41,16 +41,19 @@ const FlipCard = ({
       : answerMode;
   const isCorrect =
     (mode === "text" || mode === "quiz") && response != null
-      ? isCorrectAnswer(response, card?.back)
+      ? isCorrectAnswer(response, card?.back, card?.front, language)
       : null;
 
   const isDemo = variant === "demo";
   const { autoPlayAudio } = useSelector(selectSettings);
   const playAudio = useCardAudio(card, language);
 
+  // When the answer is the pronunciation, the audio waits until it is shown
+  const audioReady = showAnswer || !isReadingCard(card, language);
+
   useEffect(() => {
-    if (autoPlayAudio && !isDemo) playAudio();
-  }, [card?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- play once per card
+    if (autoPlayAudio && !isDemo && audioReady) playAudio();
+  }, [card?.id, audioReady]); // eslint-disable-line react-hooks/exhaustive-deps -- play once per card
 
   const clearTimer = () => {
     if (timerRef.current) {

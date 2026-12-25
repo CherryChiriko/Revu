@@ -36,14 +36,14 @@ const button = (text) =>
   [...box.querySelectorAll("button")].find((b) => b.textContent.includes(text));
 const click = (text) => act(async () => button(text).click());
 
-async function open({ owned, used }) {
+async function open({ owned, used, study_mode = "A" }) {
   const cards = ["alpha", "beta", "gamma"].map((front, i) => ({
     card_id: front, front, back: "", owned: i < owned, pos: i + 1,
   }));
   const query = {
     select: () => query,
     eq: () => query,
-    maybeSingle: async () => ({ data: { name: "Deck", user_id: "someone" } }),
+    maybeSingle: async () => ({ data: { name: "Deck", user_id: "someone", study_mode } }),
   };
   supabase.from.mockReturnValue(query);
   supabase.rpc.mockImplementation((name) => {
@@ -99,4 +99,19 @@ test("a complete deck says it is in the library", async () => {
   expect(box.textContent).toContain("This deck is already in your library.");
   expect(button("Add")).toBeUndefined();
   expect(box.querySelector("a").getAttribute("href")).toBe("/decks/mine");
+});
+
+test("a character deck can be imported as standard cards, a standard deck has no choice", async () => {
+  await open({ owned: 0, used: 0, study_mode: "C" });
+  await click("Standard");
+  expect(supabase.rpc).toHaveBeenCalledWith("public_deck_cards", { p_deck_id: "d1", p_mode: "A" });
+  await click("Add this deck");
+  expect(supabase.rpc).toHaveBeenCalledWith("import_deck", {
+    p_deck_id: "d1",
+    p_mode: "A",
+    p_card_ids: ["alpha", "beta", "gamma"],
+  });
+  await act(async () => root.unmount());
+  await open({ owned: 0, used: 0 });
+  expect(button("Standard")).toBeUndefined();
 });

@@ -1,10 +1,12 @@
 // /import/deck/:deckId — preview of a marketplace deck, opened from the app's and the website's
 // marketplace and from "add more cards" in deck details. The user picks the cards to add
 // (import_deck RPC); cards they already have are hidden, so next month they see what is left.
+// Character decks can also be imported as standard cards (?as=standard): that makes the user's own
+// copy, separate from the character version.
 // Signed-out users log in first; App.js brings them back.
 import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faCircleCheck } from "@fortawesome/free-solid-svg-icons";
@@ -24,11 +26,11 @@ import PlansModal from "../../Paywall/PlansModal";
 
 const ROWS = 1000; // Supabase returns at most this many rows per request
 
-async function loadCards(deckId) {
+async function loadCards(deckParams) {
   const cards = [];
   for (;;) {
     const { data, error } = await supabase
-      .rpc("public_deck_cards", { p_deck_id: deckId })
+      .rpc("public_deck_cards", deckParams)
       .order("pos")
       .range(cards.length, cards.length + ROWS - 1);
     if (error) throw error;
@@ -39,20 +41,23 @@ async function loadCards(deckId) {
 
 export default function ImportPublicDeck() {
   const { deckId } = useParams();
+  // In the URL, because the screen is mounted again after an import
+  const [searchParams, setSearchParams] = useSearchParams();
+  const asStandard = searchParams.get("as") === "standard";
   const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const activeTheme = useSelector(selectActiveTheme);
   const profile = useSelector(selectUserProfile);
   const { session } = useAuthContext();
-  // { step: "checking" | "importing" } | { step: "ready", deck, cards, myDeckId } | { step: "error", message }
+  // { step: "checking" | "importing" } | { step: "ready", deck, deckParams, cards, myDeckId } | { step: "error", message }
   const [view, setView] = useState({ step: "checking" });
   const [selected, setSelected] = useState(new Set());
   const [showOwned, setShowOwned] = useState(false);
   const [shown, setShown] = useState(CHUNK_SIZE);
   const [warning, setWarning] = useState(null);
   const [showPlans, setShowPlans] = useState(false);
-  const started = useRef(false); // StrictMode runs effects twice; load only once
+  const loadedAs = useRef(null); // StrictMode runs effects twice; load each version only once
 
   const fail = (message) => setView({ step: "error", message });
 
@@ -67,7 +72,7 @@ export default function ImportPublicDeck() {
   const runImport = async () => {
     setView({ step: "importing" });
     const { error } = await supabase.rpc("import_deck", {
-      p_deck_id: deckId,
+      ...view.deckParams,
       p_card_ids: [...selected],
     });
     if (error) return fail(error.message);
@@ -80,7 +85,7 @@ export default function ImportPublicDeck() {
 
     const { data: deck, error } = await supabase
       .from("decks")
-      .select("name, description, language, is_official, user_id")
+      .select("name, description, language, study_mode, is_official, user_id")
       .eq("id", deckId)
       .eq("is_public", true)
       .maybeSingle();
@@ -94,23 +99,29 @@ export default function ImportPublicDeck() {
       return navigate(`/decks/${deckId}`, { replace: true });
     }
 
+    const deckParams = {
+      p_deck_id: deckId,
+      ...(asStandard && deck.study_mode === "C" && { p_mode: "A" }),
+    };
     const [cards, mine] = await Promise.all([
-      loadCards(deckId),
-      supabase.rpc("imported_deck_id", { p_deck_id: deckId }),
+      loadCards(deckParams),
+      supabase.rpc("imported_deck_id", deckParams),
     ]);
     if (mine.error) throw mine.error;
     const missing = cards.filter((c) => !c.owned);
     setSelected(
       new Set(missing.slice(0, getRemainingImports(profile)).map((c) => c.card_id)),
     );
-    setView({ step: "ready", deck, cards, myDeckId: mine.data });
+    setView({ step: "ready", deck, deckParams, cards, myDeckId: mine.data });
   };
 
   useEffect(() => {
-    if (started.current || !session || !(profile || isDemoSession(session))) return;
-    started.current = true;
+    if (loadedAs.current === asStandard || !session || !(profile || isDemoSession(session))) return;
+    loadedAs.current = asStandard;
+    setWarning(null);
+    setView({ step: "checking" });
     load().catch((err) => fail(err.message));
-  }, [session, profile, deckId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [session, profile, deckId, asStandard]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (view.step === "checking" || view.step === "importing") {
     return <LoadingSpinner fullScreen label={t(`import.publicDeck.${view.step}`)} />;
@@ -184,6 +195,41 @@ export default function ImportPublicDeck() {
             </p>
           </div>
         </header>
+
+        {deck.study_mode === "C" && (
+          <div role="group" aria-labelledby="import-as" className="space-y-2">
+            <h2 id="import-as" className="text-sm font-bold">
+              {t("import.publicDeck.importAs")}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {["asCharacter", "asStandard"].map((option) => {
+                const active = (option === "asStandard") === asStandard;
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() =>
+                      setSearchParams(option === "asStandard" ? { as: "standard" } : {}, {
+                        replace: true,
+                      })
+                    }
+                    className={`rounded-xl border-2 p-3 text-left ${activeTheme.background.secondary} ${
+                      active ? "border-sky-500" : activeTheme.border.card
+                    }`}
+                  >
+                    <span className="block text-sm font-bold">
+                      {t(`import.publicDeck.${option}`)}
+                    </span>
+                    <span className={`block text-xs ${activeTheme.text.secondary}`}>
+                      {t(`import.publicDeck.${option}Hint`)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {isLimited && (
           <div

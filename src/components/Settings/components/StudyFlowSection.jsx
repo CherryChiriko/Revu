@@ -24,6 +24,7 @@ export function StudyFlowSection({
   const { t } = useTranslation();
   const { draft, set } = useSettingsDraft({
     autoPlayAudio: settings.autoPlayAudio,
+    writeKana: settings.writeKana, // kept on this device only
     autoflipModeA: settings.autoflipModeA,
     autoflipSpeed: settings.autoflipSpeed,
     characterAnimationSpeed: settings.characterAnimationSpeed,
@@ -119,6 +120,15 @@ export function StudyFlowSection({
             activeTheme={activeTheme}
           />
         )}
+
+        {/* Japanese: write or skip the kana of words with kanji */}
+        <Toggle
+          checked={draft.writeKana}
+          onChange={(v) => set("writeKana", v)}
+          label={t("settings.studyFlow.writeKana")}
+          description={t("settings.studyFlow.writeKanaDescription")}
+          activeTheme={activeTheme}
+        />
 
         {/* Character animation speed */}
         <LabelledSlider

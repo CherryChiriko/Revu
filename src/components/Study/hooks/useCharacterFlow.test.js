@@ -11,7 +11,10 @@ jest.mock("../components/Card/HanziCanvas", () => ({ onQuizComplete }) => {
   mockWrite = onQuizComplete;
   return null;
 });
-jest.mock("react-redux", () => ({ useSelector: () => ({ autoPlayAudio: false }) }));
+let mockWriteKana = true;
+jest.mock("react-redux", () => ({
+  useSelector: () => ({ autoPlayAudio: false, writeKana: mockWriteKana }),
+}));
 jest.mock("../../../hooks/useCardAudio", () => ({ useCardAudio: () => async () => {} }));
 
 // Any theme path resolves to an empty class name.
@@ -62,4 +65,15 @@ test.each([
   ["last of two skipped", "你好", [0, SKIP], "again", 1],
 ])("%s", async (_, front, steps, rating, attempts) => {
   expect(await ratingFor(front, steps)).toEqual([rating, attempts]);
+});
+
+test.each([
+  ["登る, all written", true, "登る", 2],
+  ["登る, kana given", false, "登る", 1],
+  ["kana only, always written", false, "ここ", 2],
+  ["時々, 々 has no strokes", true, "時々", 1],
+])("%s", async (_, writeKana, front, count) => {
+  mockWriteKana = writeKana;
+  expect(await ratingFor(front, Array(count).fill(0))).toEqual(["easy", count]);
+  mockWriteKana = true;
 });

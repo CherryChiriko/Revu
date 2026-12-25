@@ -24,7 +24,7 @@ const CharacterCard = ({
   onCharacterComplete,
   language,
 }) => {
-  const { autoPlayAudio } = useSelector(selectSettings);
+  const { autoPlayAudio, writeKana } = useSelector(selectSettings);
   const { t } = useTranslation();
   const triggerAudio = useCardAudio(card, language);
 
@@ -56,6 +56,7 @@ const CharacterCard = ({
     displayState,
     playAudio,
     onCharacterComplete,
+    skipKana: writeKana === false,
   });
 
   const showContinueButtons = useMemo(() => {

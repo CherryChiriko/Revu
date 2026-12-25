@@ -7,6 +7,8 @@ import {
   useLayoutEffect,
 } from "react";
 
+const KANA = /[぀-ヿ]/;
+
 export function useCharacterFlow({
   card,
   allowRating,
@@ -17,6 +19,7 @@ export function useCharacterFlow({
   playAudio,
   displayState,
   onCharacterComplete, // Accepted here
+  skipKana = false, // in words with kanji, show the kana instead of asking for them
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -25,11 +28,20 @@ export function useCharacterFlow({
 
   const timeoutRef = useRef(null);
 
-  const characters = useMemo(
+  // word: every character shown, `given` ones are not written. characters: the written ones.
+  const { word, characters } = useMemo(() => {
     // Punctuation (因为……所以……) has no strokes to draw
-    () => [...(card?.front || "")].filter((ch) => !/[\p{P}\s]/u.test(ch)),
-    [card?.front],
-  );
+    const all = [...(card?.front || "")].filter((ch) => !/[\p{P}\s]/u.test(ch));
+    const kanaGiven = skipKana && all.some((ch) => /\p{Script=Han}/u.test(ch));
+    const shown = all.map((ch) => ({
+      ch,
+      given: ch === "々" || (kanaGiven && KANA.test(ch)), // no stroke data exists for 々
+    }));
+    return {
+      word: shown,
+      characters: shown.filter((c) => !c.given).map((c) => c.ch),
+    };
+  }, [card?.front, skipKana]);
 
   const currentCharacter = characters[currentIndex];
 
@@ -219,15 +231,18 @@ export function useCharacterFlow({
   ]);
 
   const renderWordProgress = () => {
+    let written = -1;
     return (
       <div className="flex gap-1.5 text-2xl md:text-3xl font-medium justify-center items-center leading-tight">
-        {characters.map((ch, idx) => {
+        {word.map(({ ch, given }, i) => {
+          if (given) return <span key={i} className="opacity-60">{ch}</span>;
+          const idx = ++written;
           const isCurrent = idx === currentIndex;
           if (displayState === "quiz") {
             const isRevealed = idx < completedChars.length;
             return (
               <span
-                key={idx}
+                key={i}
                 className={`transition-all duration-300 ${
                   isRevealed ? "opacity-100" : "opacity-20"
                 }`}
@@ -242,7 +257,7 @@ export function useCharacterFlow({
 
           return (
             <span
-              key={idx}
+              key={i}
               className={`transition-all duration-300 underline-offset-4 ${
                 isCurrent ? "font-bold" : "opacity-60"
               }`}
