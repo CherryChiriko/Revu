@@ -38,3 +38,5 @@ Keep `supabase_sql.sql` as the canonical migration/source-of-truth file.
 `character_limit_migration.sql` makes the database refuse new character cards beyond the free plan's limit, so it can't be bypassed by calling Supabase directly.
 
 `repair_daily_totals.sql` is a one-time repair for daily totals that were counted more than once. Read its preview before applying it.
+
+`privacy_migration.sql` makes emails, private decks and study data readable only by their owner, and adds `delete_account`. Run it after the migrations above, then deploy the functions `username-login` and `delete-account`. Re-running `supabase_sql.sql` or `streak_patch.sql` only makes account deletion slower; re-running `marketplace_migration.sql` replaces its public-read rules, so run this file again afterwards.

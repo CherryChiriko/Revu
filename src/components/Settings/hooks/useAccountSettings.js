@@ -33,14 +33,12 @@ export function useAccountSettings(profile, dispatch) {
         return;
       }
 
-      const { data: existing } = await supabase
-        .from("profiles")
-        .select("id")
-        .eq("username", clean)
-        .neq("id", profile.id)
-        .maybeSingle();
-
-      if (existing) throw new Error(t("account.errors.usernameTaken"));
+      const { data: taken, error: takenError } = await supabase.rpc(
+        "username_taken",
+        { p_username: clean },
+      );
+      if (takenError) throw takenError;
+      if (taken) throw new Error(t("account.errors.usernameTaken"));
 
       const { error } = await supabase
         .from("profiles")

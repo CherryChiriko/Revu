@@ -84,11 +84,9 @@ async function ensureProfileExists(user) {
     const MAX_ATTEMPTS = 25;
 
     for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-      const { data: taken } = await supabase
-        .from("profiles")
-        .select("id")
-        .eq("username", candidate)
-        .maybeSingle();
+      const { data: taken } = await supabase.rpc("username_taken", {
+        p_username: candidate,
+      });
 
       if (!taken) break;
       candidate = `${baseUsername}${suffix}`;
@@ -213,12 +211,12 @@ export default function useAuth() {
         if (password.length < 6)
           throw new Error(t("auth.errors.passwordShort", { count: 6 }));
 
-        const { data: existingUser } = await supabase
-          .from("profiles")
-          .select("id")
-          .eq("username", username)
-          .single();
-        if (existingUser) throw new Error(t("auth.errors.usernameExists"));
+        const { data: taken, error: takenError } = await supabase.rpc(
+          "username_taken",
+          { p_username: username },
+        );
+        if (takenError) throw takenError;
+        if (taken) throw new Error(t("auth.errors.usernameExists"));
 
         const { data: authData, error: signUpError } =
           await supabase.auth.signUp({
@@ -269,30 +267,30 @@ export default function useAuth() {
         if (!trimmedIdentifier || !password)
           throw new Error(t("auth.errors.credentialsRequired"));
 
-        let emailToUse = trimmedIdentifier;
-
+        let result;
         if (trimmedIdentifier.includes("@")) {
-          // User entered an email — skip the profiles lookup and normalize casing
-          emailToUse = trimmedIdentifier.toLowerCase();
-        } else {
-          // User entered a username — resolve it to an email from profiles
-          const { data: profile, error: profileError } = await supabase
-            .from("profiles")
-            .select("email")
-            .eq("username", trimmedIdentifier)
-            .maybeSingle();
-
-          if (profileError || !profile?.email)
-            throw new Error(t("auth.errors.invalidCredentials"));
-
-          emailToUse = profile.email;
-        }
-
-        const { data: authData, error: signInError } =
-          await supabase.auth.signInWithPassword({
-            email: emailToUse,
+          result = await supabase.auth.signInWithPassword({
+            email: trimmedIdentifier.toLowerCase(),
             password,
           });
+        } else {
+          // Usernames are matched to an email on the server, which never reveals it
+          const { data: tokens, error: usernameError } =
+            await supabase.functions.invoke("username-login", {
+              body: { username: trimmedIdentifier, password },
+            });
+          if (usernameError)
+            throw new Error(
+              t(
+                usernameError.context?.status === 401
+                  ? "auth.errors.invalidCredentials"
+                  : "auth.errors.loginFailed",
+              ),
+            );
+          result = await supabase.auth.setSession(tokens);
+        }
+
+        const { data: authData, error: signInError } = result;
         if (signInError) throw signInError;
         if (!authData.session) throw new Error(t("auth.errors.loginCheck"));
 
@@ -423,22 +421,17 @@ export default function useAuth() {
     setAuthLoading(true);
     setError(null);
     try {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (!user) throw new Error(t("auth.errors.noUser"));
+      const { error: deleteError } =
+        await supabase.functions.invoke("delete-account");
+      if (deleteError) throw deleteError;
 
-      const { error: profileDeleteError } = await supabase
-        .from("profiles")
-        .delete()
-        .eq("id", user.id);
-      if (profileDeleteError) throw profileDeleteError;
-
-      await supabase.auth.signOut();
+      // Local: the server no longer knows this session
+      await supabase.auth.signOut({ scope: "local" });
       setSuccessMessage(t("auth.accountDeleted"));
       return true;
     } catch (err) {
-      setError(err.message || t("auth.errors.deleteFailed"));
+      console.error("[deleteAccount] failed:", err);
+      setError(t("auth.errors.deleteFailed"));
       return false;
     } finally {
       setAuthLoading(false);

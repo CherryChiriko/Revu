@@ -328,7 +328,7 @@
   "billing": {
     "lifetime": {
       "label": "À vie",
-      "detail": "Pro pour toujours. Merci !"
+      "detail": "Pro tant que Revu est disponible. Merci !"
     },
     "expired": {
       "label": "Terminé",
@@ -389,6 +389,13 @@
     "demoLocal": "En mode démo, les modifications du compte restent locales.",
     "emailConfirmationSent": "Confirmation envoyée à {{email}}. Votre adresse sera mise à jour dès que vous aurez cliqué sur le lien.",
     "passwordUpdated": "Mot de passe mis à jour.",
+    "delete": {
+      "title": "Supprimer le compte",
+      "deleting": "Suppression…",
+      "hint": "Supprime définitivement votre compte et tout son contenu.",
+      "confirmTitle": "Supprimer votre compte ?",
+      "confirmText": "Votre profil, vos paquets, vos cartes, votre historique d’étude et vos fichiers importés seront supprimés définitivement. Un abonnement payé sur le Web prend fin immédiatement. Si vous êtes abonné via Google Play, résiliez-y d’abord votre abonnement, sinon vous continuerez à être débité."
+    },
     "errors": {
       "usernameEmpty": "Le nom d’utilisateur ne peut pas être vide.",
       "usernameSame": "C’est déjà votre nom d’utilisateur.",
@@ -427,6 +434,7 @@
     "loginSuccess": "Connexion réussie !",
     "resetSent": "E-mail de réinitialisation envoyé. Consultez votre boîte de réception.",
     "accountDeleted": "Compte supprimé",
+    "minimumAge": "Vous devez avoir au moins 13 ans pour utiliser Revu.",
     "reset": {
       "verifying": "Vérification de votre lien de réinitialisation…",
       "invalid": "Lien de réinitialisation invalide ou expiré.",
@@ -452,8 +460,7 @@
       "googleFailed": "Échec de la connexion avec Google",
       "emailRequired": "L’adresse e-mail est obligatoire",
       "resetFailed": "Impossible d’envoyer l’e-mail de réinitialisation",
-      "noUser": "Aucun utilisateur connecté",
-      "deleteFailed": "Impossible de supprimer le compte",
+      "deleteFailed": "Impossible de supprimer votre compte. Réessayez, ou contactez-nous si le problème persiste.",
       "resetPasswordFailed": "Impossible de réinitialiser le mot de passe."
     }
   },

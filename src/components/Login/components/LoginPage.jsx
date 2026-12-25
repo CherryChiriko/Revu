@@ -292,6 +292,12 @@ const LoginPage = ({ activeTheme }) => {
                 {isSigningUp ? t("auth.haveAccount") : t("auth.noAccount")}
               </button>
             )}
+
+            {!isResetting && (
+              <p className={`text-xs ${activeTheme.text.secondary}`}>
+                {t("auth.minimumAge")}
+              </p>
+            )}
           </div>
         </div>
       )}

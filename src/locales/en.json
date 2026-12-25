@@ -328,7 +328,7 @@
   "billing": {
     "lifetime": {
       "label": "Lifetime",
-      "detail": "Pro forever. Thank you!"
+      "detail": "Pro for as long as Revu is available. Thank you!"
     },
     "expired": {
       "label": "Ended",
@@ -389,6 +389,13 @@
     "demoLocal": "Demo mode keeps account changes local.",
     "emailConfirmationSent": "Confirmation sent to {{email}}. Your email will update once you click the link.",
     "passwordUpdated": "Password updated successfully.",
+    "delete": {
+      "title": "Delete account",
+      "deleting": "Deleting…",
+      "hint": "Permanently removes your account and everything in it.",
+      "confirmTitle": "Delete your account?",
+      "confirmText": "This permanently deletes your profile, decks, cards, study history and uploads. A subscription you pay for on the web ends right away. If you subscribed through Google Play, cancel it there first, or you will keep being charged."
+    },
     "errors": {
       "usernameEmpty": "Username cannot be empty.",
       "usernameSame": "That’s already your username.",
@@ -427,6 +434,7 @@
     "loginSuccess": "Login successful!",
     "resetSent": "Password reset email sent. Check your inbox.",
     "accountDeleted": "Account deleted successfully",
+    "minimumAge": "You must be at least 13 to use Revu.",
     "reset": {
       "verifying": "Verifying your reset link…",
       "invalid": "Invalid or expired reset link.",
@@ -452,8 +460,7 @@
       "googleFailed": "Google sign-in failed",
       "emailRequired": "Email is required",
       "resetFailed": "Failed to send reset email",
-      "noUser": "No user logged in",
-      "deleteFailed": "Failed to delete account",
+      "deleteFailed": "Could not delete your account. Please try again, or contact us if it keeps failing.",
       "resetPasswordFailed": "Failed to reset password."
     }
   },

@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { useAccountSettings } from "../hooks/useAccountSettings";
 import { inputCls } from "../../General/ui/FormField";
 import { ModalTemplate } from "../../General/ui/ModalTemplate";
 import { FormField } from "../../General/ui/FormField";
+import ConfirmationDialog from "../../General/ui/ConfirmationDialog";
+import { useAuthContext } from "../../../context/AuthContext";
 import { useTranslation } from "react-i18next";
 
 export default function AccountEditView({
@@ -17,6 +19,8 @@ export default function AccountEditView({
   const { t } = useTranslation();
   const state = useAccountSettings(profile, dispatch);
   const baseInputCls = inputCls(activeTheme);
+  const { deleteAccount, authLoading, error: authError } = useAuthContext();
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   return (
     <ModalTemplate
@@ -151,7 +155,37 @@ export default function AccountEditView({
             </button>
           </div>
         </FormField>
+
+        <FormField
+          label={t("account.delete.title")}
+          error={authError}
+          hint={t("account.delete.hint")}
+          activeTheme={activeTheme}
+        >
+          <button
+            type="button"
+            onClick={() => setConfirmingDelete(true)}
+            disabled={authLoading}
+            className={`w-full py-2.5 rounded-xl text-sm font-semibold ${activeTheme.button.danger} disabled:opacity-50`}
+          >
+            {t(authLoading ? "account.delete.deleting" : "account.delete.title")}
+          </button>
+        </FormField>
       </div>
+
+      {confirmingDelete && (
+        <ConfirmationDialog
+          title={t("account.delete.confirmTitle")}
+          description={t("account.delete.confirmText")}
+          confirmText={t("account.delete.title")}
+          onCancel={() => setConfirmingDelete(false)}
+          onConfirm={() => {
+            setConfirmingDelete(false);
+            deleteAccount(); // success signs out, which closes Settings
+          }}
+          activeTheme={activeTheme}
+        />
+      )}
     </ModalTemplate>
   );
 }

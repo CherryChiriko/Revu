@@ -31,13 +31,18 @@
   "29": "tailwind.config.js",
   "30": "README.md",
   "31": "capacitor.config.ts",
+  "32": "activitySlice.js",
   "33": "devDependencies",
   "34": "index.ts",
   "35": "index.ts",
   "36": "index.ts",
   "37": "README.md",
   "38": "index.js",
+  "39": "useImportLogic.js",
   "40": "ActivityPage.jsx",
+  "41": "useDeckLogic.js",
+  "42": "progressSlice.js",
+  "43": "index.ts",
   "44": "CardGridSection.jsx",
-  "48": "ActivityPage.test.js"
+  "45": "index.ts"
 }

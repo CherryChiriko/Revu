@@ -370,8 +370,8 @@
     "semantic_hash": ""
   },
   "src/components/Login/components/LoginPage.jsx": {
-    "mtime": 1798017475.4945416,
-    "ast_hash": "4239e526a3c3ddf2ce8497d0dac322fa",
+    "mtime": 1798164874.4360924,
+    "ast_hash": "588e160e95f1166bff8f54c61d008476",
     "semantic_hash": ""
   },
   "src/components/Login/components/ResetPasswordPage.jsx": {
@@ -445,8 +445,8 @@
     "semantic_hash": ""
   },
   "src/components/Settings/hooks/useAccountSettings.js": {
-    "mtime": 1797457726.435884,
-    "ast_hash": "2e3f15d8238f6eb582891e503e627d5e",
+    "mtime": 1798164874.4325666,
+    "ast_hash": "5eb7569f314baa810213e45351542ca8",
     "semantic_hash": ""
   },
   "src/components/Settings/hooks/useSettings.js": {
@@ -460,8 +460,8 @@
     "semantic_hash": ""
   },
   "src/components/Settings/views/AccountEditView.jsx": {
-    "mtime": 1797457726.4389758,
-    "ast_hash": "345823ca1f5e69cfa600ee9ef4fc01ef",
+    "mtime": 1798164874.433568,
+    "ast_hash": "e0d7a94b8311e583cb1dd495a05068c4",
     "semantic_hash": ""
   },
   "src/components/Settings/views/SettingsView.jsx": {
@@ -560,8 +560,8 @@
     "semantic_hash": ""
   },
   "src/hooks/useAuth.js": {
-    "mtime": 1798016993.34112,
-    "ast_hash": "34d8a7d8844b72039c25e07d63e449d1",
+    "mtime": 1798164874.4301004,
+    "ast_hash": "ea8a0110252f836047f065fdfb4eb7b9",
     "semantic_hash": ""
   },
   "src/hooks/useDeckLiveSync.js": {
@@ -1120,8 +1120,8 @@
     "semantic_hash": ""
   },
   "sql/README.md": {
-    "mtime": 1798162441.1896815,
-    "ast_hash": "fc8e68ca916a6629cc3de3f2a101bebc",
+    "mtime": 1798164991.2052436,
+    "ast_hash": "a94c6316d1045637d9f4887bde848d5f",
     "semantic_hash": ""
   },
   "sql/schema.md": {
@@ -1255,13 +1255,13 @@
     "semantic_hash": ""
   },
   "src/locales/en.json": {
-    "mtime": 1798164433.5439901,
-    "ast_hash": "97349993450ca425d7bc47be39e0ba6b",
+    "mtime": 1798164874.4380903,
+    "ast_hash": "6e142005b7be6e6f0d13347260d8ac57",
     "semantic_hash": ""
   },
   "src/locales/fr.json": {
-    "mtime": 1798164433.5494726,
-    "ast_hash": "6cb1883ade9f06bc04fc2c64c44d4611",
+    "mtime": 1798164918.306882,
+    "ast_hash": "3a59661e80c48bfaad420e0be1385800",
     "semantic_hash": ""
   },
   "sql/settings_enums_migration.sql": {
@@ -1412,6 +1412,26 @@
   "src/components/Study/hooks/useCharacterFlow.test.js": {
     "mtime": 1798164699.7803812,
     "ast_hash": "9bf58b91fe857c5b594e706693626d98",
+    "semantic_hash": ""
+  },
+  "sql/privacy_migration.sql": {
+    "mtime": 1798164873.9622328,
+    "ast_hash": "0ed9fa6dd623da1b586a263078ec4747",
+    "semantic_hash": ""
+  },
+  "src/hooks/useAuth.test.js": {
+    "mtime": 1798165024.2262866,
+    "ast_hash": "2b47c93d4fde1b6f0bc5de808ef7e1bd",
+    "semantic_hash": ""
+  },
+  "supabase/functions/delete-account/index.ts": {
+    "mtime": 1798164874.164883,
+    "ast_hash": "216c63f8b87298717749be4e0460d3eb",
+    "semantic_hash": ""
+  },
+  "supabase/functions/username-login/index.ts": {
+    "mtime": 1798164874.1052625,
+    "ast_hash": "bb2737408de45ee1b29df89e5e4acee0",
     "semantic_hash": ""
   }
 }
