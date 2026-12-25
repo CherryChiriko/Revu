@@ -36,7 +36,7 @@ const MetaRow = ({ icon, label, value, activeTheme }) => {
 
 export function CardInfo({ card, isC, activeTheme }) {
   const { t } = useTranslation();
-  const tile = STATUS_TILE[card.status] ?? STATUS_TILE.new;
+  const tile = STATUS_TILE[card.suspended ? "suspended" : card.status] ?? STATUS_TILE.new;
   const mastery = getMasterySummary(card);
 
   return (

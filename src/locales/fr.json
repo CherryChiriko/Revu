@@ -525,7 +525,8 @@
     "due": "à réviser",
     "waiting": "en attente",
     "new": "nouvelles",
-    "suspended": "suspendues"
+    "suspended": "en pause",
+    "mastered": "maîtrisées"
   },
   "status": {
     "due_one": "{{count, number}} à réviser",
@@ -534,8 +535,8 @@
     "waiting_other": "{{count, number}} en attente",
     "new_one": "{{count, number}} nouvelle",
     "new_other": "{{count, number}} nouvelles",
-    "suspended_one": "{{count, number}} suspendue",
-    "suspended_other": "{{count, number}} suspendues"
+    "suspended_one": "{{count, number}} en pause",
+    "suspended_other": "{{count, number}} en pause"
   },
   "masteryCount": {
     "familiar_one": "{{count, number}} familière",
@@ -739,8 +740,12 @@
     "deleting": "Suppression…",
     "resetting": "Réinitialisation…",
     "updating": "Mise à jour…",
-    "reactivate": "Réactiver",
-    "suspend": "Suspendre",
+    "reactivate": "Reprendre",
+    "suspend": "Mettre en pause",
+    "pauseHint": "Les cartes en pause n'apparaissent plus dans vos sessions tant que vous ne les reprenez pas.",
+    "pausedHint": "Cette carte n'apparaîtra plus dans vos sessions tant que vous ne la reprenez pas.",
+    "markKnown": "Je connais déjà",
+    "markKnownHint": "Passe l'étape d'apprentissage. Vous la reverrez dans 3 à 5 semaines, puis de moins en moins souvent.",
     "dangerZone": "Zone de danger",
     "resetProgress": "Réinitialiser la progression",
     "deleteCard": "Supprimer la carte",
@@ -748,7 +753,7 @@
     "resetTitle": "Réinitialiser la répétition espacée ?",
     "deleteBody": "Cela supprime définitivement la carte et son historique de révision de ce paquet. Cette action est irréversible.",
     "resetBody": "Cela efface le planning, les intervalles et l'historique de la carte, qui redevient une nouvelle carte.",
-    "suspendFailed": "Impossible de modifier la suspension."
+    "suspendFailed": "Impossible de mettre en pause ou de reprendre cette carte."
   },
   "studyMode": {
     "A": "Standard",
@@ -806,6 +811,11 @@
     "reset": "Réinitialiser",
     "bulkResetTitle_one": "Réinitialiser {{count}} carte ?",
     "bulkResetTitle_other": "Réinitialiser {{count}} cartes ?",
+    "markKnown": "Je connais déjà",
+    "markKnownTitle_one": "Marquer {{count}} carte comme connue ?",
+    "markKnownTitle_other": "Marquer {{count}} cartes comme connues ?",
+    "markKnownBody": "Elles passent l'étape d'apprentissage. Vous les reverrez dans 3 à 5 semaines, puis de moins en moins souvent. Seules les nouvelles cartes qui ne sont pas en pause sont modifiées. Vous pouvez annuler avec Réinitialiser.",
+    "markKnownFailed": "Impossible de marquer les cartes sélectionnées comme connues.",
     "bulkDeleteTitle_one": "Supprimer {{count}} carte ?",
     "bulkDeleteTitle_other": "Supprimer {{count}} cartes ?",
     "bulkResetBody": "Cela efface toute la progression des cartes sélectionnées, qui redeviennent nouvelles.",

@@ -11,7 +11,6 @@
   "9": "CompactVariant.jsx",
   "10": "ImportView.jsx",
   "11": "index.js",
-  "12": "CardInfo.jsx",
   "13": "Learn More",
   "14": "manifest.json",
   "15": "cardMastery.js",
@@ -38,8 +37,5 @@
   "36": "index.ts",
   "37": "README.md",
   "38": "index.js",
-  "39": "selectActiveTheme",
-  "40": "store.js",
-  "41": "format.js",
-  "42": "progressSlice.js"
+  "39": "selectActiveTheme"
 }

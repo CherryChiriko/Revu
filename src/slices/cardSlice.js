@@ -17,6 +17,7 @@ async function loadLinkedCards({ deck_id, study_mode, user_id, sessionMode, page
     .order("created_at", { ascending: true })
     .order("id", { ascending: true });
 
+  if (sessionMode) query = query.not("progress.suspended", "is", true);
   if (sessionMode === "learn") query = query.eq("progress.status", "new");
   if (sessionMode === "review") query = query.eq("progress.status", "due");
   if (typeof page === "number" && typeof pageSize === "number") {
@@ -93,7 +94,8 @@ async function loadCardsForDeck({
       .select("card_id")
       .eq("user_id", user_id)
       .eq("deck_id", deck_id)
-      .eq("status", statusFilter);
+      .eq("status", statusFilter)
+      .not("suspended", "is", true);
 
     if (progressError) throw progressError;
 

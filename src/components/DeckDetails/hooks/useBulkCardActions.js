@@ -5,6 +5,7 @@ import { supabase } from "../../../utils/supabaseClient";
 import { getTodayISO, getUserTimezone } from "../../../utils/dateHelper";
 import { fetchDeckCounts } from "../../../slices/deckSlice";
 import { fetchDailyActivity } from "../../../slices/activitySlice";
+import { canMarkKnown, knownProgress } from "../../../utils/srs";
 import { useTranslation } from "react-i18next";
 
 export const useBulkCardActions = ({
@@ -78,7 +79,9 @@ export const useBulkCardActions = ({
           const previousStatus = card?.status || "new";
           const isLearned =
             previousStatus === "learned" ||
-            (card?.repetitions > 0 && previousStatus === "waiting");
+            (card?.repetitions > 0 &&
+              card?.last_studied && // null = marked as known, never studied
+              previousStatus === "waiting");
           const isReviewed =
             previousStatus === "review" || previousStatus === "reviewing";
           if (isLearned) learnedDelta += 1;
@@ -124,6 +127,43 @@ export const useBulkCardActions = ({
     }
   };
 
+  // "I know this": gives new cards a head start (see knownProgress). Others are skipped.
+  // Resolves to true when saved.
+  const markKnownMany = async (cards, onUpdate) => {
+    const eligible = (cards ?? []).filter(canMarkKnown);
+    if (!userId || !eligible.length) return false;
+    setIsProcessing(true);
+    setError(null);
+
+    try {
+      const updates = eligible.map((card) => ({
+        user_id: userId,
+        deck_id: deckId,
+        card_id: card.id || card.card_id,
+        suspended: false,
+        ...knownProgress(),
+      }));
+
+      // Deck counts are refreshed by the progress table's trigger
+      const { error: progressError } = await supabase
+        .from(progressTable)
+        .upsert(updates, { onConflict: "user_id,card_id" });
+
+      if (progressError) throw progressError;
+
+      for (const [i, card] of eligible.entries()) {
+        await onUpdate?.({ ...card, ...updates[i], id: updates[i].card_id });
+      }
+      return true;
+    } catch (err) {
+      console.error("Mark as known failed:", err);
+      setError(t("deckDetails.markKnownFailed"));
+      return false;
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
   const deleteMany = async (cards, onUpdate) => {
     if (!userId || !cards?.length) return;
     setIsProcessing(true);
@@ -158,5 +198,5 @@ export const useBulkCardActions = ({
     }
   };
 
-  return { resetMany, deleteMany, isProcessing, error };
+  return { resetMany, deleteMany, markKnownMany, isProcessing, error };
 };

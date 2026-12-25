@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useDeckDetails } from "../hooks/useDeckDetails";
 import { useBulkCardActions } from "../hooks/useBulkCardActions";
+import { canMarkKnown } from "../../../utils/srs";
 import { PROGRESS } from "../../../utils/constants";
 import DeckHeaderSection from "../components/sections/DeckHeaderSection";
 import DeckStatsSection from "../components/sections/DeckStatsSection";
@@ -22,6 +23,7 @@ import {
   faXmark,
   faTrashCan,
   faRotateLeft,
+  faCircleCheck,
 } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 
@@ -42,9 +44,15 @@ export default function DeckDetails({ activeTheme }) {
   // ---- Multi-select state ----
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedCardIds, setSelectedCardIds] = useState(new Set());
-  const [pendingBulkAction, setPendingBulkAction] = useState(null); // "reset" | "delete" | null
+  const [pendingBulkAction, setPendingBulkAction] = useState(null); // "known" | "reset" | "delete" | null
 
-  const { resetMany, deleteMany, isProcessing } = useBulkCardActions({
+  const {
+    resetMany,
+    deleteMany,
+    markKnownMany,
+    isProcessing,
+    error: bulkError,
+  } = useBulkCardActions({
     deckId,
     userId: state.userId,
     studyMode,
@@ -57,6 +65,7 @@ export default function DeckDetails({ activeTheme }) {
   const selectedCards = state.visibleCards.filter((c) =>
     selectedCardIds.has(c.id || c.card_id),
   );
+  const knownCount = selectedCards.filter(canMarkKnown).length;
 
   const enterSelectionMode = (card) => {
     const id = card.id || card.card_id;
@@ -84,6 +93,13 @@ export default function DeckDetails({ activeTheme }) {
   };
 
   const handleConfirmBulkAction = async () => {
+    if (pendingBulkAction === "known") {
+      setPendingBulkAction(null);
+      // Keep the selection if it failed, so the error shows and they can retry
+      if (await markKnownMany(selectedCards, state.handleCardUpdate))
+        exitSelectionMode();
+      return;
+    }
     if (pendingBulkAction === "reset") {
       await resetMany(selectedCards, state.handleCardUpdate);
     } else if (pendingBulkAction === "delete") {
@@ -266,9 +282,14 @@ export default function DeckDetails({ activeTheme }) {
       {/* Bulk action bottom sheet */}
       {selectionMode && selectedCardIds.size > 0 && (
         <div
-          className={`fixed bottom-0 left-0 right-0 z-40 border-t px-4 py-3 md:py-4 flex items-center justify-between gap-3 ${activeTheme.background.secondary} ${activeTheme.border.card}`}
+          className={`fixed bottom-0 left-0 right-0 z-40 border-t px-4 py-3 md:py-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 ${activeTheme.background.secondary} ${activeTheme.border.card}`}
           style={{ boxShadow: "0 -4px 16px rgba(0,0,0,0.15)" }}
         >
+          {bulkError && (
+            <p className={`w-full text-xs ${activeTheme.text.danger}`}>
+              {bulkError}
+            </p>
+          )}
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
@@ -285,7 +306,18 @@ export default function DeckDetails({ activeTheme }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
+            {knownCount > 0 && (
+              <button
+                type="button"
+                disabled={isProcessing}
+                onClick={() => setPendingBulkAction("known")}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-colors disabled:opacity-50 bg-emerald-600 text-white hover:bg-emerald-700"
+              >
+                <FontAwesomeIcon icon={faCircleCheck} className="w-3 h-3" />
+                {t("deckDetails.markKnown")}
+              </button>
+            )}
             <button
               type="button"
               disabled={isProcessing}
@@ -313,23 +345,29 @@ export default function DeckDetails({ activeTheme }) {
       {pendingBulkAction && (
         <ConfirmationDialog
           title={
-            pendingBulkAction === "reset"
+            pendingBulkAction === "known"
+              ? t("deckDetails.markKnownTitle", { count: knownCount })
+              : pendingBulkAction === "reset"
               ? t("deckDetails.bulkResetTitle", { count: selectedCardIds.size })
               : t("deckDetails.bulkDeleteTitle", {
                   count: selectedCardIds.size,
                 })
           }
           description={
-            pendingBulkAction === "reset"
+            pendingBulkAction === "known"
+              ? t("deckDetails.markKnownBody")
+              : pendingBulkAction === "reset"
               ? t("deckDetails.bulkResetBody")
               : t("deckDetails.bulkDeleteBody")
           }
           confirmText={
-            pendingBulkAction === "reset"
+            pendingBulkAction === "known"
+              ? t("deckDetails.markKnown")
+              : pendingBulkAction === "reset"
               ? t("deckDetails.reset")
               : t("common.delete")
           }
-          variant={pendingBulkAction === "reset" ? "warning" : "danger"}
+          variant={pendingBulkAction === "delete" ? "danger" : "warning"}
           onConfirm={handleConfirmBulkAction}
           onCancel={() => setPendingBulkAction(null)}
           activeTheme={activeTheme}

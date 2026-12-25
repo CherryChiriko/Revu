@@ -69,7 +69,13 @@ const toFsrsCard = (card, now) =>
         reps: card.repetitions ?? 0,
         lapses: card.lapses ?? 0,
         state: card.fsrs_state ?? State.Review,
-        last_review: card.last_studied ? new Date(card.last_studied) : undefined,
+        // Cards marked as known were never studied, so count back from the due date.
+        last_review: card.last_studied
+          ? new Date(card.last_studied)
+          : new Date(
+              (card.due_date ? Date.parse(card.due_date) : now.getTime()) -
+                (card.review_interval ?? 0) * DAY_MS,
+            ),
       };
 
 // Returns the progress-row fields to save after rating a card.
@@ -89,6 +95,33 @@ export const computeReview = (card, rating, now = new Date()) => {
     difficulty: next.difficulty,
     fsrs_state: next.state,
     lapses: next.lapses,
+  };
+};
+
+// "I know this": a head start for a new card the user already knows. First check in
+// 3-5 weeks, spread out so a batch doesn't all come due on the same day; from there
+// the normal schedule takes over ("again" brings it back within days).
+// last_studied stays null: nothing was studied, so it must not count as activity.
+const KNOWN_MIN_DAYS = 21; // = MASTERY_THRESHOLDS.solidInterval, so it counts as "solid"
+const KNOWN_MAX_DAYS = 35;
+
+export const canMarkKnown = (card) => card.status === "new" && !card.suspended;
+
+export const knownProgress = (now = new Date()) => {
+  const interval =
+    KNOWN_MIN_DAYS +
+    Math.floor(Math.random() * (KNOWN_MAX_DAYS - KNOWN_MIN_DAYS + 1));
+  return {
+    ease_factor: 2.5,
+    stability: interval,
+    difficulty: 3,
+    fsrs_state: State.Review,
+    lapses: 0,
+    review_interval: interval,
+    repetitions: 1,
+    due_date: new Date(now.getTime() + interval * DAY_MS).toISOString(),
+    last_studied: null,
+    status: "waiting",
   };
 };
 

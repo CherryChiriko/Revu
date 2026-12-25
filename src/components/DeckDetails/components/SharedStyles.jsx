@@ -15,5 +15,5 @@ export const STATUS_TILE = {
     text: "text-indigo-400",
     label: "mastered",
   },
-  suspended: { dot: "bg-red-400", text: "text-red-400", label: "suspended" },
+  suspended: { dot: "bg-slate-500", text: "text-slate-500", label: "suspended" },
 };

@@ -2,7 +2,8 @@
 import React, { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faBan,
+  faPause,
+  faPlay,
   faCircleCheck,
   faPencil,
   faCheck,
@@ -10,6 +11,8 @@ import {
   faArrowRotateLeft,
 } from "@fortawesome/free-solid-svg-icons";
 import { useCardDetails } from "../hooks/useCardDetails";
+import { useBulkCardActions } from "../../DeckDetails/hooks/useBulkCardActions";
+import { canMarkKnown } from "../../../utils/srs";
 import { CardEdit } from "../components/CardEdit";
 import { CardInfo } from "../components/CardInfo";
 import { ModalTemplate } from "../../General/ui/ModalTemplate";
@@ -29,6 +32,20 @@ export default function CardDetails(props) {
   useEffect(() => {
     setCurrentCard(props.card);
   }, [props.card]);
+
+  const handleUpdate = (updatedCard) => {
+    if (updatedCard) {
+      setCurrentCard(updatedCard);
+    }
+    if (props.handleCardUpdate) props.handleCardUpdate(updatedCard);
+    if (props.onUpdate) props.onUpdate(updatedCard);
+  };
+
+  const {
+    markKnownMany,
+    isProcessing: isMarkingKnown,
+    error: knownError,
+  } = useBulkCardActions(props);
 
   const {
     isEditing,
@@ -54,13 +71,7 @@ export default function CardDetails(props) {
     ...props,
     card: currentCard,
     onClose,
-    onUpdate: (updatedCard) => {
-      if (updatedCard) {
-        setCurrentCard(updatedCard);
-      }
-      if (props.handleCardUpdate) props.handleCardUpdate(updatedCard);
-      if (props.onUpdate) props.onUpdate(updatedCard);
-    },
+    onUpdate: handleUpdate,
   });
 
   const isC = studyMode === "C";
@@ -119,7 +130,26 @@ export default function CardDetails(props) {
           <>
             <CardInfo card={currentCard} isC={isC} activeTheme={activeTheme} />
 
-            {/* Edit + Suspend — stack on mobile */}
+            {canMarkKnown(currentCard) && (
+              <div className="space-y-1.5">
+                <button
+                  type="button"
+                  onClick={() => markKnownMany([currentCard], handleUpdate)}
+                  disabled={isMarkingKnown || isToggling || !userId}
+                  className="w-full py-2.5 px-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50 bg-emerald-600 text-white hover:bg-emerald-700"
+                >
+                  <FontAwesomeIcon icon={faCircleCheck} className="text-xs" />
+                  {isMarkingKnown
+                    ? t("cardDetails.updating")
+                    : t("cardDetails.markKnown")}
+                </button>
+                <p className={`text-xs text-center ${activeTheme.text.muted}`}>
+                  {t("cardDetails.markKnownHint")}
+                </p>
+              </div>
+            )}
+
+            {/* Edit + Pause — stack on mobile */}
             <div className="flex flex-col md:flex-row gap-2">
               {!readOnly && <button
                 type="button"
@@ -133,15 +163,15 @@ export default function CardDetails(props) {
               <button
                 type="button"
                 onClick={toggleSuspension}
-                disabled={isToggling || !userId}
+                disabled={isToggling || isMarkingKnown || !userId}
                 className={`flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50 ${
                   currentCard.suspended
                     ? "bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25"
-                    : "bg-amber-500/15 text-amber-400 hover:bg-amber-500/25"
+                    : `border ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`
                 }`}
               >
                 <FontAwesomeIcon
-                  icon={currentCard.suspended ? faCircleCheck : faBan}
+                  icon={currentCard.suspended ? faPlay : faPause}
                   className="text-xs"
                 />
                 {isToggling
@@ -151,6 +181,13 @@ export default function CardDetails(props) {
                   : t("cardDetails.suspend")}
               </button>
             </div>
+            <p className={`!mt-1.5 text-xs text-center ${activeTheme.text.muted}`}>
+              {t(
+                currentCard.suspended
+                  ? "cardDetails.pausedHint"
+                  : "cardDetails.pauseHint",
+              )}
+            </p>
 
             {/* Danger Zone */}
             <div className="pt-4 border-t">
@@ -186,9 +223,9 @@ export default function CardDetails(props) {
 
         {/* Action tray */}
         <div className="pt-2 space-y-2">
-          {(toggleError || saveError) && (
+          {(toggleError || saveError || knownError) && (
             <p className={`text-xs ${activeTheme.text.danger} text-center`}>
-              {toggleError || saveError}
+              {toggleError || saveError || knownError}
             </p>
           )}
           {isEditing && (

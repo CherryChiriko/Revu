@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux"; // 🌟 ADDED to trigger
 import { supabase } from "../../../utils/supabaseClient";
 import { generateReading } from "../../Import/hooks/generateReading";
 import { hasCJKCharacter } from "../../../utils/cjkValidation";
+import { scheduleStatus } from "../../../utils/cardUtils";
 import { getTodayISO, getUserTimezone } from "../../../utils/dateHelper"; // 🌟 ADDED for timezone math
 import { fetchDeckCounts } from "../../../slices/deckSlice"; // 🌟 IMPORT your sync actions
 import { fetchDailyActivity } from "../../../slices/activitySlice";
@@ -140,7 +141,7 @@ export const useCardDetails = ({
         repetitions: card?.repetitions ?? 0,
         due_date: card?.due_date ?? null,
         last_studied: card?.last_studied ?? null,
-        status: card?.status || "new",
+        status: scheduleStatus(card ?? {}),
         suspended: nextSuspendedState,
       };
 
@@ -246,7 +247,9 @@ export const useCardDetails = ({
       if (currentStats) {
         const isLearned =
           previousStatus === "learned" ||
-          (card?.repetitions > 0 && previousStatus === "waiting");
+          (card?.repetitions > 0 &&
+            card?.last_studied && // null = marked as known, never studied
+            previousStatus === "waiting");
         const isReviewed =
           previousStatus === "review" || previousStatus === "reviewing";
 

@@ -525,7 +525,8 @@
     "due": "due",
     "waiting": "waiting",
     "new": "new",
-    "suspended": "suspended"
+    "suspended": "paused",
+    "mastered": "mastered"
   },
   "status": {
     "due_one": "{{count, number}} due",
@@ -534,8 +535,8 @@
     "waiting_other": "{{count, number}} waiting",
     "new_one": "{{count, number}} new",
     "new_other": "{{count, number}} new",
-    "suspended_one": "{{count, number}} suspended",
-    "suspended_other": "{{count, number}} suspended"
+    "suspended_one": "{{count, number}} paused",
+    "suspended_other": "{{count, number}} paused"
   },
   "masteryCount": {
     "familiar_one": "{{count, number}} familiar",
@@ -739,8 +740,12 @@
     "deleting": "Deleting…",
     "resetting": "Resetting…",
     "updating": "Updating…",
-    "reactivate": "Reactivate",
-    "suspend": "Suspend",
+    "reactivate": "Resume",
+    "suspend": "Pause",
+    "pauseHint": "Paused cards won't appear in your sessions until you resume them.",
+    "pausedHint": "This card won't appear in your sessions until you resume it.",
+    "markKnown": "I know this",
+    "markKnownHint": "Skips the learning stage. You'll see it again in 3 to 5 weeks, then less and less often.",
     "dangerZone": "Danger Zone",
     "resetProgress": "Reset Progress",
     "deleteCard": "Delete Card",
@@ -748,7 +753,7 @@
     "resetTitle": "Reset Spaced Repetition?",
     "deleteBody": "This completely removes the card and its review history from this deck. This action cannot be reversed.",
     "resetBody": "This clears the card's schedule, intervals and history, and makes it a new card again.",
-    "suspendFailed": "Could not update suspension status."
+    "suspendFailed": "Could not pause or resume this card."
   },
   "studyMode": {
     "A": "Standard",
@@ -806,6 +811,11 @@
     "reset": "Reset",
     "bulkResetTitle_one": "Reset {{count}} card?",
     "bulkResetTitle_other": "Reset {{count}} cards?",
+    "markKnown": "I know these",
+    "markKnownTitle_one": "Mark {{count}} card as known?",
+    "markKnownTitle_other": "Mark {{count}} cards as known?",
+    "markKnownBody": "They skip the learning stage. You'll see them again in 3 to 5 weeks, then less and less often. Only new cards that aren't paused are changed. You can undo this with Reset.",
+    "markKnownFailed": "Could not mark the selected cards as known.",
     "bulkDeleteTitle_one": "Delete {{count}} card?",
     "bulkDeleteTitle_other": "Delete {{count}} cards?",
     "bulkResetBody": "This clears all progress on the selected cards and returns them to New.",

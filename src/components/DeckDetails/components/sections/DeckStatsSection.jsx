@@ -16,6 +16,7 @@ export default function DeckStatsSection({
       <div className="flex gap-1.5 md:gap-2 overflow-x-auto overflow-y-visible pt-1 pb-2 px-0.5 scrollbar-hide">
         {STATUS_FILTERS.map((s) => {
           const active = activeFilter === s;
+          console.log("statusLabel", t(`statusLabel.${s}`));
           return (
             <button
               key={s}
