@@ -1,6 +1,7 @@
 {
   "0": "activitySlice.js",
   "1": "settingsSlice.js",
+  "2": "selectActiveTheme",
   "3": "dependencies",
   "4": "constants.js",
   "5": "FlipCard.jsx",
@@ -30,12 +31,13 @@
   "29": "tailwind.config.js",
   "30": "README.md",
   "31": "capacitor.config.ts",
-  "32": "useCharacter.js",
   "33": "devDependencies",
   "34": "index.ts",
   "35": "index.ts",
   "36": "index.ts",
   "37": "README.md",
   "38": "index.js",
-  "39": "selectActiveTheme"
+  "40": "ActivityPage.jsx",
+  "44": "CardGridSection.jsx",
+  "48": "ActivityPage.test.js"
 }

@@ -11,15 +11,19 @@ import {
   selectHasPracticedCharacterToday,
   selectTodayActivity,
 } from "../../../slices/activitySlice";
+import { supabase } from "../../../utils/supabaseClient";
 import { canUseFreeWeak } from "../../../utils/weakTaster";
 
-jest.mock("../../../utils/supabaseClient", () => ({ supabase: {} }));
+jest.mock("../../../utils/supabaseClient", () => ({
+  supabase: { rpc: jest.fn(), from: jest.fn() },
+}));
 
 // 12 hard, already studied cards (deck "d") and 7 new ones (deck "n") for a demo user, so nothing is sent to a server.
 const mockUser = "demo-user";
+let mockIsDemo = true;
 jest.mock("../../../utils/demoMode", () => ({
   ...jest.requireActual("../../../utils/demoMode"),
-  isDemoUserId: () => true,
+  isDemoUserId: () => mockIsDemo,
   demoCards: Array.from({ length: 19 }, (_, i) => ({
     id: `c${i}`, card_id: `c${i}`, deck_id: i < 12 ? "d" : "n",
     user_id: "demo-user", front: "f", back: "b",
@@ -109,5 +113,59 @@ test("finishing character learn sets the daily limit and counts the session once
   }
   expect(selectHasPracticedCharacterToday(store.getState())).toBe(true);
   expect(selectTodayActivity(store.getState()).cardsStudied).toBe(8);
+  await act(async () => root.unmount());
+});
+
+test("review events carry an integer rating, and a failed log does not stop the save", async () => {
+  localStorage.clear();
+  const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
+  supabase.rpc.mockImplementation(async (name) => ({
+    error: name.startsWith("log_") ? new Error("rejected") : null,
+  }));
+  const deck = { id: "d", deck_id: "d", study_mode: "C" };
+  const store = configureStore({
+    reducer: {
+      users: require("../../../slices/userSlice").default,
+      cards: require("../../../slices/cardSlice").default,
+      decks: require("../../../slices/deckSlice").default,
+      activity: require("../../../slices/activitySlice").default,
+      settings: () => ({ reviewLimit: 4, learnLimit: 5 }),
+    },
+    middleware: (d) => d({ serializableCheck: false, immutableCheck: false }),
+  });
+  let session;
+  const Probe = () => {
+    session = useStudySession({ deck, navMode: "weak", userId: mockUser });
+    return null;
+  };
+  const root = createRoot(document.createElement("div"));
+  await act(async () =>
+    root.render(
+      <Provider store={store}>
+        <MemoryRouter><Probe /></MemoryRouter>
+      </Provider>,
+    ),
+  );
+  expect(session.cards).toHaveLength(4);
+  // Cards are loaded from the demo data; from here on the hook sees a real user.
+  mockIsDemo = false;
+  supabase.from.mockReturnValue({ upsert: async () => ({ error: null }) });
+  await act(async () => session.handleCharacterComplete("难", 2));
+  for (const rating of ["again", "hard", "good", "easy"]) {
+    await act(async () => session.handleRate(rating));
+  }
+  mockIsDemo = true;
+
+  const calls = Object.fromEntries(supabase.rpc.mock.calls);
+  expect(calls.log_card_review_events.p_events.map((e) => e.rating)).toEqual([1, 2, 3, 4]);
+  expect(calls.log_character_practice_events.p_events).toMatchObject([
+    { character: "难", mistake_count: 2, session_type: "review" },
+  ]);
+  expect(calls).toHaveProperty("update_streaks_after_session");
+  expect(consoleError).toHaveBeenCalledWith(
+    "Failed to batch log card review events:",
+    expect.any(Error),
+  );
+  consoleError.mockRestore();
   await act(async () => root.unmount());
 });

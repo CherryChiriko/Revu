@@ -33,6 +33,9 @@ import { isDemoUserId } from "../../../utils/demoMode";
 import { TIER_LIMITS } from "../../../utils/tierLimits";
 import { canUseFreeWeak, markFreeWeakUsed } from "../../../utils/weakTaster";
 
+// Ratings as stored in card_review_events (INT column)
+const RATING_VALUE = { again: 1, hard: 2, good: 3, easy: 4 };
+
 const REVIEW_PHASE = [{ displayState: "quiz", allowRating: true }];
 
 const shuffleArray = (array) => {
@@ -254,7 +257,7 @@ export default function useStudySession({ deck, navMode, userId }) {
           deck_id: currentCard.deck_id || deck?.id,
           study_mode: deck?.study_mode || "A",
           session_type: sessionMode,
-          rating,
+          rating: RATING_VALUE[rating],
           reviewed_at: new Date().toISOString(),
         });
       }
@@ -299,7 +302,10 @@ export default function useStudySession({ deck, navMode, userId }) {
     const characterEventsSnapshot = [...characterEventsRef.current];
 
     // Saving changes `deck`, which re-runs this effect: clear first so a session is saved only once.
+    // The event queues too, or a late clear would drop events of the next session.
     setSessionUpdates([]);
+    reviewEventsRef.current = [];
+    characterEventsRef.current = [];
 
     const runUpdates = async () => {
       try {
@@ -338,18 +344,17 @@ export default function useStudySession({ deck, navMode, userId }) {
             dispatch(fetchUserProfile(resolvedUserId)),
           ]);
 
-          reviewEventsRef.current = [];
-          characterEventsRef.current = [];
           return;
         }
 
         // 1. Flush fine-grained card review events
         if (reviewEventsSnapshot.length > 0) {
           try {
-            await supabase.rpc("log_card_review_events", {
+            // rpc() reports a failure in `error`, it does not throw
+            const { error } = await supabase.rpc("log_card_review_events", {
               p_events: reviewEventsSnapshot,
             });
-            reviewEventsRef.current = [];
+            if (error) throw error;
           } catch (eventErr) {
             console.error("Failed to batch log card review events:", eventErr);
           }
@@ -358,10 +363,11 @@ export default function useStudySession({ deck, navMode, userId }) {
         // 2. Flush character practice events
         if (characterEventsSnapshot.length > 0) {
           try {
-            await supabase.rpc("log_character_practice_events", {
-              p_events: characterEventsSnapshot,
-            });
-            characterEventsRef.current = [];
+            const { error } = await supabase.rpc(
+              "log_character_practice_events",
+              { p_events: characterEventsSnapshot },
+            );
+            if (error) throw error;
           } catch (eventErr) {
             console.error(
               "Failed to batch log character practice events:",

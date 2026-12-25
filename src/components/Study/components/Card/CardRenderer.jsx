@@ -20,6 +20,7 @@ const CardRenderer = ({
   onReveal,
   onRate,
   onPassComplete,
+  onCharacterComplete,
   autoFlipEnabled = false,
   autoFlipDelay = 3000,
   strokeAnimationSpeed = 1,
@@ -56,6 +57,7 @@ const CardRenderer = ({
           allowRating={allowRating}
           getRatingFromMistakes={getRatingFromMistakes}
           onPassComplete={onPassComplete}
+          onCharacterComplete={onCharacterComplete}
           strokeAnimationSpeed={strokeAnimationSpeed}
           language={language}
         />

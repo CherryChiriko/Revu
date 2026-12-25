@@ -7,22 +7,17 @@ import {
   faChartLine,
   faFire,
   faGaugeHigh,
-  faLayerGroup,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   selectActiveDaysCount,
   selectTotalActivity,
 } from "../../../slices/activitySlice";
-import {
-  selectDecks,
-  selectTotalFamiliarCards,
-  selectTotalMasteredCards,
-  selectTotalSolidCards,
-} from "../../../slices/deckSlice";
-import { selectGlobalStreakState } from "../../../slices/streakSlice";
+import { selectIsProUser, selectUserProfile } from "../../../slices/userSlice";
 
 import { useActivityAnalytics } from "../hooks/useActivityAnalytics";
-import useLearningAnalytics from "../../../hooks/useLearningAnalytics"; // Import the custom hook
+import { ColumnChart } from "../components/ColumnChart";
+import { LearningInsights } from "../components/LearningInsights";
+import { LockedInsights } from "../components/LockedInsights";
 
 import Header from "../../General/ui/Header";
 import { SettingCard } from "../../General/ui/SettingCard";
@@ -34,12 +29,8 @@ import { useTranslation } from "react-i18next";
 export default function ActivityPage() {
   const totalActivity = useSelector(selectTotalActivity);
   const activeDays = useSelector(selectActiveDaysCount);
-  const decks = useSelector(selectDecks);
-  const familiarCards = useSelector(selectTotalFamiliarCards);
-  const solidCards = useSelector(selectTotalSolidCards);
-  const masteredCards = useSelector(selectTotalMasteredCards);
-  const streakState = useSelector(selectGlobalStreakState);
-  const userId = useSelector((state) => state.auth?.user?.id);
+  const profile = useSelector(selectUserProfile);
+  const isPro = useSelector(selectIsProUser);
   const { t } = useTranslation();
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
@@ -48,22 +39,98 @@ export default function ActivityPage() {
     consistencyScore,
     averageCardsPerActiveDay,
     recentDays,
+    maxDailyCards,
+    characterDeckCount,
+    familiarCards,
+    solidCards,
+    masteredCards,
     currentStreak,
     bestStreak,
+    streakState,
   } = useActivityAnalytics(14);
 
-  // Get learning analytics details
-  const { troubleCharacters, isLoading: isAnalyticsLoading } =
-    useLearningAnalytics(userId);
+  const card = { activeTheme, isMobile };
+  const hasCharacterDeck = characterDeckCount > 0;
+  const Insights = isPro ? LearningInsights : LockedInsights;
 
-  const maxDailyCards = Math.max(
-    1,
-    ...recentDays.map((day) => day.cardsStudied || 0),
-  );
+  const stats = [
+    {
+      icon: faCalendarDays,
+      title: t("activity.activeDays"),
+      value: formatNumber(activeDays),
+      detail: t("activity.consistency", {
+        value: formatPercent(consistencyScore / 100),
+      }),
+    },
+    {
+      icon: faBookOpen,
+      title: t("activity.cardsStudied"),
+      value: formatNumber(totalActivity.cardsStudied),
+      detail: t("activity.learnedReviewed", {
+        learned: totalActivity.cardsLearned,
+        reviewed: totalActivity.cardsReviewed,
+      }),
+    },
+    {
+      icon: faGaugeHigh,
+      title: t("activity.cardsPerDay"),
+      value: formatNumber(averageCardsPerActiveDay),
+      detail: t("activity.avgActiveDay"),
+    },
+    {
+      icon: faFire,
+      title: t("activity.bestStreak"),
+      value: t("dashboard.streakValue", { count: bestStreak || 0 }),
+      detail: t("activity.streakNow", {
+        value: t("dashboard.streakValue", { count: currentStreak || 0 }),
+        state: t(`activity.streakState.${streakState}`, streakState),
+      }),
+    },
+  ];
 
-  const characterDeckCount = decks.filter(
-    (deck) => deck.study_mode === "C",
-  ).length;
+  // Same order as the bars, bottom to top
+  const legend = [
+    { label: t("activity.learned"), colorClass: activeTheme.background.accent2 },
+    { label: t("activity.reviewed"), colorClass: activeTheme.background.accent1 },
+  ];
+
+  const recentColumns = recentDays.map((day) => ({
+    key: day.date,
+    label: `${t("activity.dayTitle", {
+      date: formatDateKey(day.date),
+      count: day.cardsStudied,
+    })} (${t("activity.learnedReviewed", {
+      learned: day.cardsLearned,
+      reviewed: day.cardsReviewed,
+    })})`,
+    value:
+      day.cardsStudied > 0 &&
+      formatNumber(day.cardsStudied, undefined, { notation: "compact" }),
+    tick: formatDateKey(day.date, { day: "numeric" }),
+    segments: [
+      {
+        colorClass: activeTheme.background.accent1,
+        ratio: day.cardsReviewed / maxDailyCards,
+      },
+      {
+        colorClass: activeTheme.background.accent2,
+        ratio: day.cardsLearned / maxDailyCards,
+      },
+    ],
+  }));
+
+  const studiedCards = familiarCards + solidCards + masteredCards;
+  const masterySegments = [
+    ["familiar", familiarCards, activeTheme.background.accent1],
+    ["solid", solidCards, activeTheme.background.accent2],
+    ["mastered", masteredCards, activeTheme.background.accent3],
+  ].map(([key, count, colorClass]) => ({
+    key,
+    label: t(`mastery.${key}`),
+    legend: t(`masteryCount.${key}`, { count }),
+    count,
+    colorClass,
+  }));
 
   return (
     <div
@@ -78,293 +145,86 @@ export default function ActivityPage() {
 
         {/* Stats row */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3">
-          <SettingCard
-            icon={faCalendarDays}
-            title={t("activity.activeDays")}
-            activeTheme={activeTheme}
-            isMobile={isMobile}
-          >
-            <div className="flex flex-col items-center text-center">
-              <h3
-                className={`${activeTheme.text.primary} text-xl md:text-3xl font-black leading-none`}
-              >
-                {activeDays}
-              </h3>
-              <p
-                className={`${activeTheme.text.secondary} text-[11px] md:text-sm mt-1 leading-tight`}
-              >
-                {t("activity.consistency", { value: formatPercent(consistencyScore / 100) })}
-              </p>
-            </div>
-          </SettingCard>
-
-          <SettingCard
-            icon={faBookOpen}
-            title={t("activity.cardsStudied")}
-            activeTheme={activeTheme}
-            isMobile={isMobile}
-          >
-            <div className="flex flex-col items-center text-center">
-              <h3
-                className={`${activeTheme.text.primary} text-xl md:text-3xl font-black leading-none`}
-              >
-                {totalActivity.cardsStudied}
-              </h3>
-              <p
-                className={`${activeTheme.text.secondary} text-[11px] md:text-sm mt-1 leading-tight`}
-              >
-                {t("activity.learnedReviewed", { learned: totalActivity.cardsLearned, reviewed: totalActivity.cardsReviewed })}
-              </p>
-            </div>
-          </SettingCard>
-
-          <SettingCard
-            icon={faGaugeHigh}
-            title={t("activity.cardsPerDay")}
-            activeTheme={activeTheme}
-            isMobile={isMobile}
-          >
-            <div className="flex flex-col items-center text-center">
-              <h3
-                className={`${activeTheme.text.primary} text-xl md:text-3xl font-black leading-none`}
-              >
-                {formatNumber(averageCardsPerActiveDay)}
-              </h3>
-              <p
-                className={`${activeTheme.text.secondary} text-[11px] md:text-sm mt-1 leading-tight`}
-              >
-                {t("activity.avgActiveDay")}
-              </p>
-            </div>
-          </SettingCard>
-
-          <SettingCard
-            icon={faFire}
-            title={t("activity.bestStreak")}
-            activeTheme={activeTheme}
-            isMobile={isMobile}
-          >
-            <div className="flex flex-col items-center text-center">
-              <h3
-                className={`${activeTheme.text.primary} text-xl md:text-3xl font-black leading-none`}
-              >
-                {t("dashboard.streakValue", { count: bestStreak || 0 })}
-              </h3>
-              <p
-                className={`${activeTheme.text.secondary} text-[11px] md:text-sm mt-1 leading-tight`}
-              >
-                {t("activity.streakNow", { value: t("dashboard.streakValue", { count: currentStreak || 0 }), state: t(`activity.streakState.${streakState}`, streakState) })}
-              </p>
-            </div>
-          </SettingCard>
+          {stats.map(({ icon, title, value, detail }) => (
+            <SettingCard key={title} icon={icon} title={title} {...card}>
+              <div className="flex flex-col items-center text-center">
+                <p className="text-xl md:text-3xl font-black leading-none">
+                  {value}
+                </p>
+                <p
+                  className={`${activeTheme.text.secondary} text-[11px] md:text-sm mt-1 leading-tight`}
+                >
+                  {detail}
+                </p>
+              </div>
+            </SettingCard>
+          ))}
         </div>
 
-        {/* Bottom section */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
-          {/* Recent Work chart */}
-          <SettingCard
-            icon={faChartLine}
-            title={t("activity.recentWork")}
-            activeTheme={activeTheme}
-            isMobile={isMobile}
-          >
-            <div className="flex items-end gap-1.5 md:gap-2 h-40 md:h-56">
-              {recentDays.map((day) => {
-                const learnedHeight = `${Math.max(
-                  0,
-                  (day.cardsLearned / maxDailyCards) * 100,
-                )}%`;
-                const reviewedHeight = `${Math.max(
-                  0,
-                  (day.cardsReviewed / maxDailyCards) * 100,
-                )}%`;
-                const inactive = day.cardsStudied === 0;
-
-                return (
-                  <div
-                    key={day.date}
-                    className="flex-1 h-full flex flex-col justify-end min-w-0"
-                  >
-                    <div
-                      title={t("activity.dayTitle", {
-                        date: formatDateKey(day.date),
-                        count: day.cardsStudied,
-                      })}
-                      className={`h-full rounded-md md:rounded-lg flex flex-col justify-end overflow-hidden ${activeTheme.background.canvas}`}
-                    >
-                      <div
-                        className={
-                          inactive
-                            ? activeTheme.background.track
-                            : activeTheme.background.accent1
-                        }
-                        style={{ height: reviewedHeight }}
-                      />
-                      <div
-                        className={
-                          inactive
-                            ? activeTheme.background.track
-                            : activeTheme.background.accent2
-                        }
-                        style={{ height: learnedHeight }}
-                      />
-                    </div>
-                    <span
-                      className={`${activeTheme.text.secondary} text-[10px] md:text-[11px] mt-1.5 md:mt-2 text-center`}
-                    >
-                      {formatDateKey(day.date, { day: "numeric" })}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div
-              className={`${activeTheme.text.secondary} flex gap-4 text-xs md:text-sm mt-3 md:mt-4`}
+          <div className="grid lg:col-span-2">
+            <SettingCard
+              icon={faChartLine}
+              title={t("activity.recentWork")}
+              {...card}
             >
-              <span className="flex items-center gap-1.5">
-                <span
-                  className={`inline-block w-3 h-3 rounded-sm ${activeTheme.background.accent2}`}
-                />
-                {t("activity.learned")}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span
-                  className={`inline-block w-3 h-3 rounded-sm ${activeTheme.background.accent1}`}
-                />
-                {t("activity.reviewed")}
-              </span>
-            </div>
-          </SettingCard>
+              <div>
+                <ColumnChart columns={recentColumns} activeTheme={activeTheme} />
+                <div
+                  className={`${activeTheme.text.secondary} flex gap-4 text-xs md:text-sm mt-3 md:mt-4`}
+                >
+                  {legend.map(({ label, colorClass }) => (
+                    <span key={label} className="flex items-center gap-1.5">
+                      <span
+                        className={`inline-block w-3 h-3 rounded-sm ${colorClass}`}
+                      />
+                      {label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </SettingCard>
+          </div>
 
-          {/* Mastery */}
           <SettingCard
             title={t("activity.masteryProgress")}
             icon={faBullseye}
-            activeTheme={activeTheme}
-            isMobile={isMobile}
+            {...card}
           >
-            <div className="space-y-4 md:space-y-5">
-              {(() => {
-                const total = familiarCards + solidCards + masteredCards;
-                const masteredPct = total
-                  ? Math.round((masteredCards / total) * 100)
-                  : 0;
-
-                const segments = [
-                  {
-                    key: "familiar",
-                    label: t("mastery.familiar"),
-                    legend: t("masteryCount.familiar", { count: familiarCards }),
-                    count: familiarCards,
-                    colorClass: activeTheme.background.accent1,
-                  },
-                  {
-                    key: "solid",
-                    label: t("mastery.solid"),
-                    legend: t("masteryCount.solid", { count: solidCards }),
-                    count: solidCards,
-                    colorClass: activeTheme.background.accent2,
-                  },
-                  {
-                    key: "mastered",
-                    label: t("mastery.mastered"),
-                    legend: t("masteryCount.mastered", { count: masteredCards }),
-                    count: masteredCards,
-                    colorClass: activeTheme.background.accent3,
-                  },
-                ];
-
-                return (
-                  <>
-                    <div className="text-center">
-                      <h3
-                        className={`${activeTheme.text.primary} text-2xl md:text-3xl font-black`}
-                      >
-                        {formatPercent(masteredPct / 100)}
-                      </h3>
-                      <p
-                        className={`${activeTheme.text.secondary} text-xs md:text-sm mt-1`}
-                      >
-                        {t("activity.masteredOf", { count: masteredCards, total })}
-                      </p>
-                    </div>
-
-                    <SegmentedBar
-                      segments={segments}
-                      total={total}
-                      activeTheme={activeTheme}
-                      showLegend={true}
-                    />
-                  </>
-                );
-              })()}
-
+            <div className="text-center">
+              <p className="text-2xl md:text-3xl font-black">
+                {formatPercent(studiedCards ? masteredCards / studiedCards : 0)}
+              </p>
               <p
-                className={`${activeTheme.text.muted} text-[11px] md:text-xs text-center leading-relaxed`}
+                className={`${activeTheme.text.secondary} text-xs md:text-sm mt-1`}
               >
-                {t("activity.masteryHint")}
+                {t("activity.masteredOf", {
+                  count: masteredCards,
+                  total: studiedCards,
+                })}
               </p>
             </div>
-          </SettingCard>
-
-          {/* Connected Character Accuracy Card */}
-          <SettingCard
-            title={t("activity.charAccuracy")}
-            icon={faLayerGroup}
-            activeTheme={activeTheme}
-            isMobile={isMobile}
-          >
-            <div
-              className={`${activeTheme.background.canvas} rounded-xl p-4 md:p-5`}
+            <SegmentedBar
+              segments={masterySegments}
+              total={studiedCards}
+              activeTheme={activeTheme}
+            />
+            <p
+              className={`${activeTheme.text.secondary} text-[11px] md:text-xs text-center leading-relaxed`}
             >
-              {characterDeckCount === 0 ? (
-                <div>
-                  <p className="text-xl font-bold">{t("activity.noCharDecks")}</p>
-                  <p
-                    className={`${activeTheme.text.secondary} mt-2 text-xs md:text-sm leading-relaxed`}
-                  >
-                    {t("activity.noCharDecksHint")}
-                  </p>
-                </div>
-              ) : isAnalyticsLoading ? (
-                <p className={`${activeTheme.text.secondary} text-sm`}>
-                  {t("activity.loadingChars")}
-                </p>
-              ) : troubleCharacters.length > 0 ? (
-                <div className="space-y-3">
-                  <p className="text-sm font-semibold">
-                    {t("activity.needPractice")}
-                  </p>
-                  <div className="space-y-2 max-h-48 overflow-y-auto">
-                    {troubleCharacters.map((char) => (
-                      <div
-                        key={char.character}
-                        className="flex justify-between items-center text-xs md:text-sm border-b border-gray-700/20 pb-1"
-                      >
-                        <span className="text-lg font-bold">
-                          {char.character}
-                        </span>
-                        <span className={`${activeTheme.text.secondary}`}>
-                          {t("activity.charStats", { mistakes: formatNumber(char.avgMistakes), accuracy: formatPercent(char.accuracyPercentage / 100) })}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div>
-                  <p className="text-2xl font-black">{t("activity.highAccuracy")}</p>
-                  <p
-                    className={`${activeTheme.text.secondary} mt-2 text-xs md:text-sm leading-relaxed`}
-                  >
-                    {t("activity.highAccuracyHint")}
-                  </p>
-                </div>
-              )}
-            </div>
+              {t("activity.masteryHint")}
+            </p>
           </SettingCard>
         </div>
+
+        {/* The plan is unknown until the profile loads: show neither version before that */}
+        {profile && (
+          <Insights
+            userId={profile.id}
+            hasCharacterDeck={hasCharacterDeck}
+            {...card}
+          />
+        )}
       </div>
     </div>
   );

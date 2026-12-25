@@ -69,6 +69,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
     onReveal,
     handleRate,
     handlePassComplete,
+    handleCharacterComplete,
     exitSession,
     status,
   } = session;
@@ -246,6 +247,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
             onReveal={onReveal}
             onRate={handleRate}
             onPassComplete={handlePassComplete}
+            onCharacterComplete={handleCharacterComplete}
             autoFlipEnabled={autoFlipEnabled}
             autoFlipDelay={autoFlipDelay}
             strokeAnimationSpeed={strokeAnimationSpeed}

@@ -1,7 +1,7 @@
 {
   "0": "activitySlice.js",
   "1": "settingsSlice.js",
-  "2": "deckSlice.js",
+  "2": "selectActiveTheme",
   "3": "dependencies",
   "4": "constants.js",
   "5": "FlipCard.jsx",
@@ -39,8 +39,16 @@
   "37": "README.md",
   "38": "index.js",
   "39": "selectActiveTheme",
-  "40": "srs.js",
-  "41": "CardGridSection.jsx",
-  "42": "cardSlice.js",
-  "43": "progressSlice.js"
+  "40": "ActivityPage.jsx",
+  "41": "BrowseDecksView.jsx",
+  "42": "CardInfo.jsx",
+  "43": "srs.js",
+  "44": "CardGridSection.jsx",
+  "45": "store.js",
+  "46": "selectUserProfile",
+  "47": "useUpgradeToPro.js",
+  "48": "ActivityPage.test.js",
+  "49": "ImportPublicDeck.test.js",
+  "50": "progressSlice.js",
+  "51": "StatsLoader.jsx"
 }

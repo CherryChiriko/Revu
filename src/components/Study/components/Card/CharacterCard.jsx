@@ -21,6 +21,7 @@ const CharacterCard = ({
   onRate,
   getRatingFromMistakes,
   onPassComplete,
+  onCharacterComplete,
   language,
 }) => {
   const { autoPlayAudio } = useSelector(selectSettings);
@@ -54,6 +55,7 @@ const CharacterCard = ({
     onReveal,
     displayState,
     playAudio,
+    onCharacterComplete,
   });
 
   const showContinueButtons = useMemo(() => {

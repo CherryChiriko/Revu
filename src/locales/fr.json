@@ -306,6 +306,7 @@
         "characters": "Autant de nouveaux caractères que vous voulez",
         "weak": "Sessions de cartes difficiles illimitées, à tout moment",
         "imports": "Imports CSV, Excel et boutique illimités",
+        "analytics": "Analyse de l’apprentissage : taux de mémorisation, évolution et paquets les moins bien mémorisés",
         "audio": "Audio à voix naturelle",
         "look": "Thèmes supplémentaires, tous les avatars, import de photos et couvertures de paquets"
       },
@@ -482,7 +483,7 @@
     "createDeck": "Créer un paquet"
   },
   "activity": {
-    "description": "Suivez vos séries, l’historique de vos révisions et vos statistiques de mémorisation quotidiennes.",
+    "description": "Vos jours d’étude, vos séries et la progression de vos cartes.",
     "activeDays": "Jours actifs",
     "consistency": "{{value}} de régularité",
     "cardsStudied": "Cartes étudiées",
@@ -505,14 +506,39 @@
     "masteredOf_one": "{{count, number}} carte maîtrisée sur {{total, number}} étudiées",
     "masteredOf_other": "{{count, number}} cartes maîtrisées sur {{total, number}} étudiées",
     "masteryHint": "La maîtrise reflète la solidité d’un souvenir : de « familière » à « solide », puis « maîtrisée ».",
-    "charAccuracy": "Précision des caractères",
-    "noCharDecks": "Aucun paquet de caractères",
-    "noCharDecksHint": "Dès que vous étudierez des paquets de caractères, ce panneau affichera votre précision d’écriture et vos points faibles.",
-    "loadingChars": "Chargement des données de caractères…",
-    "needPractice": "Caractères à retravailler :",
-    "charStats": "{{mistakes}} erreurs en moyenne ({{accuracy}} de précision)",
-    "highAccuracy": "Excellente précision !",
-    "highAccuracyHint": "Aucun caractère problématique détecté lors des dernières révisions. Continuez comme ça !"
+    "insights": {
+      "title": "Analyse de l’apprentissage",
+      "lockedDescription": "Voyez ce que vous retenez de vos cartes et sur quoi vous concentrer.",
+      "features": {
+        "0": "Taux de mémorisation sur 7, 30 ou 90 jours, et son évolution",
+        "1": "La répartition de vos réponses : À revoir, Difficile, Bien ou Facile",
+        "2": "Les paquets que vous oubliez le plus"
+      },
+      "characterFeature": "Les caractères sur lesquels vous faites le plus d’erreurs",
+      "paywallTitle": "Sachez quoi retravailler",
+      "paywallDescription": "Avec Pro, vos réponses en révision montrent clairement ce que vous retenez et ce que vous oubliez.",
+      "range": "Période",
+      "days_one": "{{count, number}} jour",
+      "days_other": "{{count, number}} jours",
+      "error": "Impossible de charger votre analyse.",
+      "empty": "Rien à afficher sur cette période pour le moment",
+      "emptyHint": "Votre analyse apparaîtra ici après vos prochaines révisions.",
+      "recall": "Taux de mémorisation",
+      "recallHint": "Part de vos réponses en révision qui ne sont pas « À revoir ». Le premier apprentissage n’est pas compté.",
+      "trend": "Évolution de la mémorisation",
+      "trendPoint_one": "{{date}} : {{rate}} de mémorisation, {{count, number}} réponse",
+      "trendPoint_other": "{{date}} : {{rate}} de mémorisation, {{count, number}} réponses",
+      "trendNone": "{{date}} : aucune révision",
+      "weakDecks": "Paquets les moins bien mémorisés",
+      "weakDecksHint_one": "Du taux le plus bas au plus élevé. Seuls les paquets ayant au moins {{count, number}} réponse en révision sur la période sont classés.",
+      "weakDecksHint_other": "Du taux le plus bas au plus élevé. Seuls les paquets ayant au moins {{count, number}} réponses en révision sur la période sont classés.",
+      "answers_one": "{{count, number}} réponse",
+      "answers_other": "{{count, number}} réponses",
+      "characters": "Caractères à retravailler",
+      "characterStats": "Erreurs en moyenne : {{mistakes}} · écrit sans erreur dans {{accuracy}} des cas",
+      "charactersGood": "Aucun caractère ne ressort : vous faites peu d’erreurs en écrivant de mémoire.",
+      "charactersEmpty": "Écrivez quelques caractères de mémoire : les plus difficiles apparaîtront ici."
+    }
   },
   "mastery": {
     "new": "nouvelles",

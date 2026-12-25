@@ -39,6 +39,7 @@ export const plans = [
       { key: "characters" },
       { key: "weak" },
       { key: "imports" },
+      { key: "analytics" },
       { key: "audio" },
       { key: "look" },
     ],

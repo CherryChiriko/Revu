@@ -85,7 +85,10 @@ export function useCharacterFlow({
 
   // Handles character completion/reveal (either auto in outline or on-complete in quiz)
   const handleReveal = useCallback(
-    (mistakes = 0) => {
+    (quizMistakes) => {
+      // Skipping a quiz character means not knowing it: Infinity survives the word's
+      // average, so the whole card is rated Again. The outline phase isn't a test.
+      const mistakes = quizMistakes ?? (displayState === "quiz" ? Infinity : 0);
       const generation = phaseGenerationRef.current;
 
       // Clear any pending triggers safely
@@ -100,8 +103,10 @@ export function useCharacterFlow({
       setMistakeList((prev) => [...prev, mistakes]);
       setCompletedChars((prev) => [...prev, currentCharacter]);
 
-      // 👈 CRITICAL FIX: Emit event for analytics logging
-      onCharacterComplete?.(currentCharacter, mistakes);
+      // Only the quiz counts mistakes; a tap on Reveal or the outline phase is not a written attempt.
+      if (quizMistakes !== undefined) {
+        onCharacterComplete?.(currentCharacter, quizMistakes);
+      }
 
       // Audio plays for the whole word: at the start of the phase (above) and
       // once more when the last character is done — never per character.

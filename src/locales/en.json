@@ -306,6 +306,7 @@
         "characters": "Learn as many new characters as you want",
         "weak": "Unlimited Weak Cards sessions: drill your hardest cards any time",
         "imports": "Unlimited CSV, Excel and marketplace imports",
+        "analytics": "Learning insights: recall rate, trend and weakest decks",
         "audio": "Natural voice audio",
         "look": "Extra themes, all avatars, photo upload and deck covers"
       },
@@ -482,7 +483,7 @@
     "createDeck": "Create Deck"
   },
   "activity": {
-    "description": "Track your learning streaks, historical review data, and daily retention metrics.",
+    "description": "Your study days, streaks and card progress.",
     "activeDays": "Active Days",
     "consistency": "{{value}} consistency",
     "cardsStudied": "Cards Studied",
@@ -505,14 +506,39 @@
     "masteredOf_one": "{{count, number}} of {{total, number}} studied cards mastered",
     "masteredOf_other": "{{count, number}} of {{total, number}} studied cards mastered",
     "masteryHint": "Mastery reflects how resilient a memory has become — moving from “familiar” to “solid” and finally “mastered”.",
-    "charAccuracy": "Character Accuracy",
-    "noCharDecks": "No character decks",
-    "noCharDecksHint": "Once you study character decks, this panel will display writing accuracy and trouble areas.",
-    "loadingChars": "Loading character data…",
-    "needPractice": "Characters Needing Practice:",
-    "charStats": "{{mistakes}} avg mistakes ({{accuracy}} accuracy)",
-    "highAccuracy": "High Accuracy!",
-    "highAccuracyHint": "No problem characters detected in recent review cycles. Keep up the good work!"
+    "insights": {
+      "title": "Learning insights",
+      "lockedDescription": "See how well you remember your cards, and where to focus next.",
+      "features": {
+        "0": "Recall rate over 7, 30 or 90 days, and how it changes",
+        "1": "How often you answer Again, Hard, Good or Easy",
+        "2": "The decks you forget most"
+      },
+      "characterFeature": "The characters you make the most mistakes on",
+      "paywallTitle": "Know what to work on next",
+      "paywallDescription": "Pro turns your review answers into a clear picture of what you remember and what you forget.",
+      "range": "Time range",
+      "days_one": "{{count, number}} day",
+      "days_other": "{{count, number}} days",
+      "error": "We couldn’t load your insights.",
+      "empty": "Nothing to show for this period yet",
+      "emptyHint": "Insights appear here after your next few reviews.",
+      "recall": "Recall rate",
+      "recallHint": "Share of review answers you didn’t rate “Again”. First-time learning isn’t counted.",
+      "trend": "Recall over time",
+      "trendPoint_one": "{{date}}: {{rate}} recall, {{count, number}} answer",
+      "trendPoint_other": "{{date}}: {{rate}} recall, {{count, number}} answers",
+      "trendNone": "{{date}}: no reviews",
+      "weakDecks": "Weakest decks",
+      "weakDecksHint_one": "Lowest recall first. Only decks with at least {{count, number}} review answer in this period are ranked.",
+      "weakDecksHint_other": "Lowest recall first. Only decks with at least {{count, number}} review answers in this period are ranked.",
+      "answers_one": "{{count, number}} answer",
+      "answers_other": "{{count, number}} answers",
+      "characters": "Characters to practice",
+      "characterStats": "Average mistakes: {{mistakes}} · written without a mistake {{accuracy}} of the time",
+      "charactersGood": "No character stands out: you make few mistakes when writing from memory.",
+      "charactersEmpty": "Write a few characters from memory and the hardest ones will appear here."
+    }
   },
   "mastery": {
     "new": "new",
