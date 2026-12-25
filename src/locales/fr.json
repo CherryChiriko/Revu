@@ -228,7 +228,7 @@
       },
       "s3": {
         "title": "Gérer vos cartes",
-        "body": "Cliquez sur une carte pour ouvrir son panneau de détails.\nVous pourrez y voir sa progression, modifier le recto et le verso, ou la supprimer."
+        "body": "Cliquez sur une carte pour ouvrir son panneau de détails.\nVous pourrez y voir sa progression, modifier le recto et le verso, ou la supprimer.\nPour agir sur plusieurs cartes à la fois, touchez Sélectionner (ou appuyez longuement sur une carte) et choisissez-les."
       }
     },
     "dashboard": {
@@ -805,6 +805,7 @@
     "noMatches": "Aucune carte correspondante.",
     "loadMore": "Charger plus",
     "cancelSelection": "Annuler la sélection",
+    "select": "Sélectionner",
     "selectCards": "Sélectionner des cartes",
     "selected_one": "{{count}} sélectionnée",
     "selected_other": "{{count}} sélectionnées",
@@ -821,6 +822,7 @@
     "bulkResetBody": "Cela efface toute la progression des cartes sélectionnées, qui redeviennent nouvelles.",
     "bulkDeleteBody": "Cela supprime définitivement les cartes sélectionnées et leur progression. Action irréversible.",
     "bulkResetFailed": "Impossible de réinitialiser les cartes sélectionnées.",
+    "bulkPauseFailed": "Impossible de mettre en pause ou de reprendre les cartes sélectionnées.",
     "bulkDeleteFailed": "Impossible de supprimer les cartes sélectionnées.",
     "shared": {
       "info": "Paquet officiel Revu : les cartes sont partagées, votre progression vous appartient. Pour modifier les cartes, créez une copie depuis Import.",

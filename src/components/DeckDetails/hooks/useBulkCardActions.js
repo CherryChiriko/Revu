@@ -7,6 +7,7 @@ import { fetchDeckCounts } from "../../../slices/deckSlice";
 import { fetchDailyActivity } from "../../../slices/activitySlice";
 import { canMarkKnown, knownProgress } from "../../../utils/srs";
 import { useTranslation } from "react-i18next";
+import { scheduleStatus } from "../../../utils/cardUtils";
 
 export const useBulkCardActions = ({
   deckId,
@@ -164,6 +165,45 @@ export const useBulkCardActions = ({
     }
   };
 
+  // Same payload as the single-card toggle in useCardDetails. Resolves to true when saved.
+  const suspendMany = async (cards, onUpdate, suspended) => {
+    if (!userId || !cards?.length) return false;
+    setIsProcessing(true);
+    setError(null);
+
+    try {
+      const updates = cards.map((card) => ({
+        user_id: userId,
+        deck_id: deckId,
+        card_id: card.id || card.card_id,
+        ease_factor: card.ease_factor ?? 2.5,
+        review_interval: card.review_interval ?? 0,
+        repetitions: card.repetitions ?? 0,
+        due_date: card.due_date ?? null,
+        last_studied: card.last_studied ?? null,
+        status: scheduleStatus(card),
+        suspended,
+      }));
+
+      const { error: progressError } = await supabase
+        .from(progressTable)
+        .upsert(updates, { onConflict: "user_id,card_id" });
+
+      if (progressError) throw progressError;
+
+      for (const [i, card] of cards.entries()) {
+        await onUpdate?.({ ...card, ...updates[i], id: updates[i].card_id });
+      }
+      return true;
+    } catch (err) {
+      console.error("Bulk pause failed:", err);
+      setError(t("deckDetails.bulkPauseFailed"));
+      return false;
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
   const deleteMany = async (cards, onUpdate) => {
     if (!userId || !cards?.length) return;
     setIsProcessing(true);
@@ -198,5 +238,5 @@ export const useBulkCardActions = ({
     }
   };
 
-  return { resetMany, deleteMany, markKnownMany, isProcessing, error };
+  return { resetMany, deleteMany, markKnownMany, suspendMany, isProcessing, error };
 };

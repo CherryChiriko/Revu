@@ -24,6 +24,8 @@ import {
   faTrashCan,
   faRotateLeft,
   faCircleCheck,
+  faPause,
+  faPlay,
 } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 
@@ -50,6 +52,7 @@ export default function DeckDetails({ activeTheme }) {
     resetMany,
     deleteMany,
     markKnownMany,
+    suspendMany,
     isProcessing,
     error: bulkError,
   } = useBulkCardActions({
@@ -66,6 +69,8 @@ export default function DeckDetails({ activeTheme }) {
     selectedCardIds.has(c.id || c.card_id),
   );
   const knownCount = selectedCards.filter(canMarkKnown).length;
+  // Pause unless every selected card is already paused, then offer Resume
+  const allPaused = selectedCards.length > 0 && selectedCards.every((c) => c.suspended);
 
   const enterSelectionMode = (card) => {
     const id = card.id || card.card_id;
@@ -170,7 +175,7 @@ export default function DeckDetails({ activeTheme }) {
 
         {isShared && <SharedDeckNotice deck={state.deck} activeTheme={activeTheme} />}
 
-        <div className="flex flex-row justify-between items-start gap-2">
+        <div className="flex flex-col-reverse sm:flex-row sm:justify-between sm:items-start gap-2">
           <div ref={filterRef} className="flex-1 min-w-0">
             <DeckStatsSection
               statusCounts={state.statusCounts}
@@ -181,7 +186,7 @@ export default function DeckDetails({ activeTheme }) {
             />
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
             {/* Select toggle (desktop / no-long-press fallback) */}
             <button
               type="button"
@@ -198,7 +203,7 @@ export default function DeckDetails({ activeTheme }) {
                   ? t("deckDetails.cancelSelection")
                   : t("deckDetails.selectCards")
               }
-              className={`flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full shrink-0 transition-colors ${
+              className={`flex items-center justify-center gap-1.5 h-8 md:h-9 px-3 rounded-full shrink-0 text-xs font-semibold transition-colors ${
                 selectionMode
                   ? "bg-blue-600 text-white"
                   : `${activeTheme.background.app} ${activeTheme.text.secondary}`
@@ -208,11 +213,13 @@ export default function DeckDetails({ activeTheme }) {
                 icon={selectionMode ? faXmark : faSquareCheck}
                 className="w-3.5 h-3.5 md:w-4 md:h-4"
               />
+              {selectionMode ? t("common.cancel") : t("deckDetails.select")}
             </button>
 
             {/* Help */}
             <button
               type="button"
+              ref={helpRef}
               onClick={handleManualReplayTour}
               title={t("study.showAround")}
               aria-label={t("study.showAround")}
@@ -220,7 +227,6 @@ export default function DeckDetails({ activeTheme }) {
             >
               <FontAwesomeIcon
                 icon={faCircleQuestion}
-                ref={helpRef}
                 className="w-3.5 h-3.5 md:w-4 md:h-4"
               />
             </button>
@@ -318,6 +324,18 @@ export default function DeckDetails({ activeTheme }) {
                 {t("deckDetails.markKnown")}
               </button>
             )}
+            <button
+              type="button"
+              disabled={isProcessing}
+              onClick={async () => {
+                if (await suspendMany(selectedCards, state.handleCardUpdate, !allPaused))
+                  exitSelectionMode();
+              }}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-colors disabled:opacity-50 ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`}
+            >
+              <FontAwesomeIcon icon={allPaused ? faPlay : faPause} className="w-3 h-3" />
+              {allPaused ? t("cardDetails.reactivate") : t("cardDetails.suspend")}
+            </button>
             <button
               type="button"
               disabled={isProcessing}

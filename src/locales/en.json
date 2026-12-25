@@ -228,7 +228,7 @@
       },
       "s3": {
         "title": "Manage your cards",
-        "body": "Click any card tile to open its inspection panel.\nFrom there, you can view learning progress metrics, edit front/back contents, or delete the item."
+        "body": "Click any card tile to open its inspection panel.\nFrom there, you can view learning progress metrics, edit front/back contents, or delete the item.\nTo act on several cards at once, tap Select (or long-press a card) and pick them."
       }
     },
     "dashboard": {
@@ -805,6 +805,7 @@
     "noMatches": "No matching cards found.",
     "loadMore": "Load more",
     "cancelSelection": "Cancel selection",
+    "select": "Select",
     "selectCards": "Select cards",
     "selected_one": "{{count}} selected",
     "selected_other": "{{count}} selected",
@@ -821,6 +822,7 @@
     "bulkResetBody": "This clears all progress on the selected cards and returns them to New.",
     "bulkDeleteBody": "This permanently removes the selected cards and their progress. This can't be undone.",
     "bulkResetFailed": "Could not reset the selected cards.",
+    "bulkPauseFailed": "Could not pause or resume the selected cards.",
     "bulkDeleteFailed": "Could not delete the selected cards.",
     "shared": {
       "info": "Official Revu deck: the cards are shared, your progress is yours. To edit the cards, make a copy from Import.",

@@ -115,8 +115,8 @@
     "semantic_hash": ""
   },
   "src/components/DeckDetails/components/sections/DeckStatsSection.jsx": {
-    "mtime": 1797487114.757909,
-    "ast_hash": "12ddd05f49a23e1730f793c1a4413f76",
+    "mtime": 1798157579.109884,
+    "ast_hash": "4382448ea498693303f4709bbb584c13",
     "semantic_hash": ""
   },
   "src/components/DeckDetails/components/tiles/AddCardTile.jsx": {
@@ -145,8 +145,8 @@
     "semantic_hash": ""
   },
   "src/components/DeckDetails/views/DeckDetails.jsx": {
-    "mtime": 1798106940.1612911,
-    "ast_hash": "48137607204af3b8abc2efad0f6763a6",
+    "mtime": 1798158246.1640408,
+    "ast_hash": "fd144d1f04ed776089cbb2d597afd381",
     "semantic_hash": ""
   },
   "src/components/DeckMenu/components/DeckDelete.jsx": {
@@ -825,8 +825,8 @@
     "semantic_hash": ""
   },
   "src/components/DeckDetails/hooks/useBulkCardActions.js": {
-    "mtime": 1798106940.1557841,
-    "ast_hash": "37c4bc361c8a6808b04f604b6883424a",
+    "mtime": 1798158207.2131743,
+    "ast_hash": "48780e522ddd626c3c2d7922cfb1d503",
     "semantic_hash": ""
   },
   "src/components/Decks/components/variants/ListVariant.jsx": {
@@ -1255,13 +1255,13 @@
     "semantic_hash": ""
   },
   "src/locales/en.json": {
-    "mtime": 1798106940.1637022,
-    "ast_hash": "31d5e8e8dd34cace2fb65aacfeb7baa3",
+    "mtime": 1798158241.6829464,
+    "ast_hash": "644a8c2354092349370996d68087d50c",
     "semantic_hash": ""
   },
   "src/locales/fr.json": {
-    "mtime": 1798106940.1662822,
-    "ast_hash": "f6007d01c3d1ea1bd2d99eb0fa609191",
+    "mtime": 1798158241.7997572,
+    "ast_hash": "63f973529999eafa386aba5d11b44d4b",
     "semantic_hash": ""
   },
   "sql/settings_enums_migration.sql": {
@@ -1357,11 +1357,6 @@
   "src/utils/publicDecks.test.js": {
     "mtime": 1798018280.3907604,
     "ast_hash": "07b651e42a44886d4ff2bf8beddcc8c4",
-    "semantic_hash": ""
-  },
-  ".claude/launch.json": {
-    "mtime": 1798107131.0465531,
-    "ast_hash": "b4c1c86dd4c897302794c0a3c2d9568f",
     "semantic_hash": ""
   }
 }
