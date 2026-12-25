@@ -9,6 +9,9 @@ import { PROGRESS } from "../../../utils/constants";
 import DeckHeaderSection from "../components/sections/DeckHeaderSection";
 import DeckStatsSection from "../components/sections/DeckStatsSection";
 import SharedDeckNotice from "../components/sections/SharedDeckNotice";
+import { DeckActions } from "../../Decks/components/DeckActions";
+import useDeckLogic from "../../Decks/hooks/useDeckLogic";
+import PlansModal from "../../Paywall/PlansModal";
 import CardGridSection from "../components/sections/CardGridSection";
 import CardDetails from "../../CardDetails/views/CardDetails";
 import DeckDetailsTutorial from "../../Tutorial/components/DeckDetailsTutorial";
@@ -40,6 +43,8 @@ export default function DeckDetails({ activeTheme }) {
   const [isAddingCard, setIsAddingCard] = useState(false);
 
   const state = useDeckDetails(deckId);
+  const study = useDeckLogic(deckId, state.totalCardCount, { activeTheme });
+  const [showPlans, setShowPlans] = useState(false);
   const studyMode = state.deck.study_mode || "A";
   const progressTable = PROGRESS[studyMode];
 
@@ -173,7 +178,22 @@ export default function DeckDetails({ activeTheme }) {
           onDeckDeleted={() => navigate(-1)}
         />
 
-        {isShared && <SharedDeckNotice deck={state.deck} activeTheme={activeTheme} />}
+        {(study.showLearn || study.showReview) && (
+          <DeckActions
+            deck={state.deck}
+            activeTheme={activeTheme}
+            showLearn={study.showLearn}
+            showReview={study.showReview}
+            handleAction={study.handleAction}
+            due={study.counts.due}
+            isCharacterMode={studyMode === "C"}
+            onOpenPlans={() => setShowPlans(true)}
+          />
+        )}
+
+        {state.deck.source_deck_id && (
+          <SharedDeckNotice deck={state.deck} activeTheme={activeTheme} />
+        )}
 
         <div className="flex flex-col-reverse sm:flex-row sm:justify-between sm:items-start gap-2">
           <div ref={filterRef} className="flex-1 min-w-0">
@@ -265,6 +285,12 @@ export default function DeckDetails({ activeTheme }) {
           activeTheme={activeTheme}
         />
       )}
+
+      <PlansModal
+        activeTheme={activeTheme}
+        isOpenOverride={showPlans}
+        onCloseOverride={() => setShowPlans(false)}
+      />
 
       <AddCardMenu
         isOpen={isAddingCard}

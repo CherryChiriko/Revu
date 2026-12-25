@@ -10,6 +10,7 @@
 | `audioUrl` | `text` |  Nullable |
 | `created_at` | `timestamptz` |  Nullable |
 | `deck_id` | `uuid` |  Nullable |
+| `source_card_id` | `uuid` |  Nullable |
 
 ## Table `cards_c`
 
@@ -27,6 +28,7 @@
 | `strokeColors` | `_text` |  Nullable |
 | `created_at` | `timestamptz` |  Nullable |
 | `deck_id` | `uuid` |  Nullable |
+| `source_card_id` | `uuid` |  Nullable |
 
 ## Table `profiles`
 

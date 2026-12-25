@@ -6,7 +6,7 @@ import { TIER_LIMITS } from "../utils/tierLimits";
 // Prices are numbers in `currency`, formatted per locale with lib/format.formatPrice.
 export const PLAN_CURRENCY = "USD";
 
-// Imported cards a month on Free. Also enforced by import_deck() in sql/shared_decks_migration.sql.
+// Imported cards a month on Free. Also enforced by import_deck() in sql/partial_import_migration.sql.
 export const FREE_IMPORT_LIMIT = 200;
 
 export const plans = [

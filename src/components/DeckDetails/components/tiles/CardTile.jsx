@@ -54,6 +54,7 @@ export function CardTile({
   return (
     <button
       onClick={handleClick}
+      aria-pressed={selectionMode ? isSelected : undefined}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onPointerLeave={handlePointerLeave}

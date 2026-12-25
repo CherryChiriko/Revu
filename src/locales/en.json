@@ -522,6 +522,7 @@
     "mastered": "mastered"
   },
   "statusLabel": {
+    "owned": "in your deck",
     "due": "due",
     "waiting": "waiting",
     "new": "new",
@@ -1008,18 +1009,32 @@
       "cardCount_other": "{{count, number}} cards",
       "remaining_one": "Free plan: you can add {{count, number}} more card this month.",
       "remaining_other": "Free plan: you can add {{count, number}} more cards this month.",
-      "needsPro": "More than {{count, number}} cards: needs Pro.",
       "add": "Add to my decks",
       "addMore": "Add more cards",
       "open": "Open"
     },
     "publicDeck": {
+      "addDeck": "Add this deck to library",
+      "inLibrary": "This deck is already in your library.",
+      "openDeck": "Open deck",
+      "choose": "Choose the cards to add",
+      "ownedHidden_one": "{{count, number}} card is already in your deck.",
+      "ownedHidden_other": "{{count, number}} cards are already in your deck.",
+      "showOwned": "Show",
+      "hideOwned": "Hide",
+      "alreadyIn": "“{{front}}” is already in your deck.",
+      "selected_one": "{{count, number}} card selected",
+      "selected_other": "{{count, number}} cards selected",
+      "tooMany_one": "You can add {{count, number}} card this month. Unselect some to continue.",
+      "tooMany_other": "You can add {{count, number}} cards this month. Unselect some to continue.",
+      "selectAll": "Select all",
+      "selectFirst": "Select first {{count, number}}",
+      "clear": "Clear",
       "importing": "Adding the deck to your library…",
       "failed": "We couldn’t import this deck",
       "toDecks": "Go to my decks",
       "demo": "Create a free account to import decks.",
       "checking": "Checking this deck…",
-      "partialTitle": "Add part of “{{name}}” now?",
       "partialBody_one": "This deck has {{total, number}} cards. The Free plan adds up to {{limit, number}} imported cards a month, and you have {{count, number}} left.",
       "partialBody_other": "This deck has {{total, number}} cards. The Free plan adds up to {{limit, number}} imported cards a month, and you have {{count, number}} left.",
       "partialLater": "You can add the next cards when your allowance renews next month. Your progress is kept.",
@@ -1028,8 +1043,7 @@
       "upgrade": "Get the full deck with Pro",
       "noneTitle": "You’ve used this month’s free imports",
       "noneBody": "The Free plan adds up to {{limit, number}} imported cards a month. Your allowance renews next month.",
-      "notFound": "This deck no longer exists or isn’t public.",
-      "tooBig": "This deck was published by another learner and can only be added in full. It has {{total, number}} cards and you can add {{count, number}} more this month."
+      "notFound": "This deck no longer exists or isn’t public."
     }
   }
 }

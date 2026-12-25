@@ -522,6 +522,7 @@
     "mastered": "maîtrisées"
   },
   "statusLabel": {
+    "owned": "dans votre paquet",
     "due": "à réviser",
     "waiting": "en attente",
     "new": "nouvelles",
@@ -1008,18 +1009,32 @@
       "cardCount_other": "{{count, number}} cartes",
       "remaining_one": "Offre gratuite : vous pouvez encore ajouter {{count, number}} carte ce mois-ci.",
       "remaining_other": "Offre gratuite : vous pouvez encore ajouter {{count, number}} cartes ce mois-ci.",
-      "needsPro": "Plus de {{count, number}} cartes : nécessite Pro.",
       "add": "Ajouter à mes paquets",
       "addMore": "Ajouter des cartes",
       "open": "Ouvrir"
     },
     "publicDeck": {
+      "addDeck": "Ajouter ce paquet à la bibliothèque",
+      "inLibrary": "Ce paquet est déjà dans votre bibliothèque.",
+      "openDeck": "Ouvrir le paquet",
+      "choose": "Choisissez les cartes à ajouter",
+      "ownedHidden_one": "{{count, number}} carte est déjà dans votre paquet.",
+      "ownedHidden_other": "{{count, number}} cartes sont déjà dans votre paquet.",
+      "showOwned": "Afficher",
+      "hideOwned": "Masquer",
+      "alreadyIn": "« {{front}} » est déjà dans votre paquet.",
+      "selected_one": "{{count, number}} carte sélectionnée",
+      "selected_other": "{{count, number}} cartes sélectionnées",
+      "tooMany_one": "Vous pouvez ajouter {{count, number}} carte ce mois-ci. Désélectionnez-en pour continuer.",
+      "tooMany_other": "Vous pouvez ajouter {{count, number}} cartes ce mois-ci. Désélectionnez-en pour continuer.",
+      "selectAll": "Tout sélectionner",
+      "selectFirst": "Sélectionner les {{count, number}} premières",
+      "clear": "Effacer",
       "importing": "Ajout du paquet à votre bibliothèque…",
       "failed": "Impossible d’importer ce paquet",
       "toDecks": "Voir mes paquets",
       "demo": "Créez un compte gratuit pour importer des paquets.",
       "checking": "Vérification du paquet…",
-      "partialTitle": "Ajouter une partie de « {{name}} » maintenant ?",
       "partialBody_one": "Ce paquet contient {{total, number}} cartes. L’offre Gratuite permet d’importer jusqu’à {{limit, number}} cartes par mois, et il vous en reste {{count, number}}.",
       "partialBody_other": "Ce paquet contient {{total, number}} cartes. L’offre Gratuite permet d’importer jusqu’à {{limit, number}} cartes par mois, et il vous en reste {{count, number}}.",
       "partialLater": "Vous pourrez ajouter les cartes suivantes le mois prochain, au renouvellement de votre quota. Votre progression est conservée.",
@@ -1028,8 +1043,7 @@
       "upgrade": "Obtenir le paquet complet avec Pro",
       "noneTitle": "Vous avez utilisé vos imports gratuits du mois",
       "noneBody": "L’offre Gratuite permet d’importer jusqu’à {{limit, number}} cartes par mois. Votre quota se renouvelle le mois prochain.",
-      "notFound": "Ce paquet n’existe plus ou n’est pas public.",
-      "tooBig": "Ce paquet a été publié par un autre utilisateur et ne peut être ajouté qu’en entier. Il contient {{total, number}} cartes et vous pouvez encore en ajouter {{count, number}} ce mois-ci."
+      "notFound": "Ce paquet n’existe plus ou n’est pas public."
     }
   }
 }

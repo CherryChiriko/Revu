@@ -1,5 +1,5 @@
 // /decks/browse — the deck marketplace inside the app. It only lists public decks: adding one goes
-// through /import/deck/:deckId, which handles duplicates and the free plan's monthly limit.
+// through /import/deck/:deckId, where they pick the cards.
 // The website has its own version (DeckMarketplace.jsx); keep the query in step with it.
 import React, { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
@@ -16,14 +16,12 @@ import { supabase } from "../../../utils/supabaseClient";
 import { selectActiveTheme } from "../../../slices/themeSlice";
 import { selectDecks } from "../../../slices/deckSlice";
 import { selectUserProfile } from "../../../slices/userSlice";
-import { getPlanById, getRemainingImports } from "../../../utils/plans";
+import { getRemainingImports } from "../../../utils/plans";
 import { getDeckAction } from "../../../utils/publicDecks";
-import { PLAN } from "../../../data/plans";
 import Header from "../../General/ui/Header";
 import Pagination from "../../General/Pagination";
 
 const PAGE_SIZE = 12;
-const FREE_LIMIT = getPlanById(PLAN.FREE).importLimit;
 
 // strip characters that have meaning in PostgREST filter syntax
 const cleanQuery = (q) => q.trim().replace(/[,()%*\\]/g, "");
@@ -188,11 +186,6 @@ export default function BrowseDecksView() {
               {decks.map((deck) => {
                 const action = getDeckAction(deck, myDecks);
                 const count = deck.cards_count ?? 0;
-                const needsPro =
-                  action.type === "add" &&
-                  !deck.is_official &&
-                  remaining !== Infinity &&
-                  count > FREE_LIMIT;
                 return (
                   <li
                     key={deck.id}
@@ -237,11 +230,6 @@ export default function BrowseDecksView() {
                         />
                         {t("import.browse.cardCount", { count })}
                       </p>
-                      {needsPro && (
-                        <p className={`mt-1 text-xs ${activeTheme.text.secondary}`}>
-                          {t("import.browse.needsPro", { count: FREE_LIMIT })}
-                        </p>
-                      )}
                       <Link
                         to={action.to}
                         aria-label={`${t(`import.browse.${action.type}`)} – ${deck.name}`}

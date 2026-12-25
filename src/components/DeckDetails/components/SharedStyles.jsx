@@ -16,4 +16,6 @@ export const STATUS_TILE = {
     label: "mastered",
   },
   suspended: { dot: "bg-slate-500", text: "text-slate-500", label: "suspended" },
+  // marketplace preview: the card is already in the user's deck
+  owned: { dot: "bg-emerald-400", text: "text-emerald-400", label: "owned" },
 };

@@ -28,6 +28,8 @@ select public.update_streaks_after_session(
 
 `shared_decks_migration.sql` adds official decks whose cards are stored once and linked by every learner. It wraps `refresh_deck_counts` and replaces `_trg_card_progress_refresh` and `import_deck`, so if you re-run `supabase_sql.sql`, `mastery_migration.sql`, `streak_patch.sql` or `marketplace_migration.sql`, those go back to the old versions and shared decks stop counting correctly.
 
+`partial_import_migration.sql` lets learners import chosen cards of a marketplace deck and add the rest later. Run it after `shared_decks_migration.sql`, and run it again if you ever re-run that file or `marketplace_migration.sql`: they bring back the old `import_deck(uuid)`, and two versions make imports fail.
+
 Keep `supabase_sql.sql` as the canonical migration/source-of-truth file.
 
 `temp_schema_breaking_changes.sql` is a one-time cleanup for the current unreleased schema. Run `supabase_sql.sql` first so the new functions exist, then run the temp schema cleanup once, then delete the temp query/file after it succeeds.

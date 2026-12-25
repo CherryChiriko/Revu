@@ -1369,16 +1369,6 @@
     "ast_hash": "0fa0c889ceb1b9e9cca5c26b25ebb508",
     "semantic_hash": ""
   },
-  "src/hooks/tmpOldAudio.js": {
-    "mtime": 1798161700.7234232,
-    "ast_hash": "07efc37082ff45a3d4164fe06492faa8",
-    "semantic_hash": ""
-  },
-  "src/hooks/tmpOldAudio.test.js": {
-    "mtime": 1798161700.8083506,
-    "ast_hash": "8ed871cfcc818604567d7fef986ebe4f",
-    "semantic_hash": ""
-  },
   "src/hooks/useCardAudio.test.js": {
     "mtime": 1798161700.6587577,
     "ast_hash": "8b9fe62ccfa5bab3430990bd8888e239",
