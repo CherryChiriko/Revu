@@ -23,7 +23,11 @@ import Header from "../../General/ui/Header";
 import { SettingCard } from "../../General/ui/SettingCard";
 import { SegmentedBar } from "../../General/ui/SegmentedBar";
 
-import { formatDateKey, formatNumber, formatPercent } from "../../../lib/format";
+import {
+  formatDateKey,
+  formatNumber,
+  formatPercent,
+} from "../../../lib/format";
 import { useTranslation } from "react-i18next";
 
 export default function ActivityPage() {
@@ -90,8 +94,14 @@ export default function ActivityPage() {
 
   // Same order as the bars, bottom to top
   const legend = [
-    { label: t("activity.learned"), colorClass: activeTheme.background.accent2 },
-    { label: t("activity.reviewed"), colorClass: activeTheme.background.accent1 },
+    {
+      label: t("activity.learned"),
+      colorClass: activeTheme.background.accent2,
+    },
+    {
+      label: t("activity.reviewed"),
+      colorClass: activeTheme.background.accent1,
+    },
   ];
 
   const recentColumns = recentDays.map((day) => ({
@@ -134,7 +144,7 @@ export default function ActivityPage() {
 
   return (
     <div
-      className={`min-h-screen ${activeTheme.background.app} ${activeTheme.text.primary} w-full px-3 md:px-8 py-6 md:py-8`}
+      className={`min-h-screen shrink-0 ${activeTheme.background.app} ${activeTheme.text.primary} w-full px-3 md:px-8 py-6 md:py-8`}
     >
       <div className="max-w-screen-xl mx-auto space-y-5 md:space-y-6">
         <Header
@@ -169,7 +179,10 @@ export default function ActivityPage() {
               {...card}
             >
               <div>
-                <ColumnChart columns={recentColumns} activeTheme={activeTheme} />
+                <ColumnChart
+                  columns={recentColumns}
+                  activeTheme={activeTheme}
+                />
                 <div
                   className={`${activeTheme.text.secondary} flex gap-4 text-xs md:text-sm mt-3 md:mt-4`}
                 >
@@ -219,11 +232,13 @@ export default function ActivityPage() {
 
         {/* The plan is unknown until the profile loads: show neither version before that */}
         {profile && (
-          <Insights
-            userId={profile.id}
-            hasCharacterDeck={hasCharacterDeck}
-            {...card}
-          />
+          <div>
+            <Insights
+              userId={profile.id}
+              hasCharacterDeck={hasCharacterDeck}
+              {...card}
+            />
+          </div>
         )}
       </div>
     </div>
