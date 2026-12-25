@@ -13,7 +13,12 @@ import {
 import { Bar } from "../../General/ui/Bar";
 import { selectSettings } from "../../../slices/settingsSlice";
 import { selectTodayActivity } from "../../../slices/activitySlice";
-import { selectUserProfile, completeTutorial } from "../../../slices/userSlice";
+import {
+  selectUserProfile,
+  selectIsProUser,
+  completeTutorial,
+} from "../../../slices/userSlice";
+import { preloadCardAudio } from "../../../hooks/useCardAudio";
 import LoadingSpinner from "../../General/ui/LoadingSpinner";
 import StudyTutorial from "../../Tutorial/components/StudyTutorial";
 import { useTranslation } from "react-i18next";
@@ -24,6 +29,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
   const dispatch = useDispatch();
 
   const profile = useSelector(selectUserProfile);
+  const isPro = useSelector(selectIsProUser);
   const settings = useSelector(selectSettings);
   const studiedToday = useSelector(selectTodayActivity).cardsStudied;
   const autoFlipEnabled = settings.autoflipModeA ?? false;
@@ -66,6 +72,14 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
     exitSession,
     status,
   } = session;
+
+  useEffect(() => {
+    if (!settings.autoPlayAudio || !currentCard) return;
+    const next = cards.indexOf(currentCard) + 1;
+    cards
+      .slice(next, next + 5)
+      .forEach((c) => preloadCardAudio(c, activeDeck?.language, isPro));
+  }, [cards, currentCard, settings.autoPlayAudio, activeDeck?.language, isPro]);
 
   const cardIdentifier = currentCard?.card_id || currentCard?.id;
   const [previousCardId, setPreviousCardId] = useState(cardIdentifier);

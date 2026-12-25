@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1797457454.4915004,
-    "ast_hash": "17bac02903ee70f41c137521692de8ec",
+    "mtime": 1798160727.9052553,
+    "ast_hash": "028035c0be0b933465e32e13a75fa10f",
     "semantic_hash": ""
   },
   "public/manifest.json": {
@@ -525,8 +525,8 @@
     "semantic_hash": ""
   },
   "src/components/Study/views/SessionMode.jsx": {
-    "mtime": 1798159432.131661,
-    "ast_hash": "34e86722c6fe2513e982b3498819f185",
+    "mtime": 1798161581.4751048,
+    "ast_hash": "cf11adb125e74debfc94adbc50b13609",
     "semantic_hash": ""
   },
   "src/components/Study/views/StudySession.jsx": {
@@ -1085,8 +1085,8 @@
     "semantic_hash": ""
   },
   "src/hooks/useCardAudio.js": {
-    "mtime": 1797830781.0326338,
-    "ast_hash": "e3d058aed9c8a5d6f7fb62e43f99e8db",
+    "mtime": 1798161581.4741066,
+    "ast_hash": "63f9a2c784acab2cceac9d54fbed4c13",
     "semantic_hash": ""
   },
   "src/hooks/useCharacterPracticeAccess.js": {
@@ -1120,8 +1120,8 @@
     "semantic_hash": ""
   },
   "sql/README.md": {
-    "mtime": 1797658992.0326874,
-    "ast_hash": "32a95cae92f01737d01dad7209958d1a",
+    "mtime": 1798160143.3608289,
+    "ast_hash": "229334b49192e70631cd73b92c0755bd",
     "semantic_hash": ""
   },
   "sql/schema.md": {
@@ -1357,6 +1357,21 @@
   "src/utils/publicDecks.test.js": {
     "mtime": 1798018280.3907604,
     "ast_hash": "07b651e42a44886d4ff2bf8beddcc8c4",
+    "semantic_hash": ""
+  },
+  "sql/character_limit_migration.sql": {
+    "mtime": 1798160143.2847905,
+    "ast_hash": "c23d0aab98a380bb04647717a47e4a51",
+    "semantic_hash": ""
+  },
+  "sql/repair_daily_totals.sql": {
+    "mtime": 1798160143.323885,
+    "ast_hash": "0fa0c889ceb1b9e9cca5c26b25ebb508",
+    "semantic_hash": ""
+  },
+  "src/hooks/useCardAudio.test.js": {
+    "mtime": 1798161700.6587577,
+    "ast_hash": "8b9fe62ccfa5bab3430990bd8888e239",
     "semantic_hash": ""
   }
 }
