@@ -8,7 +8,7 @@ import { useTranslation, Trans } from "react-i18next";
 
 export default function SessionComplete({
   isOpen,
-  learnedCount,
+  studiedCount,
   onGoBack,
   onLearnMore,
   activeTheme,
@@ -72,8 +72,8 @@ export default function SessionComplete({
                 className={`${activeTheme.text.secondary} text-base sm:text-lg mb-6`}
               >
                 <Trans
-                  i18nKey="study.complete.learned"
-                  count={learnedCount}
+                  i18nKey="study.complete.studied"
+                  count={studiedCount}
                   components={{ b: <span className="font-bold" /> }}
                 />
               </p>

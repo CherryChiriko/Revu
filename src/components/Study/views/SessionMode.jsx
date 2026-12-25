@@ -12,6 +12,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { Bar } from "../../General/ui/Bar";
 import { selectSettings } from "../../../slices/settingsSlice";
+import { selectTodayActivity } from "../../../slices/activitySlice";
 import { selectUserProfile, completeTutorial } from "../../../slices/userSlice";
 import LoadingSpinner from "../../General/ui/LoadingSpinner";
 import StudyTutorial from "../../Tutorial/components/StudyTutorial";
@@ -24,6 +25,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
 
   const profile = useSelector(selectUserProfile);
   const settings = useSelector(selectSettings);
+  const studiedToday = useSelector(selectTodayActivity).cardsStudied;
   const autoFlipEnabled = settings.autoflipModeA ?? false;
   const autoFlipDelay = (settings.autoflipSpeed ?? 3) * 1000;
   const strokeAnimationSpeed = settings.characterAnimationSpeed ?? 1;
@@ -166,12 +168,12 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
       >
         <SessionComplete
           isOpen={sessionFinished}
-          learnedCount={session.sessionSummary?.learned || 0}
+          studiedCount={studiedToday}
           onGoBack={session.exitStudy}
           onLearnMore={session.restartSession}
           activeTheme={activeTheme}
           isLoading={status === "loading"}
-          isCharacterLearn={activeDeck?.study_mode === "C" && mode === "learn"}
+          isCharacterLearn={session.isCharacterLearn}
           isWeak={mode === "weak"}
         />
       </div>

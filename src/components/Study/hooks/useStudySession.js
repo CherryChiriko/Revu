@@ -92,7 +92,6 @@ export default function useStudySession({ deck, navMode, userId }) {
   const [cardIndex, setCardIndex] = useState(0);
   const [sessionFinished, setSessionFinished] = useState(false);
   const [sessionUpdates, setSessionUpdates] = useState([]);
-  const [sessionSummary, setSessionSummary] = useState(null);
   const [shuffledPhaseCards, setShuffledPhaseCards] = useState([]);
 
   // Analytics Event Queues
@@ -206,7 +205,6 @@ export default function useStudySession({ deck, navMode, userId }) {
     setPhaseIndex(0);
     setCardIndex(0);
     setSessionUpdates([]);
-    setSessionSummary(null);
     reviewEventsRef.current = [];
     characterEventsRef.current = [];
     setStartIndex((prev) => prev + effectiveChunkSize);
@@ -222,7 +220,6 @@ export default function useStudySession({ deck, navMode, userId }) {
     setPhaseIndex(0);
     setCardIndex(0);
     setSessionUpdates([]);
-    setSessionSummary(null);
     reviewEventsRef.current = [];
     characterEventsRef.current = [];
   }, [deck?.id]);
@@ -301,6 +298,9 @@ export default function useStudySession({ deck, navMode, userId }) {
     const reviewEventsSnapshot = [...reviewEventsRef.current];
     const characterEventsSnapshot = [...characterEventsRef.current];
 
+    // Saving changes `deck`, which re-runs this effect: clear first so a session is saved only once.
+    setSessionUpdates([]);
+
     const runUpdates = async () => {
       try {
         const cardsStudied = updatesSnapshot.length;
@@ -310,7 +310,11 @@ export default function useStudySession({ deck, navMode, userId }) {
         const userTimezone = getUserTimezone();
         const today = getTodayISO(userTimezone);
 
-        setSessionSummary({ learned: cardsLearned, reviewed: cardsReviewed });
+        // Before any request, so the total and the free character limit apply at once.
+        // fetchDailyActivity below replaces this with the server's numbers.
+        dispatch(
+          logStudySession({ cardsReviewed, cardsLearned, isCharacterLearn }),
+        );
 
         await dispatch(
           updateProgress({
@@ -331,12 +335,9 @@ export default function useStudySession({ deck, navMode, userId }) {
             dispatch(
               fetchDailyStreakStats({ user_id: resolvedUserId }),
             ).unwrap(),
-            dispatch(fetchDailyActivity({ user_id: resolvedUserId })),
             dispatch(fetchUserProfile(resolvedUserId)),
           ]);
 
-          dispatch(logStudySession({ cardsReviewed, cardsLearned }));
-          setSessionUpdates([]);
           reviewEventsRef.current = [];
           characterEventsRef.current = [];
           return;
@@ -389,10 +390,12 @@ export default function useStudySession({ deck, navMode, userId }) {
         });
 
         if (isCharacterLearn) {
-          await supabase.rpc("log_character_practice_session", {
-            p_user_id: resolvedUserId,
-            p_date: today,
-          });
+          const { error } = await supabase.rpc(
+            "log_character_practice_session",
+            { p_user_id: resolvedUserId, p_date: today },
+          );
+          // Stop before the refetch, which would unlock the free limit again.
+          if (error) throw error;
         }
 
         const studiedSeconds = Math.max(
@@ -428,9 +431,6 @@ export default function useStudySession({ deck, navMode, userId }) {
           dispatch(fetchDailyActivity({ user_id: resolvedUserId })),
           dispatch(fetchUserProfile(resolvedUserId)),
         ]);
-
-        dispatch(logStudySession({ cardsReviewed, cardsLearned }));
-        setSessionUpdates([]);
       } catch (err) {
         console.error("[runUpdates] Failed batch update:", err);
       }
@@ -455,7 +455,7 @@ export default function useStudySession({ deck, navMode, userId }) {
     currentCard,
     currentPhase,
     sessionFinished,
-    sessionSummary,
+    isCharacterLearn,
     progressPercentage,
     progress: { current: currentStep, total: totalSteps },
     currentStep,

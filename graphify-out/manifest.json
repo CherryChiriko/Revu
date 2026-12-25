@@ -505,8 +505,8 @@
     "semantic_hash": ""
   },
   "src/components/Study/components/Modals/SessionComplete.jsx": {
-    "mtime": 1797981272.6006725,
-    "ast_hash": "7e939da66e5155a36100f89e24af7282",
+    "mtime": 1798159432.132668,
+    "ast_hash": "b68f9fba4bd0e012c8554a150c59f38d",
     "semantic_hash": ""
   },
   "src/components/Study/hooks/useCharacterFlow.js": {
@@ -520,18 +520,18 @@
     "semantic_hash": ""
   },
   "src/components/Study/hooks/useStudySession.js": {
-    "mtime": 1797981272.535322,
-    "ast_hash": "10d751dbbede20a65da4b9aef4b9b539",
+    "mtime": 1798159432.1311543,
+    "ast_hash": "7020b2afd72240b90733b1d46b3a912a",
     "semantic_hash": ""
   },
   "src/components/Study/views/SessionMode.jsx": {
-    "mtime": 1797981272.621935,
-    "ast_hash": "871b3d29e81ff7011e0677d21ca162f0",
+    "mtime": 1798159432.131661,
+    "ast_hash": "34e86722c6fe2513e982b3498819f185",
     "semantic_hash": ""
   },
   "src/components/Study/views/StudySession.jsx": {
-    "mtime": 1797487114.826993,
-    "ast_hash": "e08679eff30f8e8c840b13112ce0137d",
+    "mtime": 1798159432.1337273,
+    "ast_hash": "94414653cfa74bcf879d2d9a3504c15e",
     "semantic_hash": ""
   },
   "src/components/Tutorial/constants/steps.js": {
@@ -1255,13 +1255,13 @@
     "semantic_hash": ""
   },
   "src/locales/en.json": {
-    "mtime": 1798158241.6829464,
-    "ast_hash": "644a8c2354092349370996d68087d50c",
+    "mtime": 1798159432.134734,
+    "ast_hash": "372daa18263058e467ae9cb48c3c8216",
     "semantic_hash": ""
   },
   "src/locales/fr.json": {
-    "mtime": 1798158241.7997572,
-    "ast_hash": "63f973529999eafa386aba5d11b44d4b",
+    "mtime": 1798159432.1357448,
+    "ast_hash": "a9490aa0422117afaaf8cb06d6ee65c9",
     "semantic_hash": ""
   },
   "sql/settings_enums_migration.sql": {
@@ -1325,8 +1325,8 @@
     "semantic_hash": ""
   },
   "src/components/Study/hooks/useStudySession.test.js": {
-    "mtime": 1797982290.0756176,
-    "ast_hash": "0ef928ce50fa42aab6783eff0ac9ec29",
+    "mtime": 1798159558.7920325,
+    "ast_hash": "64a327ce08a54ba1d1b8eaee8021afa5",
     "semantic_hash": ""
   },
   "src/utils/removeDeck.js": {

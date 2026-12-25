@@ -657,8 +657,8 @@
     },
     "complete": {
       "title": "Session terminée !",
-      "learned_one": "Vous avez appris <b>{{count}}</b> mot aujourd'hui.",
-      "learned_other": "Vous avez appris <b>{{count}}</b> mots aujourd'hui.",
+      "studied_one": "Vous avez étudié <b>{{count}}</b> mot aujourd'hui.",
+      "studied_other": "Vous avez étudié <b>{{count}}</b> mots aujourd'hui.",
       "learnMore": "Apprendre plus",
       "limitTitle": "Limite quotidienne atteinte",
       "limitDescription": "Vous avez terminé la session gratuite de nouveaux caractères du jour. Les révisions restent gratuites. Pro supprime la limite quotidienne."

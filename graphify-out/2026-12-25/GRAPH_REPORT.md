@@ -1,16 +1,16 @@
-# Graph Report - revu-app  (2026-12-24)
+# Graph Report - revu-app  (2026-12-25)
 
 ## Corpus Check
-- 242 files · ~181,395 words
+- 241 files · ~181,650 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 758 nodes · 1964 edges · 39 communities (33 shown, 6 thin omitted)
+- 758 nodes · 1967 edges · 39 communities (33 shown, 6 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 90 edges (avg confidence: 0.76)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1e019805`
+- Built from commit: `603b7c09`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -187,4 +187,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `config`, `name`, `version` to the rest of the system?**
   _159 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `settingsSlice.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.06321334503950835 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06453028972783142 - nodes in this community are weakly interconnected._

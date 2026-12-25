@@ -657,8 +657,8 @@
     },
     "complete": {
       "title": "Session Complete!",
-      "learned_one": "You learned <b>{{count}}</b> word today.",
-      "learned_other": "You learned <b>{{count}}</b> words today.",
+      "studied_one": "You studied <b>{{count}}</b> word today.",
+      "studied_other": "You studied <b>{{count}}</b> words today.",
       "learnMore": "Learn More",
       "limitTitle": "Daily Limit Reached",
       "limitDescription": "You’ve finished today’s free session of new characters. You can still review for free. Pro removes the daily limit."

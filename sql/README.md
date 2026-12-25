@@ -31,3 +31,8 @@ select public.update_streaks_after_session(
 Keep `supabase_sql.sql` as the canonical migration/source-of-truth file.
 
 `temp_schema_breaking_changes.sql` is a one-time cleanup for the current unreleased schema. Run `supabase_sql.sql` first so the new functions exist, then run the temp schema cleanup once, then delete the temp query/file after it succeeds.
+
+
+`character_limit_migration.sql` makes the database refuse new character cards beyond the free plan's limit, so it can't be bypassed by calling Supabase directly.
+
+`repair_daily_totals.sql` is a one-time repair for daily totals that were counted more than once. Read its preview before applying it.

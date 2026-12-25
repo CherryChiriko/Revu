@@ -8,6 +8,8 @@ import { selectActiveDeck, selectDecks } from "../../../slices/deckSlice";
 import { selectUserProfile } from "../../../slices/userSlice";
 import useStudySession from "../hooks/useStudySession";
 import SessionMode from "./SessionMode";
+import PaywallModal from "../../Paywall/PaywallModal";
+import { useCharacterPracticeAccess } from "../../../hooks/useCharacterPracticeAccess";
 import LoadingSpinner from "../../General/ui/LoadingSpinner";
 import { useTranslation } from "react-i18next";
 
@@ -32,6 +34,7 @@ const StudySession = () => {
     userId: profile?.id,
   });
   const { status, cards, error } = session;
+  const { canStartPractice } = useCharacterPracticeAccess();
 
   if (!allDecks || allDecks.length === 0) {
     return (
@@ -86,6 +89,25 @@ const StudySession = () => {
         >
           {t("study.returnToDecks")}
         </button>
+      </div>
+    );
+  }
+
+  // The summary of the session that used up the limit stays visible.
+  if (
+    session.isCharacterLearn &&
+    !canStartPractice &&
+    !session.sessionFinished
+  ) {
+    return (
+      <div className={`h-[100dvh] ${activeTheme.background.app}`}>
+        <PaywallModal
+          isOpen
+          onClose={() => navigate("/decks")}
+          activeTheme={activeTheme}
+          title={t("study.complete.limitTitle")}
+          description={t("study.complete.limitDescription")}
+        />
       </div>
     );
   }

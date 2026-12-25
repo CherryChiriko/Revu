@@ -1,16 +1,16 @@
 # Graph Report - revu-app  (2026-12-25)
 
 ## Corpus Check
-- 241 files · ~181,650 words
+- 241 files · ~181,947 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 758 nodes · 1967 edges · 39 communities (33 shown, 6 thin omitted)
+- 758 nodes · 1979 edges · 39 communities (33 shown, 6 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 90 edges (avg confidence: 0.76)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `603b7c09`
+- Built from commit: `d6d645fa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -112,7 +112,7 @@ Nodes (41): resetAllUserState(), AvatarDisplay(), SettingCard(), AccountSection(
 
 ### Community 9 - "CompactVariant.jsx"
 Cohesion: 0.09
-Nodes (29): C_LANGUAGES, DeckMetaEditor(), firstGrapheme(), DeckHeaderSection(), DeckDelete(), DeckMenu(), QuickCreateMenu(), ANSWER_MODE_BUTTONS (+21 more)
+Nodes (28): C_LANGUAGES, DeckMetaEditor(), firstGrapheme(), DeckHeaderSection(), DeckDelete(), DeckMenu(), QuickCreateMenu(), ANSWER_MODE_BUTTONS (+20 more)
 
 ### Community 10 - "ImportView.jsx"
 Cohesion: 0.09
@@ -143,8 +143,8 @@ Cohesion: 0.40
 Nodes (5): scripts, build, eject, start, test
 
 ### Community 19 - "activitySlice.js"
-Cohesion: 0.06
-Nodes (53): checkMidnightReset(), previousPersistedSettings, IMPORTANT: useAuth clears localStorage BEFORE dispatching this, so that, useActivityAnalytics(), ActivityPage(), generateCalendarGrid(), Heatmap(), StatCard() (+45 more)
+Cohesion: 0.05
+Nodes (54): checkMidnightReset(), previousPersistedSettings, IMPORTANT: useAuth clears localStorage BEFORE dispatching this, so that, useActivityAnalytics(), ActivityPage(), generateCalendarGrid(), Heatmap(), StatCard() (+46 more)
 
 ### Community 30 - "README.md"
 Cohesion: 0.33
@@ -167,7 +167,7 @@ Cohesion: 0.18
 Nodes (10): store, LanguageSwitcher(), LoginPage(), useLogin(), AuthContext, AuthProvider(), useAuthContext(), currentLocale() (+2 more)
 
 ## Knowledge Gaps
-- **158 isolated node(s):** `config`, `name`, `version`, `private`, `@capacitor/android` (+153 more)
+- **157 isolated node(s):** `config`, `name`, `version`, `private`, `@capacitor/android` (+152 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -177,14 +177,14 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `dependencies` connect `dependencies` to `xp.js`, `SettingsPage.jsx`, `settingsSlice.js`?**
   _High betweenness centrality (0.122) - this node is a cross-community bridge._
 - **Why does `react` connect `SettingsPage.jsx` to `userSlice.js`, `dependencies`, `settingsSlice.js`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
-- **Why does `useImportLogic()` connect `index.js` to `settingsSlice.js`, `dependencies`, `constants.js`, `SettingsPage.jsx`, `userSlice.js`, `ImportView.jsx`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
+  _High betweenness centrality (0.069) - this node is a cross-community bridge._
+- **Why does `StudySession()` connect `SettingsPage.jsx` to `CompactVariant.jsx`, `deckSlice.js`?**
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
 - **Are the 15 inferred relationships involving `selectUserProfile()` (e.g. with `App()` and `useActivityAnalytics()`) actually correct?**
   _`selectUserProfile()` has 15 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 13 inferred relationships involving `selectActiveTheme()` (e.g. with `App()` and `useActivityAnalytics()`) actually correct?**
   _`selectActiveTheme()` has 13 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `config`, `name`, `version` to the rest of the system?**
-  _159 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _158 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `settingsSlice.js` be split into smaller, more focused modules?**
   _Cohesion score 0.06453028972783142 - nodes in this community are weakly interconnected._
