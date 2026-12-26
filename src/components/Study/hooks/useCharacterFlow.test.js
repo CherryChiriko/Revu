@@ -13,9 +13,9 @@ jest.mock("../components/Card/HanziCanvas", () => ({ onQuizComplete }) => {
 });
 let mockWriteKana = true;
 jest.mock("react-redux", () => ({
-  useSelector: () => ({ autoPlayAudio: false, writeKana: mockWriteKana }),
+  useSelector: () => ({ writeKana: mockWriteKana }),
 }));
-jest.mock("../../../hooks/useCardAudio", () => ({ useCardAudio: () => async () => {} }));
+jest.mock("../../../hooks/useCardAudio", () => ({ useCardAudio: () => ({ play: async () => {}, stop: () => {}, isPlaying: false }) }));
 
 // Any theme path resolves to an empty class name.
 const slot = new Proxy({}, { get: () => "" });

@@ -12,14 +12,21 @@ jest.mock("react-redux", () => ({ useSelector: () => true })); // Pro user
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
 const renderAudio = async (card) => {
-  let play;
-  const Probe = () => {
-    play = useCardAudio(card, "English");
+  const audio = {};
+  const Probe = ({ autoPlay }) => {
+    Object.assign(audio, useCardAudio(card, "English", autoPlay));
     return null;
   };
   const root = createRoot(document.createElement("div"));
-  await act(async () => root.render(<Probe />));
-  return { play, unmount: () => act(async () => root.unmount()) };
+  const render = (autoPlay) =>
+    act(async () => root.render(<Probe autoPlay={autoPlay} />));
+  await render(true);
+  return {
+    audio,
+    play: () => audio.play(),
+    render,
+    unmount: () => act(async () => root.unmount()),
+  };
 };
 
 let played;
@@ -29,7 +36,7 @@ beforeEach(() => {
   global.fetch = jest.fn(() => Promise.resolve());
   global.Audio = function (url) {
     this.play = async () => played.push(url);
-    this.pause = () => {};
+    this.pause = () => this.onpause?.();
   };
 });
 
@@ -57,4 +64,20 @@ test("audio that resolves after the card is gone is not played", async () => {
   resolve({ data: { url: "late.mp3" } });
   await new Promise((r) => setTimeout(r));
   expect(played).toEqual([]);
+});
+
+test("stopping or muting ends the playback, and a muted card can still be played", async () => {
+  const { audio, render } = await renderAudio({ id: 3, front: "c", audioUrl: "c.mp3" });
+  await act(async () => { audio.play(); });
+  expect(audio.isPlaying).toBe(true);
+  await act(async () => audio.stop());
+  expect(audio.isPlaying).toBe(false);
+
+  await act(async () => { audio.play(); });
+  expect(audio.isPlaying).toBe(true);
+  await render(false);
+  expect(audio.isPlaying).toBe(false);
+
+  await act(async () => { audio.play(); });
+  expect(audio.isPlaying).toBe(true);
 });

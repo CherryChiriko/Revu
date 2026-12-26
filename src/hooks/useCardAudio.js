@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { selectIsProUser } from "../slices/userSlice";
 import { supabase } from "../utils/supabaseClient";
@@ -44,8 +44,11 @@ export async function preloadCardAudio(card, language, isPro) {
 
 // Plays, in order of preference: the card's uploaded audio, cached neural TTS
 // (Pro), or the browser's built-in speech synthesis (free, and the fallback).
-export const useCardAudio = (card, language) => {
+// `autoPlay` turning off (the deck was muted) silences what is playing.
+export const useCardAudio = (card, language, autoPlay) => {
   const audioRef = useRef(null);
+  const utteranceRef = useRef(null); // Chrome drops `onend` if the utterance is garbage collected
+  const [isPlaying, setIsPlaying] = useState(false);
   const playIdRef = useRef(0); // changes on every play and card change, so late audio is dropped
   const isPro = useSelector(selectIsProUser);
 
@@ -72,14 +75,12 @@ export const useCardAudio = (card, language) => {
       utterance.onend = res;
       utterance.onerror = res;
     });
+    utteranceRef.current = utterance;
     window.speechSynthesis.speak(utterance);
     return ended;
   }, [card?.front, language]);
 
-  // Returns a promise that resolves when playback ends (or fails).
-  const play = useCallback(async () => {
-    const playId = ++playIdRef.current;
-    window.speechSynthesis?.cancel();
+  const startPlayback = useCallback(async (playId) => {
     if (card?.audioUrl) {
       return playUrl(card.audioUrl).catch(() => {});
     }
@@ -97,14 +98,27 @@ export const useCardAudio = (card, language) => {
     return speakInBrowser();
   }, [card?.audioUrl, card?.front, language, isPro, speakInBrowser]);
 
-  useEffect(
-    () => () => {
-      playIdRef.current += 1;
-      audioRef.current?.pause();
-      window.speechSynthesis?.cancel();
-    },
-    [card?.id],
-  );
+  const stop = useCallback(() => {
+    playIdRef.current += 1;
+    audioRef.current?.pause();
+    window.speechSynthesis?.cancel();
+    setIsPlaying(false);
+  }, []);
 
-  return play;
+  // Returns a promise that resolves when playback ends (or fails).
+  const play = useCallback(async () => {
+    stop();
+    const playId = playIdRef.current;
+    setIsPlaying(true);
+    await startPlayback(playId);
+    if (playIdRef.current === playId) setIsPlaying(false);
+  }, [stop, startPlayback]);
+
+  useEffect(() => stop, [card?.id, stop]);
+
+  useEffect(() => {
+    if (autoPlay === false) stop();
+  }, [autoPlay, stop]);
+
+  return { play, stop, isPlaying };
 };

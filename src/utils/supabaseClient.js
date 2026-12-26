@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, processLock } from "@supabase/supabase-js";
 
 export const supabase = createClient(
   process.env.REACT_APP_SUPABASE_URL,
@@ -8,10 +8,9 @@ export const supabase = createClient(
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true,
-      // Bypasses browser Navigator LockManager deadlocks/timeouts
-      lock: async (name, acquireTimeout, fn) => {
-        return await fn();
-      },
+      // In-process lock: avoids Navigator LockManager deadlocks, but still serializes
+      // token refreshes (a no-op lock let parallel refreshes reuse the token and revoke the session).
+      lock: processLock,
     },
   },
 );

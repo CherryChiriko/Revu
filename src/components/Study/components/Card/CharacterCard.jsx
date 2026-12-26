@@ -4,8 +4,7 @@ import { useCardAudio } from "../../../../hooks/useCardAudio";
 import { useSelector } from "react-redux";
 import { selectSettings } from "../../../../slices/settingsSlice";
 import HanziCanvas from "./HanziCanvas";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faVolumeHigh } from "@fortawesome/free-solid-svg-icons";
+import ListenButton from "../Controls/ListenButton";
 import RevealButton from "../Controls/RevealButton";
 import ContinueButton from "../Controls/ContinueButton";
 import { useCharacterFlow } from "../../hooks/useCharacterFlow";
@@ -23,21 +22,18 @@ const CharacterCard = ({
   onPassComplete,
   onCharacterComplete,
   language,
+  autoPlay,
 }) => {
-  const { autoPlayAudio, writeKana } = useSelector(selectSettings);
+  const { writeKana } = useSelector(selectSettings);
   const { t } = useTranslation();
-  const triggerAudio = useCardAudio(card, language);
+  const audio = useCardAudio(card, language, autoPlay);
+  const { play } = audio;
 
-  // Automated playback hook handler — gated by autoPlayAudio toggle
+  // Automated playback hook handler — silent when the deck is muted
   const playAudio = useCallback(() => {
-    if (!autoPlayAudio) return Promise.resolve();
-    return triggerAudio();
-  }, [autoPlayAudio, triggerAudio]);
-
-  // Explicit user click handler — ignores autoPlayAudio toggle so button always works
-  const handleManualPlay = useCallback(() => {
-    triggerAudio();
-  }, [triggerAudio]);
+    if (!autoPlay) return Promise.resolve();
+    return play();
+  }, [autoPlay, play]);
 
   const {
     currentCharacter,
@@ -69,7 +65,7 @@ const CharacterCard = ({
       className={`relative w-full h-full mx-auto md:max-w-2xl rounded-2xl ${activeTheme.background.secondary} p-3 md:p-6 flex flex-col items-center shadow-2xl transition-all duration-300 overflow-hidden`}
     >
       {/* Header — word progress + reading, audio button pinned right */}
-      <div className="w-full grid grid-cols-[2.5rem_1fr_2.5rem] items-center shrink-0">
+      <div className="w-full grid grid-cols-[2.5rem_1fr_2.5rem] sm:grid-cols-[6rem_1fr_6rem] items-center shrink-0">
         <span aria-hidden />
         <div className={`flex flex-col items-center gap-0.5 ${activeTheme.text.primary}`}>
           {renderWordProgress()}
@@ -77,13 +73,11 @@ const CharacterCard = ({
             {card?.reading}
           </p>
         </div>
-        <button
-          onClick={handleManualPlay}
-          className={`justify-self-end w-10 h-10 flex items-center justify-center rounded-full ${activeTheme.button.secondary} ${activeTheme.text.primary} transition-colors`}
-          aria-label={t("study.playAudio")}
-        >
-          <FontAwesomeIcon icon={faVolumeHigh} className="w-4 h-4" />
-        </button>
+        <ListenButton
+          audio={audio}
+          activeTheme={activeTheme}
+          className="justify-self-end"
+        />
       </div>
 
       <div className="relative flex justify-center items-center w-full flex-1 min-h-0 my-2 md:my-4">

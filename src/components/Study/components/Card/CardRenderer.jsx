@@ -27,6 +27,7 @@ const CardRenderer = ({
   language,
   answerMode,
   quizPool,
+  autoPlay,
 }) => {
   switch (study_mode) {
     case "A":
@@ -44,6 +45,7 @@ const CardRenderer = ({
           language={language}
           answerMode={answerMode}
           quizPool={quizPool}
+          autoPlay={autoPlay}
         />
       );
     case "C":
@@ -60,6 +62,7 @@ const CardRenderer = ({
           onCharacterComplete={onCharacterComplete}
           strokeAnimationSpeed={strokeAnimationSpeed}
           language={language}
+          autoPlay={autoPlay}
         />
       );
     default:

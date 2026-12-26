@@ -110,8 +110,8 @@
     "semantic_hash": ""
   },
   "src/components/DeckDetails/components/sections/DeckHeaderSection.jsx": {
-    "mtime": 1797982145.5822027,
-    "ast_hash": "99baf9306dcaa13c2423a3ac1fcf8679",
+    "mtime": 1798281838.7441392,
+    "ast_hash": "da74e04b3d1b29ce0548a5a542da976d",
     "semantic_hash": ""
   },
   "src/components/DeckDetails/components/sections/DeckStatsSection.jsx": {
@@ -155,8 +155,8 @@
     "semantic_hash": ""
   },
   "src/components/DeckMenu/components/DeckMenu.jsx": {
-    "mtime": 1797664549.7339983,
-    "ast_hash": "381de0d29dddac2434bd1f729167c450",
+    "mtime": 1798281838.7426624,
+    "ast_hash": "c5fbee2bda36c0029e3a21ea0e287f38",
     "semantic_hash": ""
   },
   "src/components/DeckMenu/views/QuickCreateMenu.jsx": {
@@ -470,18 +470,18 @@
     "semantic_hash": ""
   },
   "src/components/Study/components/Card/CardRenderer.jsx": {
-    "mtime": 1798164096.098139,
-    "ast_hash": "8dc9f8cee43a1f804b1fd1243c90e0e5",
+    "mtime": 1798281838.7397583,
+    "ast_hash": "7437722997647ad28573f722daa178a7",
     "semantic_hash": ""
   },
   "src/components/Study/components/Card/CharacterCard.jsx": {
-    "mtime": 1798166540.310988,
-    "ast_hash": "da8508a460f0aecba78620fa9a0bf9ab",
+    "mtime": 1798281838.7366643,
+    "ast_hash": "bfcbc5af05543e79f0f6a2232e2ba110",
     "semantic_hash": ""
   },
   "src/components/Study/components/Card/FlipCard.jsx": {
-    "mtime": 1798166540.3088298,
-    "ast_hash": "4095a201b0840fa6363709e3efd22abf",
+    "mtime": 1798281838.7387643,
+    "ast_hash": "8c8a7bb648f88c50aa7c9c9b1d248aa6",
     "semantic_hash": ""
   },
   "src/components/Study/components/Card/HanziCanvas.jsx": {
@@ -525,8 +525,8 @@
     "semantic_hash": ""
   },
   "src/components/Study/views/SessionMode.jsx": {
-    "mtime": 1798164096.0992668,
-    "ast_hash": "2645ef1133c5dd15fba02ea1db409136",
+    "mtime": 1798281838.741239,
+    "ast_hash": "f793aefbbcabb877ab062ad1c8d1d206",
     "semantic_hash": ""
   },
   "src/components/Study/views/StudySession.jsx": {
@@ -680,8 +680,8 @@
     "semantic_hash": ""
   },
   "src/utils/supabaseClient.js": {
-    "mtime": 1788491019.8934977,
-    "ast_hash": "f5c305de8412c40609045cd427261d2c",
+    "mtime": 1798281416.3420906,
+    "ast_hash": "10dc6e41f99c0e0ce750c82c265cc8dd",
     "semantic_hash": ""
   },
   "src/utils/xp.js": {
@@ -1085,8 +1085,8 @@
     "semantic_hash": ""
   },
   "src/hooks/useCardAudio.js": {
-    "mtime": 1798161581.4741066,
-    "ast_hash": "63f9a2c784acab2cceac9d54fbed4c13",
+    "mtime": 1798281838.7328908,
+    "ast_hash": "e4095aabfb4ee9b891faed8fcfb5aff6",
     "semantic_hash": ""
   },
   "src/hooks/useCharacterPracticeAccess.js": {
@@ -1255,13 +1255,13 @@
     "semantic_hash": ""
   },
   "src/locales/en.json": {
-    "mtime": 1798272446.6144514,
-    "ast_hash": "dd8655f5cb771013e024cf7e6d2c196e",
+    "mtime": 1798282127.4497483,
+    "ast_hash": "744cbb05feebc0312008235b2b6c9d82",
     "semantic_hash": ""
   },
   "src/locales/fr.json": {
-    "mtime": 1798272446.6304972,
-    "ast_hash": "71956d1015fbe691a0531ff6c32e290f",
+    "mtime": 1798282127.5193198,
+    "ast_hash": "9b4ec1aedf7826876a32bb2d9087cebf",
     "semantic_hash": ""
   },
   "sql/settings_enums_migration.sql": {
@@ -1370,8 +1370,8 @@
     "semantic_hash": ""
   },
   "src/hooks/useCardAudio.test.js": {
-    "mtime": 1798161700.6587577,
-    "ast_hash": "8b9fe62ccfa5bab3430990bd8888e239",
+    "mtime": 1798281857.837851,
+    "ast_hash": "07074bc30ae8714a6ede3b9e6dacd9eb",
     "semantic_hash": ""
   },
   "sql/partial_import_migration.sql": {
@@ -1410,8 +1410,8 @@
     "semantic_hash": ""
   },
   "src/components/Study/hooks/useCharacterFlow.test.js": {
-    "mtime": 1798166582.7473717,
-    "ast_hash": "d5772d7b7b5e615bd8f1fff0498c3ed7",
+    "mtime": 1798281838.7452416,
+    "ast_hash": "53c708599faa51b2053ddd2f2684dbcb",
     "semantic_hash": ""
   },
   "sql/privacy_migration.sql": {
@@ -1442,6 +1442,26 @@
   "src/components/Settings/views/AccountEditView.test.js": {
     "mtime": 1798165172.939595,
     "ast_hash": "597fa2dfe5098223c4f92b4248997801",
+    "semantic_hash": ""
+  },
+  "sql/deck_audio_migration.sql": {
+    "mtime": 1798281838.27986,
+    "ast_hash": "fbbe99a8e08c7939e0b51561e67893fb",
+    "semantic_hash": ""
+  },
+  "src/components/Study/components/Controls/ListenButton.jsx": {
+    "mtime": 1798282127.3737504,
+    "ast_hash": "1fdd1f3e020bcb53af2526850a6ebf4d",
+    "semantic_hash": ""
+  },
+  "src/hooks/useDeckAutoPlay.js": {
+    "mtime": 1798281838.2200823,
+    "ast_hash": "ea6a0cae0b8aae4aadf284eda06ac24a",
+    "semantic_hash": ""
+  },
+  "src/hooks/useDeckAutoPlay.test.js": {
+    "mtime": 1798281857.9108608,
+    "ast_hash": "f386b72825f37b687baea6e717b630d0",
     "semantic_hash": ""
   }
 }

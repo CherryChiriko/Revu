@@ -136,6 +136,7 @@ export default function DeckHeaderSection({
           /* pt-1 on mobile aligns the menu trigger with the text-xl title baseline */
           <div className="shrink-0 pt-1 sm:pt-6">
             <DeckMenu
+              deck={deck}
               activeTheme={activeTheme}
               onEdit={() => setIsEditingMeta(true)}
               onDelete={() => setPendingDelete(deck)}

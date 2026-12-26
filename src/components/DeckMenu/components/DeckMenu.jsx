@@ -7,8 +7,11 @@ import {
   faPen,
   faTrash,
   faCheck,
+  faVolumeHigh,
+  faVolumeXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
+import { useDeckAutoPlay } from "../../../hooks/useDeckAutoPlay";
 import {
   ANSWER_MODE_BUTTONS,
   useAnswerMode,
@@ -23,6 +26,7 @@ export function DeckMenu({
 }) {
   const { t } = useTranslation();
   const [answerMode, selectAnswerMode] = useAnswerMode(deck);
+  const [autoPlay, toggleAutoPlay] = useDeckAutoPlay(deck);
   const iconClass = compact ? "w-2.5 h-2.5" : "w-3 h-3";
   const textClass = `leading-none ${compact ? "text-[11px]" : "text-xs"}`;
   return (
@@ -70,6 +74,17 @@ export function DeckMenu({
               )}
             </Menu.Item>
           ))}
+        {deck && (
+          <Menu.Item action={toggleAutoPlay} activeTheme={activeTheme} divider>
+            <FontAwesomeIcon
+              icon={autoPlay ? faVolumeXmark : faVolumeHigh}
+              className={`${iconClass} ${activeTheme.text.secondary}`}
+            />
+            <span className={textClass}>
+              {t(autoPlay ? "deckMenu.mute" : "deckMenu.unmute")}
+            </span>
+          </Menu.Item>
+        )}
         <Menu.Item
           action={onEdit}
           activeTheme={activeTheme}

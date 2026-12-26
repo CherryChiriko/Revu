@@ -640,8 +640,8 @@
     "semantic_hash": ""
   },
   "src/utils/cardMastery.js": {
-    "mtime": 1783496253.6717174,
-    "ast_hash": "2f3da74284ac7fa5d6e503512bade582",
+    "mtime": 1798273079.0954163,
+    "ast_hash": "434a1c7654b5666b6adab4e3f51baef0",
     "semantic_hash": ""
   },
   "src/utils/cardUtils.js": {
@@ -680,8 +680,8 @@
     "semantic_hash": ""
   },
   "src/utils/supabaseClient.js": {
-    "mtime": 1788491019.8934977,
-    "ast_hash": "f5c305de8412c40609045cd427261d2c",
+    "mtime": 1798281416.3420906,
+    "ast_hash": "10dc6e41f99c0e0ce750c82c265cc8dd",
     "semantic_hash": ""
   },
   "src/utils/xp.js": {
@@ -1195,8 +1195,8 @@
     "semantic_hash": ""
   },
   "src/utils/srs.test.js": {
-    "mtime": 1798272656.7943475,
-    "ast_hash": "d0afba3edb916fe6e12a74abafddce96",
+    "mtime": 1798273079.0967681,
+    "ast_hash": "5a95d7b75afdf3bf8f85573ad50fb444",
     "semantic_hash": ""
   },
   "supabase/functions/revenuecat-webhook/index.ts": {
@@ -1442,11 +1442,6 @@
   "src/components/Settings/views/AccountEditView.test.js": {
     "mtime": 1798165172.939595,
     "ast_hash": "597fa2dfe5098223c4f92b4248997801",
-    "semantic_hash": ""
-  },
-  ".claude/launch.json": {
-    "mtime": 1798272446.812301,
-    "ast_hash": "b543c418f91f8c4582435d3b660f0361",
     "semantic_hash": ""
   }
 }

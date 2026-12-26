@@ -4,10 +4,9 @@ import RatingButtons from "../Controls/RatingButtons";
 import AnswerInput from "./AnswerInput";
 import { isCorrectAnswer, isReadingCard, pickChoices } from "../../../../utils/answerCheck";
 import RevealButton from "../Controls/RevealButton";
+import ListenButton from "../Controls/ListenButton";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFastForward, faVolumeHigh } from "@fortawesome/free-solid-svg-icons";
-import { useSelector } from "react-redux";
-import { selectSettings } from "../../../../slices/settingsSlice";
+import { faFastForward } from "@fortawesome/free-solid-svg-icons";
 import { useCardAudio } from "../../../../hooks/useCardAudio";
 import { useTranslation } from "react-i18next";
 
@@ -24,6 +23,7 @@ const FlipCard = ({
   language,
   answerMode = "flip",
   quizPool = [],
+  autoPlay = false,
 }) => {
   const { t } = useTranslation();
   const [showAnswer, setShowAnswer] = useState(false);
@@ -45,14 +45,13 @@ const FlipCard = ({
       : null;
 
   const isDemo = variant === "demo";
-  const { autoPlayAudio } = useSelector(selectSettings);
-  const playAudio = useCardAudio(card, language);
+  const audio = useCardAudio(card, language, autoPlay);
 
   // When the answer is the pronunciation, the audio waits until it is shown
   const audioReady = showAnswer || !isReadingCard(card, language);
 
   useEffect(() => {
-    if (autoPlayAudio && !isDemo && audioReady) playAudio();
+    if (autoPlay && !isDemo && audioReady) audio.play();
   }, [card?.id, audioReady]); // eslint-disable-line react-hooks/exhaustive-deps -- play once per card
 
   const clearTimer = () => {
@@ -137,16 +136,11 @@ const FlipCard = ({
                 {t("study.question")}
               </span>
               {!isDemo && (
-                <button
-                  onClick={playAudio}
-                  className="absolute right-0 p-1.5 md:p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"
-                  aria-label={t("study.playAudio")}
-                >
-                  <FontAwesomeIcon
-                    icon={faVolumeHigh}
-                    className="w-4 h-4 md:w-5 md:h-5"
-                  />
-                </button>
+                <ListenButton
+                  audio={audio}
+                  activeTheme={activeTheme}
+                  className="absolute right-0 top-0"
+                />
               )}
             </div>
 
@@ -210,7 +204,7 @@ const FlipCard = ({
             }}
           >
             {/* Header Tag */}
-            <div className="flex justify-center shrink-0">
+            <div className="flex justify-center shrink-0 relative">
               <span
                 className={`${
                   isDemo
@@ -223,6 +217,13 @@ const FlipCard = ({
               >
                 {t("study.answerLabel")}
               </span>
+              {!isDemo && showAnswer && (
+                <ListenButton
+                  audio={audio}
+                  activeTheme={activeTheme}
+                  className="absolute right-0 top-0"
+                />
+              )}
             </div>
 
             {/* Main Content Area */}

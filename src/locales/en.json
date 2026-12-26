@@ -61,7 +61,7 @@
     "studyFlow": {
       "title": "Study Flow",
       "autoPlay": "Auto-play word audio",
-      "autoPlayDescription": "Automatically play card audio when a card appears.",
+      "autoPlayDescription": "Automatically play card audio when a card appears. To make an exception for one deck, use its ⋮ menu or the speaker icon while studying.",
       "writeKana": "Write kana in kanji words",
       "writeKanaDescription": "When off, you only write the kanji: the る of 登る is filled in for you. Words written only in kana are always written in full.",
       "autoflip": "Autoflip cards",
@@ -655,6 +655,8 @@
     }
   },
   "deckMenu": {
+    "mute": "Mute",
+    "unmute": "Unmute",
     "label": "Deck menu",
     "deleteTitle": "Delete “{{name}}”?",
     "deleteThis": "Delete this deck?",
@@ -678,7 +680,12 @@
       "handwritten": "Your handwritten answer",
       "blank": "(blank)"
     },
-    "playAudio": "Play audio",
+    "listen": "Listen",
+    "stopAudio": "Stop",
+    "muteDeck": "Mute this deck",
+    "unmuteDeck": "Unmute this deck",
+    "soundOffNotice": "This deck is muted. You can still tap the headphones on a card. To mute every deck, go to Settings.",
+    "soundOnNotice": "Sound is on for this deck.",
     "question": "Question",
     "answerLabel": "Answer",
     "showAnswer": "Show Answer",

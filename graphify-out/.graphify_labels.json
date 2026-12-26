@@ -41,7 +41,12 @@
   "39": "useImportLogic.js",
   "40": "ActivityPage.jsx",
   "41": "App.js",
+  "42": "deckSlice.js",
   "43": "index.ts",
   "44": "CardGridSection.jsx",
-  "45": "index.ts"
+  "45": "index.ts",
+  "46": "store.js",
+  "47": "useUpgradeToPro.js",
+  "48": "settingsSlice.js",
+  "49": "ImportPublicDeck.test.js"
 }

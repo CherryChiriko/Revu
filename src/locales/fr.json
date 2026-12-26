@@ -61,7 +61,7 @@
     "studyFlow": {
       "title": "Déroulement des révisions",
       "autoPlay": "Lecture automatique de l’audio",
-      "autoPlayDescription": "Lit automatiquement l’audio de la carte à son affichage.",
+      "autoPlayDescription": "Lit automatiquement l’audio de la carte à son affichage. Pour faire une exception pour un paquet, utilisez son menu ⋮ ou l’icône de haut-parleur pendant la session.",
       "writeKana": "Écrire les kana des mots en kanji",
       "writeKanaDescription": "Si désactivé, vous n’écrivez que les kanji : le る de 登る est déjà rempli. Les mots entièrement en kana s’écrivent toujours en entier.",
       "autoflip": "Retournement automatique",
@@ -655,6 +655,8 @@
     }
   },
   "deckMenu": {
+    "mute": "Couper le son",
+    "unmute": "Activer le son",
     "label": "Menu du paquet",
     "deleteTitle": "Supprimer « {{name}} » ?",
     "deleteThis": "Supprimer ce paquet ?",
@@ -678,7 +680,12 @@
       "handwritten": "Votre réponse manuscrite",
       "blank": "(vide)"
     },
-    "playAudio": "Écouter",
+    "listen": "Écouter",
+    "stopAudio": "Arrêter",
+    "muteDeck": "Couper le son de ce paquet",
+    "unmuteDeck": "Activer le son de ce paquet",
+    "soundOffNotice": "Le son de ce paquet est coupé. Vous pouvez toujours toucher le casque sur une carte. Pour couper tous les paquets, allez dans les paramètres.",
+    "soundOnNotice": "Le son de ce paquet est activé.",
     "question": "Question",
     "answerLabel": "Réponse",
     "showAnswer": "Voir la réponse",

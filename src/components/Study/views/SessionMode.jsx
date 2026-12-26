@@ -9,6 +9,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowLeft,
   faCircleQuestion,
+  faVolumeHigh,
+  faVolumeXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { Bar } from "../../General/ui/Bar";
 import { selectSettings } from "../../../slices/settingsSlice";
@@ -19,6 +21,7 @@ import {
   completeTutorial,
 } from "../../../slices/userSlice";
 import { preloadCardAudio } from "../../../hooks/useCardAudio";
+import { useDeckAutoPlay } from "../../../hooks/useDeckAutoPlay";
 import LoadingSpinner from "../../General/ui/LoadingSpinner";
 import StudyTutorial from "../../Tutorial/components/StudyTutorial";
 import { useTranslation } from "react-i18next";
@@ -43,6 +46,20 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
   );
 
   const [showTutorial, setShowTutorial] = useState(false);
+  const [autoPlay, toggleAutoPlay] = useDeckAutoPlay(activeDeck);
+  const [soundNotice, setSoundNotice] = useState(null);
+
+  useEffect(() => {
+    if (!soundNotice) return;
+    const timer = setTimeout(() => setSoundNotice(null), 4000);
+    return () => clearTimeout(timer);
+  }, [soundNotice]);
+
+  const handleToggleSound = () => {
+    setSoundNotice(t(autoPlay ? "study.soundOffNotice" : "study.soundOnNotice"));
+    toggleAutoPlay();
+  };
+  const soundLabel = t(autoPlay ? "study.muteDeck" : "study.unmuteDeck");
 
   useEffect(() => {
     if (!profile) return;
@@ -75,12 +92,12 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
   } = session;
 
   useEffect(() => {
-    if (!settings.autoPlayAudio || !currentCard) return;
+    if (!autoPlay || !currentCard) return;
     const next = cards.indexOf(currentCard) + 1;
     cards
       .slice(next, next + 5)
       .forEach((c) => preloadCardAudio(c, activeDeck?.language, isPro));
-  }, [cards, currentCard, settings.autoPlayAudio, activeDeck?.language, isPro]);
+  }, [cards, currentCard, autoPlay, activeDeck?.language, isPro]);
 
   const cardIdentifier = currentCard?.card_id || currentCard?.id;
   const [previousCardId, setPreviousCardId] = useState(cardIdentifier);
@@ -110,7 +127,9 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
     };
   }, [isTransitioning, cardIdentifier, previousCardId]);
 
-  function SessionHeader({ title, progress }) {
+  // Called as a function, not rendered as a component: its buttons would remount
+  // (and lose keyboard focus) on every render.
+  function renderSessionHeader({ title, progress }) {
     const gradientFrom = activeTheme?.gradients?.from || "from-indigo-500";
     const gradientTo = activeTheme?.gradients?.to || "to-purple-500";
 
@@ -137,7 +156,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
             </span>
           </button>
 
-          <div className="flex flex-col items-center text-center min-w-0 px-12 md:px-20">
+          <div className="flex flex-col items-center text-center min-w-0 px-20 md:px-24">
             <h1
               className={`text-base sm:text-lg md:text-xl font-extrabold tracking-tight truncate ${activeTheme.text.primary}`}
             >
@@ -163,15 +182,31 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setShowTutorial(true)}
-          title={t("study.showAround")}
-          aria-label={t("study.showAround")}
-          className={`absolute right-3 md:right-4 top-1/2 -translate-y-1/2 group inline-flex items-center justify-center w-10 h-10 ${activeTheme.text.secondary}`}
-        >
-          <FontAwesomeIcon icon={faCircleQuestion} className="w-4 h-4" />
-        </button>
+        <div className="absolute right-1 md:right-4 top-1/2 -translate-y-1/2 flex items-center">
+          <button
+            type="button"
+            onClick={handleToggleSound}
+            title={soundLabel}
+            aria-label={soundLabel}
+            className={`inline-flex items-center justify-center w-10 h-10 ${
+              autoPlay ? activeTheme.text.secondary : activeTheme.text.danger
+            }`}
+          >
+            <FontAwesomeIcon
+              icon={autoPlay ? faVolumeHigh : faVolumeXmark}
+              className="w-4 h-4"
+            />
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowTutorial(true)}
+            title={t("study.showAround")}
+            aria-label={t("study.showAround")}
+            className={`inline-flex items-center justify-center w-10 h-10 ${activeTheme.text.secondary}`}
+          >
+            <FontAwesomeIcon icon={faCircleQuestion} className="w-4 h-4" />
+          </button>
+        </div>
       </header>
     );
   }
@@ -201,7 +236,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
         className={`h-full flex-1 ${activeTheme.background.app} ${activeTheme.text.primary} w-full px-0 md:px-4`}
       >
         <div className="max-w-screen-xl mx-auto h-full flex flex-col justify-center space-y-4 md:space-y-6">
-          <SessionHeader title={activeDeck?.name || "Session"} />
+          {renderSessionHeader({ title: activeDeck?.name || "Session" })}
           <LoadingSpinner label={t("study.loadingCards")} />
         </div>
       </div>
@@ -233,7 +268,21 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
   return (
     <div className="w-full h-full flex-1 min-h-0 px-2 md:px-4 select-none flex flex-col">
       <div className="max-w-screen-xl mx-auto w-full h-full flex-1 min-h-0 flex flex-col justify-between gap-2 md:gap-4 pb-2 md:pb-4">
-        <SessionHeader title={activeDeck.name} progress={progress} />
+        <div className="relative shrink-0">
+          {renderSessionHeader({ title: activeDeck.name, progress })}
+          <div
+            role="status"
+            className="absolute inset-x-0 top-full z-20 mt-2 flex justify-center pointer-events-none"
+          >
+            {soundNotice && (
+              <p
+                className={`max-w-sm px-4 py-2 rounded-xl border shadow-lg text-xs text-center ${activeTheme.background.secondary} ${activeTheme.border.card} ${activeTheme.text.primary}`}
+              >
+                {soundNotice}
+              </p>
+            )}
+          </div>
+        </div>
 
         <div className="flex-1 min-h-0 w-full flex flex-col items-center justify-center px-0 md:px-6 py-2 md:py-4">
           <CardRenderer
@@ -260,6 +309,7 @@ const SessionMode = ({ mode, activeTheme, activeDeck, session }) => {
                   : "flip"
             }
             quizPool={quizPool}
+            autoPlay={autoPlay}
           />
         </div>
       </div>
