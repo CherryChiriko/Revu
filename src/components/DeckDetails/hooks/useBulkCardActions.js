@@ -128,7 +128,8 @@ export const useBulkCardActions = ({
     }
   };
 
-  // "I know this": gives new cards a head start (see knownProgress). Others are skipped.
+  // "I already know this": gives cards a head start (see knownProgress). Paused and solid
+  // ones are skipped.
   // Resolves to true when saved.
   const markKnownMany = async (cards, onUpdate) => {
     const eligible = (cards ?? []).filter(canMarkKnown);
@@ -142,7 +143,7 @@ export const useBulkCardActions = ({
         deck_id: deckId,
         card_id: card.id || card.card_id,
         suspended: false,
-        ...knownProgress(),
+        ...knownProgress(card),
       }));
 
       // Deck counts are refreshed by the progress table's trigger

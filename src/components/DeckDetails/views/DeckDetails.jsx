@@ -339,17 +339,15 @@ export default function DeckDetails({ activeTheme }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {knownCount > 0 && (
-              <button
-                type="button"
-                disabled={isProcessing}
-                onClick={() => setPendingBulkAction("known")}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-colors disabled:opacity-50 bg-emerald-600 text-white hover:bg-emerald-700"
-              >
-                <FontAwesomeIcon icon={faCircleCheck} className="w-3 h-3" />
-                {t("deckDetails.markKnown")}
-              </button>
-            )}
+            <button
+              type="button"
+              disabled={isProcessing || knownCount === 0}
+              onClick={() => setPendingBulkAction("known")}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-colors disabled:opacity-50 bg-emerald-600 text-white hover:bg-emerald-700"
+            >
+              <FontAwesomeIcon icon={faCircleCheck} className="w-3 h-3" />
+              {t("deckDetails.markKnown")}
+            </button>
             <button
               type="button"
               disabled={isProcessing}

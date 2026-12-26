@@ -5,7 +5,7 @@ import {
   knownProgress,
   canMarkKnown,
 } from "./srs";
-import { getMasteryStage } from "./cardMastery";
+import { getMasteryProgress, getMasteryStage } from "./cardMastery";
 
 const NOW = new Date("2026-12-13T10:00:00Z");
 const days = (iso) => (new Date(iso) - NOW) / 86400000;
@@ -61,7 +61,7 @@ describe("computeReview (FSRS)", () => {
 describe("knownProgress (I know this)", () => {
   test("first check in 3-5 weeks, solid but not mastered, not counted as studied", () => {
     for (let i = 0; i < 50; i++) {
-      const known = knownProgress(NOW);
+      const known = knownProgress({}, NOW);
       expect(days(known.due_date)).toBeGreaterThanOrEqual(21);
       expect(days(known.due_date)).toBeLessThanOrEqual(35);
       expect(getMasteryStage(known)).toBe("solid");
@@ -70,7 +70,7 @@ describe("knownProgress (I know this)", () => {
   });
 
   test("good at the first check pushes it out for months, again brings it back in days", () => {
-    const known = knownProgress(NOW);
+    const known = knownProgress({}, NOW);
     const due = new Date(known.due_date);
     const good = computeReview(known, "good", due);
     expect(good.review_interval).toBeGreaterThan(known.review_interval * 2);
@@ -78,9 +78,43 @@ describe("knownProgress (I know this)", () => {
     expect(computeReview(known, "again", due).review_interval).toBeLessThan(7);
   });
 
-  test("only new, unpaused cards qualify", () => {
+  test("shows at least 50% completeness, above any familiar card", () => {
+    expect(getMasteryProgress(knownProgress({}, NOW))).toBe(50);
+    const familiar = { review_interval: 20, repetitions: 10 };
+    expect(getMasteryProgress(familiar)).toBeLessThan(50);
+    const mastered = { review_interval: 90, repetitions: 4 };
+    expect(getMasteryProgress(mastered)).toBe(100);
+  });
+
+  test("a started card keeps its history", () => {
+    const started = {
+      review_interval: 3,
+      repetitions: 2,
+      lapses: 1,
+      last_studied: "2026-12-10T10:00:00.000Z",
+    };
+    const known = knownProgress(started, NOW);
+    expect(known).toMatchObject({
+      repetitions: 2,
+      lapses: 1,
+      last_studied: started.last_studied,
+      status: "waiting",
+    });
+    expect(getMasteryStage(known)).toBe("solid");
+    const good = computeReview(known, "good", new Date(known.due_date));
+    expect(good.review_interval).toBeGreaterThan(known.review_interval);
+
+    // Last studied long ago: the gap before marking must not inflate the next interval
+    const stale = { ...known, last_studied: "2026-01-01T10:00:00.000Z" };
+    const next = computeReview(stale, "good", new Date(known.due_date));
+    expect(next.stability).toBeCloseTo(good.stability, 5);
+  });
+
+  test("any unpaused card qualifies until it is solid", () => {
     expect(canMarkKnown({ status: "new" })).toBe(true);
+    expect(canMarkKnown({ status: "due", review_interval: 3 })).toBe(true);
+    expect(canMarkKnown({ status: "waiting", review_interval: 20 })).toBe(true);
+    expect(canMarkKnown({ status: "due", review_interval: 21 })).toBe(false);
     expect(canMarkKnown({ status: "new", suspended: true })).toBe(false);
-    expect(canMarkKnown({ status: "waiting" })).toBe(false);
   });
 });

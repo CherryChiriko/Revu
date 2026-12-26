@@ -43,7 +43,12 @@ export const getMasteryProgress = (card) => {
   const intervalScore = Math.min(1, interval / masteredInterval);
   const repScore = Math.min(1, reps / masteredMinReps);
 
-  return Math.round((intervalScore * 0.7 + repScore * 0.3) * 100);
+  const progress = Math.round((intervalScore * 0.7 + repScore * 0.3) * 100);
+  // Solid cards show at least 50%, or a card marked as known (long interval, one
+  // repetition) would look barely started. Familiar cards always stay below that.
+  return reps > 0 && interval >= solidInterval
+    ? Math.max(50, progress)
+    : progress;
 };
 
 export const getMasterySummary = (card) => {

@@ -69,13 +69,15 @@ const toFsrsCard = (card, now) =>
         reps: card.repetitions ?? 0,
         lapses: card.lapses ?? 0,
         state: card.fsrs_state ?? State.Review,
-        // Cards marked as known were never studied, so count back from the due date.
-        last_review: card.last_studied
-          ? new Date(card.last_studied)
-          : new Date(
-              (card.due_date ? Date.parse(card.due_date) : now.getTime()) -
-                (card.review_interval ?? 0) * DAY_MS,
-            ),
+        // Normally both dates are the same. For a card marked as known, last_studied is
+        // older (or null), so count from when it was marked: due date - interval.
+        last_review: new Date(
+          Math.max(
+            card.last_studied ? Date.parse(card.last_studied) : 0,
+            (card.due_date ? Date.parse(card.due_date) : now.getTime()) -
+              (card.review_interval ?? 0) * DAY_MS,
+          ),
+        ),
       };
 
 // Returns the progress-row fields to save after rating a card.
@@ -98,16 +100,18 @@ export const computeReview = (card, rating, now = new Date()) => {
   };
 };
 
-// "I know this": a head start for a new card the user already knows. First check in
+// "I already know this": a head start for a card the user already knows, new or started. First check in
 // 3-5 weeks, spread out so a batch doesn't all come due on the same day; from there
 // the normal schedule takes over ("again" brings it back within days).
-// last_studied stays null: nothing was studied, so it must not count as activity.
+// last_studied is left as it was: nothing was studied, so it must not count as activity.
 const KNOWN_MIN_DAYS = 21; // = MASTERY_THRESHOLDS.solidInterval, so it counts as "solid"
 const KNOWN_MAX_DAYS = 35;
 
-export const canMarkKnown = (card) => card.status === "new" && !card.suspended;
+// Cards already scheduled this far out are "solid": there is nothing to skip.
+export const canMarkKnown = (card) =>
+  !card.suspended && (card.review_interval ?? 0) < KNOWN_MIN_DAYS;
 
-export const knownProgress = (now = new Date()) => {
+export const knownProgress = (card = {}, now = new Date()) => {
   const interval =
     KNOWN_MIN_DAYS +
     Math.floor(Math.random() * (KNOWN_MAX_DAYS - KNOWN_MIN_DAYS + 1));
@@ -116,11 +120,11 @@ export const knownProgress = (now = new Date()) => {
     stability: interval,
     difficulty: 3,
     fsrs_state: State.Review,
-    lapses: 0,
+    lapses: card.lapses ?? 0,
     review_interval: interval,
-    repetitions: 1,
+    repetitions: Math.max(card.repetitions ?? 0, 1),
     due_date: new Date(now.getTime() + interval * DAY_MS).toISOString(),
-    last_studied: null,
+    last_studied: card.last_studied ?? null,
     status: "waiting",
   };
 };
