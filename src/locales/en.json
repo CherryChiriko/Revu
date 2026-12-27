@@ -1,4 +1,19 @@
 {
+  "withdraw": {
+    "button": "Withdraw from contract here",
+    "title": "Withdraw from your purchase",
+    "contract": "Revu {{plan}}, bought {{date}}",
+    "explain": "You can withdraw within 14 days of buying, without giving a reason. Your plan ends right away and we refund the full price to your original payment method. You keep your decks and progress.",
+    "name": "Full name",
+    "email": "Email for your receipt",
+    "confirm": "Confirm withdrawal",
+    "done": "You have withdrawn and your refund is on its way. We sent a receipt to {{email}}.",
+    "failed": "We could not finish your withdrawal. Please try again. If it keeps failing, contact us through the legal page."
+  },
+  "legal": {
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
+  },
   "nav": {
     "dashboard": "Dashboard",
     "decks": "Decks",
@@ -79,6 +94,7 @@
     "plan": {
       "title": "Plan",
       "viewPlans": "View plans",
+      "cancel": "Cancel subscription",
       "current": "Current plan",
       "monthlyImports": "Monthly imports",
       "unlimited": "Unlimited",
@@ -278,7 +294,8 @@
       "perMonth": "/ mo",
       "equivalent": "Works out at {{price}} a month",
       "priceUnavailable": "Price unavailable",
-      "renewal": "Pro renews automatically at this price until you cancel. Cancel any time in Settings; you keep Pro until the end of the period you paid for. Lifetime is a one-time payment.",
+      "renewal": "Pro renews automatically at this price until you cancel. Cancel any time in Settings; you keep Pro until the end of the period you paid for. Lifetime is a one-time payment. Within 14 days of buying, you can withdraw in Settings for a full refund.",
+      "boughtOnWeb": "You subscribed on the web. To change or cancel your plan, use Revu in a web browser.",
       "renewalPlay": "Pro renews automatically at this price until you cancel. Cancel any time in Google Play > Subscriptions; you keep Pro until the end of the period you paid for. Lifetime is a one-time payment.",
       "redirecting": "Redirecting…",
       "restore": "Restore purchases",
@@ -436,7 +453,7 @@
     "loginSuccess": "Login successful!",
     "resetSent": "Password reset email sent. Check your inbox.",
     "accountDeleted": "Account deleted successfully",
-    "minimumAge": "You must be at least 13 to use Revu.",
+    "agreement": "By continuing, you confirm that you're at least 13 and agree to:",
     "reset": {
       "verifying": "Verifying your reset link…",
       "invalid": "Invalid or expired reset link.",
@@ -824,6 +841,7 @@
     "demo": "Demo mode does not save new cards."
   },
   "deckMeta": {
+    "publishTerms": "Anyone will be able to see and copy this deck. Only publish content you have the right to share, and follow the Terms of Service.",
     "name": "Deck Name",
     "namePlaceholder": "Deck name…",
     "language": "Language",
@@ -1054,6 +1072,15 @@
       "add": "Add to my decks",
       "addMore": "Add more cards",
       "open": "Open"
+    },
+    "report": {
+      "title": "Report this deck",
+      "reason": "What's wrong with it?",
+      "placeholder": "For example: offensive content, or it copies someone's work",
+      "hide": "Also hide all decks from this publisher",
+      "send": "Send report",
+      "sent": "Thanks. We'll review this deck.",
+      "failed": "Could not send the report. Please try again."
     },
     "publicDeck": {
       "addDeck": "Add this deck to library",

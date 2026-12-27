@@ -61,6 +61,17 @@ serve(async (req) => {
       throw new Error(`Invalid plan or price ID missing for ${planId} (${billingCycle})`);
     }
 
+    if (planId === 'lifetime') {
+      const { data: available, error: stockError } = await supabase.rpc('lifetime_available');
+      if (stockError) throw stockError;
+      if (!available) {
+        return new Response(JSON.stringify({ error: 'Lifetime is sold out' }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 409,
+        });
+      }
+    }
+
     console.log('Creating checkout session with client_reference_id:', user.id);
 
     const session = await stripe.checkout.sessions.create({
@@ -68,6 +79,9 @@ serve(async (req) => {
       line_items: [{ price: priceId, quantity: 1 }],
       mode: planId === 'lifetime' ? 'payment' : 'subscription',
       managed_payments: { enabled: false },
+      // shortcut: people paying at the same time can pass the limit by a few; reserve places if that matters.
+      // Stripe's minimum is 30 minutes; without this the page stays payable for 24 hours.
+      ...(planId === 'lifetime' && { expires_at: Math.floor(Date.now() / 1000) + 31 * 60 }),
       success_url: `${req.headers.get('origin')}/settings?checkout=success`,
       cancel_url: `${req.headers.get('origin')}/settings?checkout=cancel`,
     });

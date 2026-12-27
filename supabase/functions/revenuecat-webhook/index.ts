@@ -81,5 +81,13 @@ Deno.serve(async (req) => {
 
   const { error } = await supabase.from("profiles").update(update).eq("id", userId);
   if (error) return json({ error: error.message }, 500);
+
+  // Counts towards the Lifetime sales limit; test purchases don't.
+  if (isLifetime && ACTIVE.has(event.type) && event.environment === "PRODUCTION") {
+    const { error: saleError } = await supabase
+      .from("lifetime_sales")
+      .upsert({ user_id: userId, store: "play" });
+    if (saleError) return json({ error: saleError.message }, 500);
+  }
   return json({ ok: true, type: event.type });
 });

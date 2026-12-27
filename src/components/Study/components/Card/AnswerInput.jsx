@@ -1,9 +1,26 @@
 // src/components/Study/components/Card/AnswerInput.jsx
-// Front-of-card answer area for the freehand / text / quiz answer modes.
+// Front-of-card question + answer area for the freehand / text / quiz answer modes.
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-function FreehandPad({ activeTheme, onSubmit, btnCls }) {
+const bodyCls = (isDemo) =>
+  `flex-1 min-h-0 w-full flex flex-col items-center overflow-y-auto ${
+    isDemo ? "gap-1 pt-1" : "gap-3 pt-4"
+  }`;
+
+// Same row, height and button shape as RatingButtons on the back of the card,
+// so the thumb stays in place from "Check" to the rating.
+const Controls = ({ isDemo, children }) => (
+  <div
+    className={`shrink-0 w-full flex items-center justify-center h-12 md:h-14 pt-2 ${
+      isDemo ? "gap-1 px-2 pb-2" : "gap-1.5 md:gap-3 px-1 md:px-2"
+    }`}
+  >
+    {children}
+  </div>
+);
+
+function FreehandPad({ activeTheme, onSubmit, btnCls, isDemo, children }) {
   const { t } = useTranslation();
   const canvasRef = useRef(null);
   const drawingRef = useRef(false);
@@ -44,19 +61,24 @@ function FreehandPad({ activeTheme, onSubmit, btnCls }) {
   };
 
   return (
-    <div className="w-full flex flex-col gap-2 flex-1 min-h-0">
-      <canvas
-        ref={canvasRef}
-        aria-label={t("study.answer.drawLabel")}
-        onPointerDown={down}
-        onPointerMove={move}
-        onPointerUp={up}
-        onPointerCancel={up}
-        className={`w-full flex-1 min-h-[96px] rounded-xl border-2 border-dashed touch-none ${
-          activeTheme.border?.secondary || "border-gray-300"
-        } ${activeTheme.text.primary}`}
-      />
-      <div className="flex justify-center gap-2">
+    <div className="w-full flex flex-col flex-1 min-h-0">
+      <div className={bodyCls(isDemo)}>
+        {children}
+        <canvas
+          ref={canvasRef}
+          aria-label={t("study.answer.drawLabel")}
+          onPointerDown={down}
+          onPointerMove={move}
+          onPointerUp={up}
+          onPointerCancel={up}
+          className={`w-full flex-1 ${
+            isDemo ? "min-h-[40px]" : "min-h-[96px]"
+          } rounded-xl border-2 border-dashed touch-none ${
+            activeTheme.border?.secondary || "border-gray-300"
+          } ${activeTheme.text.primary}`}
+        />
+      </div>
+      <Controls isDemo={isDemo}>
         <button
           type="button"
           onClick={clear}
@@ -71,16 +93,27 @@ function FreehandPad({ activeTheme, onSubmit, btnCls }) {
         >
           {t("study.answer.check")}
         </button>
-      </div>
+      </Controls>
     </div>
   );
 }
 
-export default function AnswerInput({ mode, choices, activeTheme, onSubmit }) {
+// `children` is the question, shown above the answer area.
+export default function AnswerInput({
+  mode,
+  choices,
+  activeTheme,
+  onSubmit,
+  isDemo = false,
+  children,
+}) {
   const { t } = useTranslation();
   const [text, setText] = useState("");
-  const btnCls =
-    "rounded-full font-semibold shadow-md active:scale-95 transition-all px-5 py-2 text-xs md:text-base";
+  const btnCls = `flex-1 flex items-center justify-center rounded-lg font-semibold shadow-md active:scale-95 transition-all ${
+    isDemo
+      ? "px-1 py-1.5 text-[10px]"
+      : "py-2.5 text-xs md:px-4 md:py-3 md:text-base"
+  }`;
 
   if (mode === "freehand")
     return (
@@ -88,59 +121,83 @@ export default function AnswerInput({ mode, choices, activeTheme, onSubmit }) {
         activeTheme={activeTheme}
         onSubmit={onSubmit}
         btnCls={btnCls}
-      />
+        isDemo={isDemo}
+      >
+        {children}
+      </FreehandPad>
     );
 
   if (mode === "text")
     return (
       <form
-        className="w-full flex gap-2"
+        className="w-full flex-1 min-h-0 flex flex-col"
         onSubmit={(e) => {
           e.preventDefault();
           onSubmit(text);
         }}
       >
-        <input
-          autoFocus
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder={t("study.answer.typePlaceholder")}
-          aria-label={t("study.answer.yours")}
-          autoComplete="off"
-          autoCapitalize="off"
-          enterKeyHint="done"
-          className={`flex-1 min-w-0 rounded-xl px-3 py-2 text-base border ${
-            activeTheme.border?.secondary || "border-gray-300"
-          } ${activeTheme.background.canvas || ""} ${
-            activeTheme.text.primary
-          } focus:outline-none focus:ring-2 focus:ring-sky-500`}
-        />
-        <button
-          type="submit"
-          className={`${btnCls} ${activeTheme.button.primary} ${activeTheme.text.activeButton}`}
-        >
-          {t("study.answer.check")}
-        </button>
+        <div className={bodyCls(isDemo)}>
+          <div
+            className={`w-full my-auto flex flex-col ${
+              isDemo ? "gap-1" : "gap-5 md:gap-6"
+            }`}
+          >
+            {children}
+            <input
+              autoFocus
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={t("study.answer.typePlaceholder")}
+              aria-label={t("study.answer.yours")}
+              autoComplete="off"
+              autoCapitalize="off"
+              enterKeyHint="done"
+              className={`w-full rounded-xl px-3 ${
+                isDemo ? "py-1" : "py-3"
+              } text-base text-center border ${
+                activeTheme.border?.secondary || "border-gray-300"
+              } ${activeTheme.background.canvas || ""} ${
+                activeTheme.text.primary
+              } focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-500`}
+            />
+          </div>
+        </div>
+        <Controls isDemo={isDemo}>
+          <button
+            type="submit"
+            className={`${btnCls} ${activeTheme.button.primary} ${activeTheme.text.activeButton}`}
+          >
+            {t("study.answer.check")}
+          </button>
+        </Controls>
       </form>
     );
 
   // quiz
   return (
-    <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-2">
-      {choices.map((c) => (
-        <button
-          key={c}
-          type="button"
-          onClick={() => onSubmit(c)}
-          className={`rounded-xl px-3 py-2 text-sm md:text-base font-semibold border break-words ${
-            activeTheme.border?.secondary || "border-gray-300"
-          } ${
-            activeTheme.text.primary
-          } hover:shadow-md active:scale-[0.98] transition`}
-        >
-          {c}
-        </button>
-      ))}
+    <div className="w-full flex-1 min-h-0 flex flex-col">
+      <div className={bodyCls(isDemo)}>
+        <div className="w-full my-auto flex flex-col gap-3">
+          {children}
+          <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-2">
+            {choices.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => onSubmit(c)}
+                className={`rounded-xl px-3 py-2 text-sm md:text-base font-semibold border break-words ${
+                  activeTheme.border?.secondary || "border-gray-300"
+                } ${
+                  activeTheme.text.primary
+                } hover:shadow-md active:scale-[0.98] transition`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <Controls isDemo={isDemo} />
     </div>
   );
 }

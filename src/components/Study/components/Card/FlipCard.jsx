@@ -91,6 +91,19 @@ const FlipCard = ({
     onRate?.(rating);
   };
 
+  const answering = mode !== "flip" && !showAnswer;
+  const question = (
+    <p
+      className={`font-bold ${
+        activeTheme.text.primary
+      } text-center break-words leading-snug ${
+        isDemo ? "text-lg md:text-xl" : "text-2xl md:text-5xl"
+      }`}
+    >
+      {card?.front}
+    </p>
+  );
+
   return (
     <div className="w-full h-full flex-1 min-h-0 flex items-center justify-center p-0 md:p-4">
       <div
@@ -144,50 +157,48 @@ const FlipCard = ({
               )}
             </div>
 
-            {/* Main Content Area */}
-            <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-3 w-full px-2 pt-4 overflow-y-auto">
-              <p
-                className={`font-bold ${
-                  activeTheme.text.primary
-                } text-center break-words leading-snug ${
-                  isDemo ? "text-lg md:text-xl" : "text-2xl md:text-5xl"
-                }`}
+            {answering ? (
+              <AnswerInput
+                key={card?.id}
+                mode={mode}
+                choices={choices}
+                activeTheme={activeTheme}
+                isDemo={isDemo}
+                onSubmit={(value) => {
+                  setResponse(value);
+                  handleReveal();
+                }}
               >
-                {card?.front}
-              </p>
-              {mode !== "flip" && !showAnswer && (
-                <AnswerInput
-                  key={card?.id}
-                  mode={mode}
-                  choices={choices}
-                  activeTheme={activeTheme}
-                  onSubmit={(value) => {
-                    setResponse(value);
-                    handleReveal();
-                  }}
-                />
-              )}
-            </div>
+                {question}
+              </AnswerInput>
+            ) : (
+              <>
+                {/* Main Content Area */}
+                <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-3 w-full px-2 pt-4 overflow-y-auto">
+                  {question}
+                </div>
 
-            {/* Controls */}
-            <div className="shrink-0 flex items-center justify-center h-12 md:h-14 pt-2">
-              {!showAnswer && displayState === "animation" && (
-                <button
-                  onClick={handleReveal}
-                  className={`rounded-full font-semibold ${activeTheme.button.primary} ${activeTheme.text.activeButton} transition-all duration-300 shadow-md active:scale-95 px-5 py-2.5 text-xs md:px-6 md:py-3 md:text-base`}
-                >
-                  {t("study.showAnswer")}
-                </button>
-              )}
+                {/* Controls */}
+                <div className="shrink-0 flex items-center justify-center h-12 md:h-14 pt-2">
+                  {!showAnswer && displayState === "animation" && (
+                    <button
+                      onClick={handleReveal}
+                      className={`rounded-full font-semibold ${activeTheme.button.primary} ${activeTheme.text.activeButton} transition-all duration-300 shadow-md active:scale-95 px-5 py-2.5 text-xs md:px-6 md:py-3 md:text-base`}
+                    >
+                      {t("study.showAnswer")}
+                    </button>
+                  )}
 
-              {!showAnswer && displayState === "quiz" && mode === "flip" && (
-                <RevealButton
-                  onReveal={handleReveal}
-                  activeTheme={activeTheme}
-                  variant={variant}
-                />
-              )}
-            </div>
+                  {!showAnswer && displayState === "quiz" && (
+                    <RevealButton
+                      onReveal={handleReveal}
+                      activeTheme={activeTheme}
+                      variant={variant}
+                    />
+                  )}
+                </div>
+              </>
+            )}
           </div>
 
           {/* ─── BACK ─── */}

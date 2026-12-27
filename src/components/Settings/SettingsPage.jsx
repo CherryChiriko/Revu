@@ -10,6 +10,7 @@ import { StudyFlowSection } from "./components/StudyFlowSection";
 import { DisplaySection } from "./components/DisplaySection";
 import { AccountSection } from "./components/AccountSection";
 import { SubscriptionSection } from "./components/SubscriptionSection";
+import LegalLinks from "../General/ui/LegalLinks";
 import { isDemoModeEnabled } from "../../utils/demoMode";
 
 import { SubscriptionExpiryView } from "./views/SubscriptionExpiryView";
@@ -30,12 +31,12 @@ export function SettingsPage({
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
   const isDemo = isDemoModeEnabled();
   const navigate = useNavigate();
-  const { openBillingPortal } = useUpgradeToPro();
+  const { openBillingPortal, isWebSubOnAndroid } = useUpgradeToPro();
   const expiry = useSelector(selectExpiryStatus);
 
   const handleManageBilling = () => {
-    if (expiry.state === "expired") {
-      navigate("/settings?plan=pro"); // opens the plans list, so prices are shown first
+    if (expiry.state === "expired" || isWebSubOnAndroid) {
+      navigate("/settings?plan=pro"); // opens the plans list: prices, or where to manage it
     } else {
       openBillingPortal();
     }
@@ -103,6 +104,7 @@ export function SettingsPage({
           isMobile={isMobile}
         />
       </div>
+      <LegalLinks activeTheme={activeTheme} />
     </>
   );
 }

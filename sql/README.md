@@ -42,3 +42,7 @@ Keep `supabase_sql.sql` as the canonical migration/source-of-truth file.
 `repair_daily_totals.sql` is a one-time repair for daily totals that were counted more than once. Read its preview before applying it.
 
 `privacy_migration.sql` makes emails, private decks and study data readable only by their owner, and adds `delete_account`. Run it after the migrations above, then deploy the functions `username-login` and `delete-account`. Re-running `supabase_sql.sql` or `streak_patch.sql` only makes account deletion slower; re-running `marketplace_migration.sql` replaces its public-read rules, so run this file again afterwards.
+
+`withdrawal_migration.sql` records web purchases so buyers can withdraw within 14 days. Run it before deploying `stripe-webhook` and `withdraw-purchase`: the webhook fails without the table.
+
+`lifetime_limit_migration.sql` stops selling Lifetime after 300 sales, web and Google Play together. Run it before deploying `create-checkout-session`, `stripe-webhook` and `revenuecat-webhook`. The query at the end of the file shows how many are sold.

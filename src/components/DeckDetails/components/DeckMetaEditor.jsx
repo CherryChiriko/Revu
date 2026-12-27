@@ -7,6 +7,7 @@ import { updateDeckLocally } from "../../../slices/deckSlice";
 import { useSelector } from "react-redux";
 import { selectIsProUser } from "../../../slices/userSlice";
 import { getDeckCover } from "../../../utils/deckCover";
+import LegalLinks from "../../General/ui/LegalLinks";
 import { useTranslation } from "react-i18next";
 
 const C_LANGUAGES = ["Chinese", "Japanese"];
@@ -283,6 +284,12 @@ export default function DeckMetaEditor({
         />
         {isImported ? t("deckMeta.cantPublish") : t("deckMeta.publish")}
       </label>
+      {editPublic && !isImported && (
+        <div className="space-y-1">
+          <p className={`text-xs ${activeTheme.text.secondary}`}>{t("deckMeta.publishTerms")}</p>
+          <LegalLinks activeTheme={activeTheme} />
+        </div>
+      )}
 
       {saveError && <p className="text-xs text-red-400">{saveError}</p>}
 

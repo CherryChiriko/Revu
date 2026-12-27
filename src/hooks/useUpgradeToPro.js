@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import { Browser } from "@capacitor/browser";
 import { supabase } from "../utils/supabaseClient";
 import { PLAN_IDS } from "../data/plans";
+import { isLifetimeSoldOut } from "./useLifetimeSoldOut";
+import { selectUserProfile } from "../slices/userSlice";
 import {
   isNativeBilling,
   purchaseNative,
@@ -14,6 +17,10 @@ const PURCHASABLE = PLAN_IDS.filter((id) => id !== "free");
 
 export function useUpgradeToPro() {
   const [status, setStatus] = useState("idle"); // idle | redirecting | error
+  // A subscription can only be changed where it was bought, whatever device this is
+  const paidOnWeb = Boolean(useSelector(selectUserProfile)?.stripe_subscription_id);
+  // The Android app may not link to web payments, so there it only says where to go
+  const isWebSubOnAndroid = paidOnWeb && isNativeBilling();
 
   const getValidToken = async () => {
     const {
@@ -43,6 +50,10 @@ export function useUpgradeToPro() {
           data: { user },
         } = await supabase.auth.getUser();
         if (!user) throw new Error("You must be logged in to upgrade.");
+        // Google Play has no stock limit, so check here (on the web the server does)
+        if (planId === "lifetime" && (await isLifetimeSoldOut())) {
+          throw new Error("Lifetime is sold out.");
+        }
         const result = await purchaseNative(user.id, planId, billingCycle);
         if (result === "cancelled") return setStatus("idle");
         // The webhook updates the profile; reload so the new plan is picked up.
@@ -83,8 +94,8 @@ export function useUpgradeToPro() {
   };
 
   const openBillingPortal = async () => {
-    // Android: subscriptions are managed in the Play Store.
-    if (isNativeBilling()) {
+    if (isWebSubOnAndroid) return;
+    if (!paidOnWeb) {
       await Browser.open({ url: PLAY_SUBSCRIPTIONS_URL });
       return;
     }
@@ -133,6 +144,7 @@ export function useUpgradeToPro() {
     openBillingPortal,
     restorePurchases,
     status,
+    isWebSubOnAndroid,
     isNativeBilling: isNativeBilling(),
   };
 }

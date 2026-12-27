@@ -13,6 +13,7 @@ import {
   isDemoSession,
   setDemoModeEnabled,
 } from "../utils/demoMode";
+import { APP_URL } from "../utils/links";
 import { useTranslation } from "react-i18next";
 
 /**
@@ -385,7 +386,8 @@ export default function useAuth() {
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(
           email,
           {
-            redirectTo: `${window.location.origin}/reset-password`,
+            // Inside the Android app the origin is localhost, which an email link can't open
+            redirectTo: `${Capacitor.isNativePlatform() ? APP_URL : window.location.origin}/reset-password`,
           },
         );
         if (resetError) throw resetError;

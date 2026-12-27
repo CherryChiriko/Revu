@@ -3,8 +3,10 @@ import { useSelector } from "react-redux";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { ANNUAL_SAVINGS, plans, PLAN_CURRENCY } from "../../data/plans";
+import LegalLinks from "../General/ui/LegalLinks";
 import { ModalTemplate } from "../General/ui/ModalTemplate";
 import { useUpgradeToPro } from "../../hooks/useUpgradeToPro";
+import { useLifetimeSoldOut } from "../../hooks/useLifetimeSoldOut";
 import { selectSubscription, selectUserProfile } from "../../slices/userSlice";
 import { getNativePrices } from "../../utils/nativeBilling";
 import { useTranslation } from "react-i18next";
@@ -27,10 +29,15 @@ export default function PlansModal({
     restorePurchases,
     status,
     isNativeBilling,
+    isWebSubOnAndroid,
   } = useUpgradeToPro();
 
   // Control visibility via passed prop (default to false if omitted)
   const isOpen = isOpenOverride ?? false;
+  const isSoldOut = useLifetimeSoldOut(isOpen);
+  const listedPlans = plans.filter(
+    ({ id }) => id !== "lifetime" || !isSoldOut || currentPlanId === "lifetime",
+  );
 
   // Android: Play prices by "plan:cycle"; {} while loading or if the store can't be reached.
   const userId = useSelector(selectUserProfile)?.id;
@@ -102,8 +109,12 @@ export default function PlansModal({
         </div>
 
         {/* Plan Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {plans.map((plan) => {
+        <div
+          className={`grid grid-cols-1 gap-4 ${
+            listedPlans.length < 3 ? "lg:grid-cols-2" : "lg:grid-cols-3"
+          }`}
+        >
+          {listedPlans.map((plan) => {
             const isCurrent = currentPlanId === plan.id;
             const isFree = plan.id === "free";
             const storePrice =
@@ -211,6 +222,7 @@ export default function PlansModal({
                     status === "redirecting" ||
                     isCurrent ||
                     isPriceMissing ||
+                    isWebSubOnAndroid ||
                     currentPlanId === "lifetime"
                   }
                   className={`w-full rounded-lg px-4 py-2.5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
@@ -232,8 +244,15 @@ export default function PlansModal({
         </div>
 
         <p className={`text-xs ${activeTheme.text.muted}`}>
-          {t(isNativeBilling ? "plans.modal.renewalPlay" : "plans.modal.renewal")}
+          {t(
+            isWebSubOnAndroid
+              ? "plans.modal.boughtOnWeb"
+              : isNativeBilling
+              ? "plans.modal.renewalPlay"
+              : "plans.modal.renewal",
+          )}
         </p>
+        <LegalLinks activeTheme={activeTheme} />
 
         {isNativeBilling && (
           <button

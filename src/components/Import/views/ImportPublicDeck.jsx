@@ -23,6 +23,7 @@ import { PLAN } from "../../../data/plans";
 import LoadingSpinner from "../../General/ui/LoadingSpinner";
 import CardGridSection from "../../DeckDetails/components/sections/CardGridSection";
 import PlansModal from "../../Paywall/PlansModal";
+import ReportDeckModal from "../components/ReportDeckModal";
 
 const ROWS = 1000; // Supabase returns at most this many rows per request
 
@@ -57,6 +58,7 @@ export default function ImportPublicDeck() {
   const [shown, setShown] = useState(CHUNK_SIZE);
   const [warning, setWarning] = useState(null);
   const [showPlans, setShowPlans] = useState(false);
+  const [report, setReport] = useState("none"); // none | open | sent
   const loadedAs = useRef(null); // StrictMode runs effects twice; load each version only once
 
   const fail = (message) => setView({ step: "error", message });
@@ -193,6 +195,16 @@ export default function ImportPublicDeck() {
               {deck.language && <>{deck.language} · </>}
               {t("import.browse.cardCount", { count: cards.length })}
             </p>
+            {!deck.is_official &&
+              (report === "sent" ? (
+                <p className={`text-sm ${activeTheme.text.secondary}`} role="status">
+                  {t("import.report.sent")}
+                </p>
+              ) : (
+                <button type="button" onClick={() => setReport("open")} className={textButton}>
+                  {t("import.report.title")}
+                </button>
+              ))}
           </div>
         </header>
 
@@ -350,6 +362,18 @@ export default function ImportPublicDeck() {
         isOpenOverride={showPlans}
         onCloseOverride={() => setShowPlans(false)}
       />
+      {report === "open" && (
+        <ReportDeckModal
+          deckId={deckId}
+          publisherId={deck.user_id}
+          userId={session.user.id}
+          activeTheme={activeTheme}
+          onClose={() => setReport("none")}
+          onSent={(hidden) =>
+            hidden ? navigate("/decks/browse", { replace: true }) : setReport("sent")
+          }
+        />
+      )}
     </div>
   );
 }

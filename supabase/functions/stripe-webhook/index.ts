@@ -103,6 +103,18 @@ serve(async (req) => {
         return new Response(JSON.stringify({ received: true, warning: 'no client_reference_id' }), { status: 200 });
       }
 
+      // Remember the purchase, so the buyer can withdraw from it (withdraw-purchase function).
+      const stripeId = (session.mode === 'payment' ? session.payment_intent : session.subscription) as string | null;
+      if (stripeId) { // none when a coupon covered the whole price
+        const { error: purchaseError } = await supabaseAdmin.from('web_purchases').upsert({
+          id: session.id,
+          user_id: userId,
+          stripe_id: stripeId,
+          plan_id: session.mode === 'payment' ? 'lifetime' : 'pro',
+        }, { onConflict: 'id', ignoreDuplicates: true });
+        if (purchaseError) throw new Error(`Saving the purchase failed: ${purchaseError.message}`);
+      }
+
       if (session.mode === 'payment') {
         // Lifetime: one-time payment, never expires
         const { data: profile, error: readError } = await supabaseAdmin
@@ -121,6 +133,13 @@ serve(async (req) => {
           pro_current_period_end: null,
         }).eq('id', userId);
         if (error) throw new Error(`DB update failed: ${error.message}`);
+
+        // Counts towards the sales limit; test payments don't.
+        if (event.livemode) {
+          const { error: saleError } = await supabaseAdmin.from('lifetime_sales')
+            .upsert({ user_id: userId, store: 'web' });
+          if (saleError) throw new Error(`Saving the sale failed: ${saleError.message}`);
+        }
 
         // Stop the Pro subscription, or they would keep paying for it on top of Lifetime.
         if (profile.stripe_subscription_id) {

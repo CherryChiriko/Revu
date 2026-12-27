@@ -35,6 +35,7 @@ export default function BrowseDecksView() {
 
   const [decks, setDecks] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | ready | error
+  const [hidden, setHidden] = useState(null); // publishers this user hid; null = not loaded yet
   const [languages, setLanguages] = useState([]);
   const [language, setLanguage] = useState(""); // "" = all
   const [query, setQuery] = useState("");
@@ -57,6 +58,7 @@ export default function BrowseDecksView() {
       .order("name")
       .order("id") // names repeat across users; keeps pages from overlapping
       .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
+    if (hidden.length) req = req.not("user_id", "in", `(${hidden.join()})`);
     if (language) req = req.eq("language", language);
     if (q) req = req.or(`name.ilike.%${q}%,language.ilike.%${q}%`);
 
@@ -72,9 +74,21 @@ export default function BrowseDecksView() {
   };
 
   useEffect(() => {
+    if (!hidden) return;
     const timer = setTimeout(load, query ? 250 : 0);
     return () => clearTimeout(timer);
-  }, [query, language, page]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [hidden, query, language, page]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Publishers hidden from the report form. If this fails, every deck is shown.
+  useEffect(() => {
+    supabase
+      .from("deck_reports")
+      .select("publisher_id")
+      .eq("hide_publisher", true)
+      .then(({ data }) =>
+        setHidden([...new Set((data ?? []).map((r) => r.publisher_id))]),
+      );
+  }, []);
 
   // All languages, not just those on the current page. If this fails the filter stays hidden.
   useEffect(() => {

@@ -1,4 +1,19 @@
 {
+  "withdraw": {
+    "button": "Renoncer au contrat ici",
+    "title": "Se rétracter de votre achat",
+    "contract": "Revu {{plan}}, acheté le {{date}}",
+    "explain": "Vous pouvez vous rétracter dans les 14 jours suivant l’achat, sans donner de raison. Votre offre prend fin immédiatement et nous remboursons la totalité du prix sur votre moyen de paiement d’origine. Vous gardez vos paquets et votre progression.",
+    "name": "Nom complet",
+    "email": "E-mail pour l’accusé de réception",
+    "confirm": "Confirmer la rétractation",
+    "done": "Votre rétractation est enregistrée et votre remboursement est en cours. Nous avons envoyé un accusé de réception à {{email}}.",
+    "failed": "Nous n’avons pas pu terminer votre rétractation. Réessayez. Si le problème persiste, contactez-nous depuis la page des mentions légales."
+  },
+  "legal": {
+    "terms": "Conditions d’utilisation",
+    "privacy": "Politique de confidentialité"
+  },
   "nav": {
     "dashboard": "Tableau de bord",
     "decks": "Paquets",
@@ -79,6 +94,7 @@
     "plan": {
       "title": "Offre",
       "viewPlans": "Voir les offres",
+      "cancel": "Résilier votre contrat",
       "current": "Offre actuelle",
       "monthlyImports": "Imports mensuels",
       "unlimited": "Illimités",
@@ -278,7 +294,8 @@
       "perMonth": "/ mois",
       "equivalent": "Soit {{price}} par mois",
       "priceUnavailable": "Prix indisponible",
-      "renewal": "Pro est renouvelé automatiquement à ce prix jusqu’à résiliation. Résiliez à tout moment dans les paramètres ; vous gardez Pro jusqu’à la fin de la période payée. L’offre À vie est un paiement unique.",
+      "renewal": "Pro est renouvelé automatiquement à ce prix jusqu’à résiliation. Résiliez à tout moment dans les paramètres ; vous gardez Pro jusqu’à la fin de la période payée. L’offre À vie est un paiement unique. Dans les 14 jours suivant l’achat, vous pouvez vous rétracter dans les paramètres et être intégralement remboursé.",
+      "boughtOnWeb": "Vous vous êtes abonné sur le Web. Pour modifier ou résilier votre offre, utilisez Revu dans un navigateur.",
       "renewalPlay": "Pro est renouvelé automatiquement à ce prix jusqu’à résiliation. Résiliez à tout moment dans Google Play > Abonnements ; vous gardez Pro jusqu’à la fin de la période payée. L’offre À vie est un paiement unique.",
       "redirecting": "Redirection…",
       "restore": "Restaurer les achats",
@@ -436,7 +453,7 @@
     "loginSuccess": "Connexion réussie !",
     "resetSent": "E-mail de réinitialisation envoyé. Consultez votre boîte de réception.",
     "accountDeleted": "Compte supprimé",
-    "minimumAge": "Vous devez avoir au moins 13 ans pour utiliser Revu.",
+    "agreement": "En continuant, vous confirmez avoir au moins 13 ans et acceptez :",
     "reset": {
       "verifying": "Vérification de votre lien de réinitialisation…",
       "invalid": "Lien de réinitialisation invalide ou expiré.",
@@ -824,6 +841,7 @@
     "demo": "Le mode démo n'enregistre pas les nouvelles cartes."
   },
   "deckMeta": {
+    "publishTerms": "Tout le monde pourra voir et copier ce paquet. Ne publiez que des contenus que vous avez le droit de partager, dans le respect des conditions d’utilisation.",
     "name": "Nom du paquet",
     "namePlaceholder": "Nom du paquet…",
     "language": "Langue",
@@ -1054,6 +1072,15 @@
       "add": "Ajouter à mes paquets",
       "addMore": "Ajouter des cartes",
       "open": "Ouvrir"
+    },
+    "report": {
+      "title": "Signaler ce paquet",
+      "reason": "Quel est le problème ?",
+      "placeholder": "Par exemple : contenu offensant, ou copie du travail d’autrui",
+      "hide": "Masquer aussi tous les paquets de cette personne",
+      "send": "Envoyer le signalement",
+      "sent": "Merci. Nous allons examiner ce paquet.",
+      "failed": "Impossible d’envoyer le signalement. Réessayez."
     },
     "publicDeck": {
       "addDeck": "Ajouter ce paquet à la bibliothèque",

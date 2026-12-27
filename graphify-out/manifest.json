@@ -480,13 +480,13 @@
     "semantic_hash": ""
   },
   "src/components/Study/components/Card/FlipCard.jsx": {
-    "mtime": 1798281838.7387643,
-    "ast_hash": "8c8a7bb648f88c50aa7c9c9b1d248aa6",
+    "mtime": 1798282516.7731996,
+    "ast_hash": "052389e90c46ea63566fd763e5ba551b",
     "semantic_hash": ""
   },
   "src/components/Study/components/Card/HanziCanvas.jsx": {
-    "mtime": 1797830809.6433806,
-    "ast_hash": "045081ee129089fda5159940fee0e0c1",
+    "mtime": 1798282516.7761998,
+    "ast_hash": "ab5b023c9e1d3cefc87f741e9707b023",
     "semantic_hash": ""
   },
   "src/components/Study/components/Controls/ContinueButton.jsx": {
@@ -1170,8 +1170,8 @@
     "semantic_hash": ""
   },
   "src/components/Study/components/Card/AnswerInput.jsx": {
-    "mtime": 1797487114.812763,
-    "ast_hash": "8ca59245fcec8cfcede1f3ac2a97dd89",
+    "mtime": 1798282516.7721992,
+    "ast_hash": "d189c848825e09d42013263203b51157",
     "semantic_hash": ""
   },
   "src/utils/answerCheck.js": {

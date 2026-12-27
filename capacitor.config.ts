@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 import dotenv from "dotenv";
 
-dotenv.config({ path: ".env.local" });
+dotenv.config({ path: [".env.local", ".env"] });
 
 const config: CapacitorConfig = {
   appId: "com.chiriko747.revu",

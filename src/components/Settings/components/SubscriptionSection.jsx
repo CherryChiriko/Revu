@@ -13,7 +13,10 @@ import {
   normalizeSubscription,
 } from "../../../utils/plans";
 import { SettingCard } from "../../General/ui/SettingCard";
+import WithdrawSection from "./WithdrawSection";
 import PlansModal from "../../Paywall/PlansModal";
+import { useUpgradeToPro } from "../../../hooks/useUpgradeToPro";
+import { PLAN } from "../../../data/plans";
 import { useTranslation } from "react-i18next";
 import { expiryCopy } from "../../../utils/plans";
 
@@ -30,6 +33,7 @@ export function SubscriptionSection({ profile, activeTheme, isMobile }) {
   const subscription = normalizeSubscription(profile);
   const remainingImports = getRemainingImports(profile);
   const billing = expiryCopy(useSelector(selectExpiryStatus), t);
+  const { openBillingPortal, isWebSubOnAndroid, status } = useUpgradeToPro();
   const isWarning = ["expired", "past_due", "canceling"].includes(billing.state);
 
   const dispatch = useDispatch();
@@ -89,7 +93,30 @@ export function SubscriptionSection({ profile, activeTheme, isMobile }) {
                 {billing.detail}
               </p>
             )}
+            {subscription.planId === PLAN.PRO &&
+              billing.state !== "canceling" &&
+              (isWebSubOnAndroid ? (
+                <p className={`mt-1 text-xs ${activeTheme.text.secondary}`}>
+                  {t("plans.modal.boughtOnWeb")}
+                </p>
+              ) : (
+                <button
+                  type="button"
+                  onClick={openBillingPortal}
+                  disabled={status === "redirecting"}
+                  className={`mt-2 text-sm font-semibold underline ${activeTheme.text.secondary}`}
+                >
+                  {t("settings.plan.cancel")}
+                </button>
+              ))}
+            {status === "error" && (
+              <p role="alert" className={`mt-1 text-xs ${activeTheme.text.danger}`}>
+                {t("plans.modal.checkoutError")}
+              </p>
+            )}
           </div>
+
+          <WithdrawSection profile={profile} activeTheme={activeTheme} />
 
           <div
             className={`rounded-lg border ${activeTheme.border.card} ${activeTheme.background.canvas} p-3`}

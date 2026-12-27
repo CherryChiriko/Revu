@@ -4,6 +4,7 @@ import { useLogin } from "../hooks/useLogin";
 import { inputCls } from "../../General/ui/FormField";
 import LoadingSpinner from "../../General/ui/LoadingSpinner";
 import { useTranslation } from "react-i18next";
+import LegalLinks from "../../General/ui/LegalLinks";
 import LanguageSwitcher from "../../General/ui/LanguageSwitcher";
 
 const LoginPage = ({ activeTheme }) => {
@@ -294,9 +295,12 @@ const LoginPage = ({ activeTheme }) => {
             )}
 
             {!isResetting && (
-              <p className={`text-xs ${activeTheme.text.secondary}`}>
-                {t("auth.minimumAge")}
-              </p>
+              <>
+                <p className={`text-xs ${activeTheme.text.secondary}`}>
+                  {t("auth.agreement")}
+                </p>
+                <LegalLinks activeTheme={activeTheme} />
+              </>
             )}
           </div>
         </div>
