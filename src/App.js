@@ -147,6 +147,14 @@ function App() {
   }, [profile, i18n]);
 
   const { session, loading: authLoading } = useAuthContext();
+
+  // Signed out: don't keep the language of the last account that used this device.
+  useEffect(() => {
+    if (authLoading || session) return;
+    if (systemLanguage() !== i18n.resolvedLanguage)
+      i18n.changeLanguage(systemLanguage());
+  }, [session, authLoading, i18n]);
+
   const demoMode = isDemoSession(session);
 
   const status = useSelector(selectDeckStatus);

@@ -16,6 +16,7 @@ export function useLogin() {
     authLoading,
     error,
     successMessage,
+    clearMessages,
     login,
     signup,
     resetPassword,
@@ -24,6 +25,7 @@ export function useLogin() {
   } = useAuthContext();
 
   const clearInputs = () => {
+    clearMessages();
     setUsername("");
     setEmail("");
     setPassword("");

@@ -205,6 +205,11 @@ export default function useAuth() {
     };
   }, [dispatch]);
 
+  const clearMessages = useCallback(() => {
+    setError(null);
+    setSuccessMessage(null);
+  }, []);
+
   const signup = useCallback(
     async (username, email, password) => {
       setAuthLoading(true);
@@ -242,8 +247,6 @@ export default function useAuth() {
           },
         ]);
         if (profileError) throw profileError;
-
-        setSuccessMessage(t("auth.accountCreated"));
 
         const { data: loginData, error: loginError } =
           await supabase.auth.signInWithPassword({ email, password });
@@ -299,7 +302,6 @@ export default function useAuth() {
         if (signInError) throw signInError;
         if (!authData.session) throw new Error(t("auth.errors.loginCheck"));
 
-        setSuccessMessage(t("auth.loginSuccess"));
         return true;
       } catch (err) {
         setError(err.message || t("auth.errors.loginFailed"));
@@ -409,6 +411,7 @@ export default function useAuth() {
 
   const logout = useCallback(async () => {
     const wasDemo = isDemoSession(session);
+    clearMessages();
     setSession(null);
     currentUserIdRef.current = null;
     setLoading(false);
@@ -421,7 +424,7 @@ export default function useAuth() {
     }
     await supabase.auth.signOut();
     // onAuthStateChange SIGNED_OUT handler clears localStorage + Redux
-  }, [dispatch, session]);
+  }, [dispatch, session, clearMessages]);
 
   const deleteAccount = useCallback(async () => {
     setAuthLoading(true);
@@ -450,6 +453,7 @@ export default function useAuth() {
     authLoading,
     error,
     successMessage,
+    clearMessages,
     login,
     signup,
     logout,

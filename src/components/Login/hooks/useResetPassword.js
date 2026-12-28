@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../../../utils/supabaseClient";
+import { endRecovery } from "../../../utils/recoveryLink";
 import { useTranslation } from "react-i18next";
 
 export function useResetPassword() {
@@ -26,6 +27,7 @@ export function useResetPassword() {
         setChecking(false);
         window.history.replaceState(null, "", window.location.pathname);
       } else {
+        endRecovery(); // expired link
         setChecking(false);
       }
     };
@@ -69,12 +71,19 @@ export function useResetPassword() {
         password,
       });
       if (updateError) throw updateError;
+      endRecovery();
       setCompleted(true);
     } catch (err) {
       setError(err.message || t("auth.errors.resetPasswordFailed"));
     } finally {
       setLoading(false);
     }
+  };
+
+  // The link logged the user in: leaving without a new password logs them out again.
+  const cancel = async () => {
+    endRecovery();
+    await supabase.auth.signOut({ scope: "local" });
   };
 
   return {
@@ -88,5 +97,6 @@ export function useResetPassword() {
     confirm,
     setConfirm,
     handleReset,
+    cancel,
   };
 }

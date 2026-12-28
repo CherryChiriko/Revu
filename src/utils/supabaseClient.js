@@ -1,4 +1,7 @@
 import { createClient, processLock } from "@supabase/supabase-js";
+import { openRecoveryLink } from "./recoveryLink";
+
+openRecoveryLink();
 
 export const supabase = createClient(
   process.env.REACT_APP_SUPABASE_URL,

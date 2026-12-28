@@ -14,6 +14,7 @@ import { supabase } from "../../../utils/supabaseClient";
 import { updateSettings } from "../../../slices/settingsSlice";
 import { updateLocalProfile } from "../../../slices/userSlice";
 import { persistAvatarState } from "../hooks/useSettings";
+import { AvatarDisplay } from "../../General/ui/AvatarDisplay";
 import { ModalTemplate } from "../../General/ui/ModalTemplate";
 import {
   allowedAvatar,
@@ -257,28 +258,11 @@ export function AvatarPick({
           className={`flex items-center justify-center py-4 rounded-xl ${activeTheme.background.canvas}`}
         >
           <div className="relative">
-            <div
-              className="size-20 rounded-2xl overflow-hidden flex items-center justify-center text-3xl font-black text-white shadow-lg transition-all duration-200"
-              style={{
-                backgroundColor: isPhotoMode ? "transparent" : activeColor,
-              }}
-            >
-              {isPhotoMode ? (
-                <img
-                  src={activeUrl}
-                  alt="avatar"
-                  className="w-full h-full object-cover"
-                />
-              ) : isPresetMode ? (
-                <img
-                  src={activeIcon}
-                  alt="avatar"
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                activeIcon || initial
-              )}
-            </div>
+            <AvatarDisplay
+              settings={settings}
+              username={profile?.username}
+              className="size-20 rounded-2xl text-3xl shadow-lg transition-all duration-200"
+            />
             {/* Trash button — only shown when a photo is active */}
             {isPhotoMode && (
               <button

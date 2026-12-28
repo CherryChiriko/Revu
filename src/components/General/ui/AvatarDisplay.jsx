@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { selectIsProUser, selectUserProfile } from "../../../slices/userSlice";
@@ -11,6 +11,7 @@ import { allowedAvatar } from "../../../utils/avatar";
  * 1. avatarUrl set → uploaded photo (no background color)
  * 2. avatarIcon starts with "/avatars/" → preset PNG on profileColor background
  * 3. Otherwise → letter/emoji on profileColor background
+ * An image that fails to load is replaced by the initial.
  *
  * Pro avatars fall back to the initial once Pro ends (see allowedAvatar).
  *
@@ -26,36 +27,30 @@ export function AvatarDisplay({
   const isPro = useSelector(selectIsProUser);
   const profileLoaded = !!useSelector(selectUserProfile);
   // The plan is unknown until the profile loads
-  const { url: avatarUrl, icon: avatarIcon } = allowedAvatar(
-    settings,
-    isPro || !profileLoaded,
-  );
+  const { url, icon } = allowedAvatar(settings, isPro || !profileLoaded);
+  const isPresetIcon = icon.startsWith("/avatars/");
+  const src = url || (isPresetIcon ? icon : null);
+  const [failedSrc, setFailedSrc] = useState(null);
+  const showImage = !!src && src !== failedSrc;
   const color = settings.profileColor ?? "#6366f1";
   const fallback = (username?.[0] ?? "?").toUpperCase();
 
-  const isPhoto = !!avatarUrl;
-  const isPreset = !isPhoto && avatarIcon.startsWith("/avatars/");
-  const bgColor = isPhoto ? "transparent" : color;
+  const bgColor = showImage && url ? "transparent" : color;
 
   return (
     <div
       className={`flex items-center justify-center overflow-hidden font-black text-white ${className}`}
       style={{ backgroundColor: bgColor, ...style }}
     >
-      {isPhoto ? (
+      {showImage ? (
         <img
-          src={avatarUrl}
+          src={src}
           alt={t("common.avatarOf", { name: username ?? "" })}
-          className="w-full h-full object-cover"
-        />
-      ) : isPreset ? (
-        <img
-          src={avatarIcon}
-          alt={t("common.avatar")}
+          onError={() => setFailedSrc(src)}
           className="w-full h-full object-cover"
         />
       ) : (
-        <span>{avatarIcon || fallback}</span>
+        <span>{(!isPresetIcon && icon) || fallback}</span>
       )}
     </div>
   );

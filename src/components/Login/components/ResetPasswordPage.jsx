@@ -20,6 +20,7 @@ export default function ResetPasswordPage({ activeTheme }) {
     confirm,
     setConfirm,
     handleReset,
+    cancel,
   } = useResetPassword();
 
   return (
@@ -105,6 +106,17 @@ export default function ResetPasswordPage({ activeTheme }) {
               className={`w-full py-3 md:py-2.5 rounded-xl font-bold text-sm shadow transition-all active:scale-[0.98] ${activeTheme.button.accent2} disabled:opacity-50`}
             >
               {loading ? t("auth.reset.updating") : t("auth.reset.submit")}
+            </button>
+            <button
+              type="button"
+              disabled={loading}
+              onClick={async () => {
+                await cancel();
+                navigate("/");
+              }}
+              className={`${activeTheme.text.accent1} underline text-sm block mx-auto`}
+            >
+              {t("auth.backToLogin")}
             </button>
           </form>
         )}

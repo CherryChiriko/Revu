@@ -1,16 +1,16 @@
-# Graph Report - revu-app  (2026-12-28)
+# Graph Report - revu-app  (2026-12-29)
 
 ## Corpus Check
-- 276 files · ~200,798 words
+- 279 files · ~201,200 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 884 nodes · 2297 edges · 47 communities (41 shown, 6 thin omitted)
+- 891 nodes · 2314 edges · 46 communities (40 shown, 6 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 99 edges (avg confidence: 0.76)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `36057b30`
+- Built from commit: `4dba6de7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -47,7 +47,6 @@
 - index.js
 - useImportLogic.js
 - ActivityPage.jsx
-- demoMode.js
 - deckSlice.js
 - index.ts
 - CardGridSection.jsx
@@ -81,51 +80,51 @@
 ## Import Cycles
 - None detected.
 
-## Communities (47 total, 6 thin omitted)
+## Communities (46 total, 6 thin omitted)
 
 ### Community 0 - "activitySlice.js"
 Cohesion: 0.33
 Nodes (5): admin, CORS, json(), synthesize(), VOICES
 
 ### Community 1 - "settingsSlice.js"
-Cohesion: 0.07
-Nodes (38): RATING_VALUE, REVIEW_PHASE, selectFilteredCardsForDeck, selectWeakCards(), shuffleArray(), useStudySession(), selectHasPracticedCharacterToday, selectTodayActivity (+30 more)
+Cohesion: 0.18
+Nodes (17): RATING_VALUE, REVIEW_PHASE, selectFilteredCardsForDeck, shuffleArray(), useStudySession(), selectTodayActivity, fetchCards, selectCardsStatus() (+9 more)
 
 ### Community 2 - "selectActiveTheme"
-Cohesion: 0.11
-Nodes (20): LockedInsights(), SettingCard(), AvatarPick(), PALETTE, AvatarSection(), DisplaySection(), StudyFlowSection(), StudyLimitsSection() (+12 more)
+Cohesion: 0.06
+Nodes (39): resetAllUserState(), DisplaySection(), StudyFlowSection(), StudyLimitsSection(), ThemeSection(), persistUserTheme(), useSettingSave(), useSettingsDraft() (+31 more)
 
 ### Community 3 - "dependencies"
 Cohesion: 0.05
 Nodes (39): dependencies, bootstrap, @capacitor/android, @capacitor/browser, @capacitor/core, @codetrix-studio/capacitor-google-auth, date-fns, @fortawesome/fontawesome-svg-core (+31 more)
 
 ### Community 4 - "constants.js"
-Cohesion: 0.05
-Nodes (49): xlsx, CardEdit(), AddCardMenu(), INITIAL_FIELDS, useAddCard(), FormField(), inputCls(), selectCls() (+41 more)
+Cohesion: 0.06
+Nodes (43): CardEdit(), AddCardMenu(), INITIAL_FIELDS, useAddCard(), FormField(), inputCls(), selectCls(), ModalTemplate() (+35 more)
 
 ### Community 5 - "FlipCard.jsx"
-Cohesion: 0.07
-Nodes (40): NotFound404(), CardInfo(), getCardStrengthLabel(), AnswerInput(), bodyCls(), FreehandPad(), CardRenderer(), CharacterCard() (+32 more)
+Cohesion: 0.05
+Nodes (47): NotFound404(), CardInfo(), getCardStrengthLabel(), CardGridSection(), DeckStatsSection(), STATUS_FILTERS, STATUS_TILE, AddCardTile() (+39 more)
 
 ### Community 6 - "SettingsPage.jsx"
 Cohesion: 0.15
-Nodes (12): resetAllUserState(), store, AuthContext, AuthProvider(), clearUserLocalStorage(), deriveBaseUsername(), ensureProfileExists(), mockDispatch (+4 more)
+Nodes (17): selectWeakCards(), getMasteryProgress(), getMasteryStage(), getMasterySummary(), MASTERY_STAGES, MASTERY_THRESHOLDS, STAGE_DESCRIPTIONS, STAGE_LABELS (+9 more)
 
 ### Community 7 - "settingsSlice.js"
 Cohesion: 0.10
-Nodes (22): @capacitor/app, ANSWER_MODE_BUTTONS, SpotlightTourModal(), TourModal(), DashboardTutorial(), DeckDetailsTutorial(), DeckPageTutorial(), StudyTutorial() (+14 more)
+Nodes (21): @capacitor/app, SpotlightTourModal(), TourModal(), DashboardTutorial(), DeckDetailsTutorial(), DeckPageTutorial(), StudyTutorial(), Tutorial() (+13 more)
 
 ### Community 8 - "userSlice.js"
-Cohesion: 0.13
-Nodes (13): activitySlice, initialState, selectActiveDaysCount, selectActivityLoadError, selectCharacterSessionsToday, selectIsActivityLoading, selectSortedActivityDays, selectTodaySessionsCompleted (+5 more)
+Cohesion: 0.15
+Nodes (10): activitySlice, dateKey(), initialState, selectActivityByDate(), selectActivityDays(), selectActivityLoadError, selectCharacterSessionsToday, selectHeatmapData (+2 more)
 
 ### Community 9 - "CompactVariant.jsx"
-Cohesion: 0.11
-Nodes (21): DeckMenu(), QuickCreateMenu(), DeckActions(), useAnswerMode(), DeckBadges(), ProgressBar(), CompactVariant(), FullVariant() (+13 more)
+Cohesion: 0.08
+Nodes (36): C_LANGUAGES, DeckMetaEditor(), firstGrapheme(), DeckHeaderSection(), DeckDelete(), DeckMenu(), QuickCreateMenu(), ANSWER_MODE_BUTTONS (+28 more)
 
 ### Community 10 - "ImportView.jsx"
-Cohesion: 0.08
-Nodes (23): XPBar(), Bar(), CharacterCanvas(), CharacterDemo(), FinalStep(), Step0(), Step1(), Step2() (+15 more)
+Cohesion: 0.07
+Nodes (27): xlsx, XPBar(), Bar(), CharacterCanvas(), CharacterDemo(), useImportLogic(), FinalStep(), Step0() (+19 more)
 
 ### Community 11 - "index.js"
 Cohesion: 0.08
@@ -156,16 +155,16 @@ Cohesion: 0.40
 Nodes (5): scripts, build, eject, start, test
 
 ### Community 19 - "activitySlice.js"
-Cohesion: 0.22
-Nodes (8): defaultSettings, initialState, loadPersistedSettings(), persistedSettingKeys, persistedSettings, settingsPersistKeys, settingsSlice, isDemoModeEnabled()
+Cohesion: 0.23
+Nodes (7): AvatarDisplay(), AvatarPick(), PALETTE, AvatarSection(), persistAvatarState(), allowedAvatar(), PRESET_AVATARS
 
 ### Community 30 - "README.md"
-Cohesion: 0.08
-Nodes (26): ColumnChart(), LearningInsights(), RateRow(), RATINGS, ActivityPage(), deck(), now, LanguageSwitcher() (+18 more)
+Cohesion: 0.06
+Nodes (36): ColumnChart(), LearningInsights(), RateRow(), RATINGS, LockedInsights(), ActivityPage(), deck(), now (+28 more)
 
 ### Community 32 - "activitySlice.js"
-Cohesion: 0.07
-Nodes (54): react, App(), themes, useActivityAnalytics(), t(), Dashboard(), DeckCard(), useListController() (+46 more)
+Cohesion: 0.05
+Nodes (69): react, App(), store, themes, useActivityAnalytics(), t(), Dashboard(), StatCard() (+61 more)
 
 ### Community 33 - "devDependencies"
 Cohesion: 0.40
@@ -180,20 +179,16 @@ Cohesion: 0.50
 Nodes (3): corsHeaders, stripe, supabaseAdmin
 
 ### Community 39 - "useImportLogic.js"
-Cohesion: 0.39
-Nodes (7): generateCalendarGrid(), Heatmap(), selectActivityByDate(), selectActivityDays(), selectHeatmapData, selectDailyGoal(), selectHeatmapMetric()
+Cohesion: 0.42
+Nodes (5): ResetPasswordPage(), useResetPassword(), endRecovery(), openRecoveryLink(), load()
 
 ### Community 40 - "ActivityPage.jsx"
-Cohesion: 0.23
-Nodes (7): CardGridSection(), DeckStatsSection(), STATUS_FILTERS, STATUS_TILE, AddCardTile(), CardTile(), EmptyTile()
-
-### Community 41 - "demoMode.js"
-Cohesion: 0.22
-Nodes (7): baseProgress, demoActivityRows, demoDecks, demoProfile, demoSession, demoStreakRows, now
+Cohesion: 0.31
+Nodes (6): cardSlice, fetchMoreCards, loadCardsForDeck(), loadLinkedCards(), getCardStatus(), demoCards
 
 ### Community 42 - "deckSlice.js"
-Cohesion: 0.07
-Nodes (42): useCardDetails(), CardDetails(), C_LANGUAGES, DeckMetaEditor(), firstGrapheme(), DeckHeaderSection(), SharedDeckNotice(), useBulkCardActions() (+34 more)
+Cohesion: 0.24
+Nodes (14): useCardDetails(), CardDetails(), SharedDeckNotice(), useBulkCardActions(), useDeckDetails(), DeckDetails(), fetchDailyActivity, fetchCardsPage (+6 more)
 
 ### Community 43 - "index.ts"
 Cohesion: 0.33
@@ -201,15 +196,15 @@ Nodes (3): admin, CORS, stripe
 
 ### Community 44 - "CardGridSection.jsx"
 Cohesion: 0.18
-Nodes (9): StatCard(), StatsLoader(), fetchDailyStreakStats, selectDeckStatsCache(), selectGlobalStreakState, selectIsStreakLoading, selectStreakError, selectStreakStatus (+1 more)
+Nodes (9): StatsLoader(), fetchDailyStreakStats, selectDeckStatsCache(), selectGlobalMaxStreak, selectIsStreakLoading, selectStreakError, selectStreakStatus, streakSlice (+1 more)
 
 ### Community 45 - "index.ts"
 Cohesion: 0.40
 Nodes (3): admin, CORS, options
 
 ### Community 46 - "store.js"
-Cohesion: 0.24
-Nodes (10): checkMidnightReset(), previousPersistedSettings, IMPORTANT: useAuth clears localStorage BEFORE dispatching this, so that, formatDuration(), dateKey(), getPersistableSettings(), addDaysToDateKey(), getLocalDateKey() (+2 more)
+Cohesion: 0.31
+Nodes (8): checkMidnightReset(), previousPersistedSettings, IMPORTANT: useAuth clears localStorage BEFORE dispatching this, so that, getPersistableSettings(), addDaysToDateKey(), getLocalDateKey(), getTodayISO(), getRecentDays()
 
 ## Knowledge Gaps
 - **190 isolated node(s):** `config`, `name`, `version`, `private`, `@capacitor/android` (+185 more)
@@ -219,11 +214,11 @@ Nodes (10): checkMidnightReset(), previousPersistedSettings, IMPORTANT: useAuth 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `dependencies` connect `dependencies` to `xp.js`, `activitySlice.js`, `constants.js`, `settingsSlice.js`?**
-  _High betweenness centrality (0.109) - this node is a cross-community bridge._
-- **Why does `supabase` connect `deckSlice.js` to `activitySlice.js`, `settingsSlice.js`, `selectActiveTheme`, `constants.js`, `FlipCard.jsx`, `SettingsPage.jsx`, `userSlice.js`, `CompactVariant.jsx`, `index.js`, `CardGridSection.jsx`, `README.md`?**
+- **Why does `dependencies` connect `dependencies` to `xp.js`, `activitySlice.js`, `ImportView.jsx`, `settingsSlice.js`?**
+  _High betweenness centrality (0.108) - this node is a cross-community bridge._
+- **Why does `supabase` connect `selectActiveTheme` to `activitySlice.js`, `settingsSlice.js`, `constants.js`, `FlipCard.jsx`, `useImportLogic.js`, `userSlice.js`, `CompactVariant.jsx`, `deckSlice.js`, `ImportView.jsx`, `index.js`, `CardGridSection.jsx`, `ActivityPage.jsx`, `activitySlice.js`, `README.md`?**
   _High betweenness centrality (0.068) - this node is a cross-community bridge._
-- **Why does `react` connect `activitySlice.js` to `selectActiveTheme`, `dependencies`, `settingsSlice.js`?**
+- **Why does `react` connect `activitySlice.js` to `activitySlice.js`, `dependencies`, `settingsSlice.js`?**
   _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **Are the 19 inferred relationships involving `selectUserProfile()` (e.g. with `App()` and `useActivityAnalytics()`) actually correct?**
   _`selectUserProfile()` has 19 INFERRED edges - model-reasoned connections that need verification._
@@ -231,5 +226,5 @@ _Questions this graph is uniquely positioned to answer:_
   _`selectActiveTheme()` has 13 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `config`, `name`, `version` to the rest of the system?**
   _191 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `settingsSlice.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.07013574660633484 - nodes in this community are weakly interconnected._
+- **Should `selectActiveTheme` be split into smaller, more focused modules?**
+  _Cohesion score 0.06237424547283702 - nodes in this community are weakly interconnected._
