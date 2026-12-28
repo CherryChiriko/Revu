@@ -9,6 +9,7 @@ jest.mock("react-i18next", () => ({ useTranslation: () => ({ t: mockT }) }));
 jest.mock("react-redux", () => ({ useDispatch: () => mockDispatch }));
 jest.mock("../app/store", () => ({ resetAllUserState: jest.fn() }));
 jest.mock("../slices/settingsSlice", () => ({ SETTINGS_STORAGE_KEY: "s" }));
+jest.mock("../slices/userSlice", () => ({ fetchUserProfile: jest.fn() }));
 jest.mock("@capacitor/browser", () => ({ Browser: {} }));
 jest.mock("@capacitor/app", () => ({ App: {} }));
 jest.mock("@capacitor/core", () => ({ Capacitor: { isNativePlatform: () => false } }));
@@ -84,4 +85,41 @@ test("deleting signs out only once the server has deleted the account", async ()
   expect(await run(() => auth.deleteAccount())).toBe(true);
   expect(supabase.functions.invoke).toHaveBeenLastCalledWith("delete-account");
   expect(supabase.auth.signOut).toHaveBeenCalledWith({ scope: "local" });
+});
+
+describe("saved login", () => {
+  const saved = { user: { id: "u1", app_metadata: { provider: "email" } } };
+  let emit;
+  const start = async (result) => {
+    mockDispatch.mockClear();
+    supabase.auth.getSession = async () => result;
+    supabase.auth.onAuthStateChange = (cb) => {
+      emit = (...args) => act(async () => void cb(...args));
+      return { data: { subscription: { unsubscribe() {} } } };
+    };
+    await act(async () => void render(<Probe />));
+  };
+
+  test("startup and token refresh keep the user logged in and their settings", async () => {
+    localStorage.setItem("s", "{}");
+    await start({ data: { session: saved } });
+    for (const event of ["SIGNED_IN", "INITIAL_SESSION", "TOKEN_REFRESHED"]) {
+      await emit(event, saved);
+      expect(auth.session).toBe(saved);
+    }
+    expect(localStorage.getItem("s")).toBe("{}");
+    expect(mockDispatch).not.toHaveBeenCalled();
+    await emit("SIGNED_OUT", null);
+    expect(auth.session).toBe(null);
+    expect(localStorage.getItem("s")).toBe(null);
+  });
+
+  test("offline at startup waits instead of asking to log in", async () => {
+    await start({ data: { session: null }, error: { name: "AuthRetryableFetchError" } });
+    await emit("INITIAL_SESSION", null);
+    expect(auth.loading).toBe(true);
+    await emit("TOKEN_REFRESHED", saved);
+    expect(auth.loading).toBe(false);
+    expect(auth.session).toBe(saved);
+  });
 });

@@ -6,6 +6,7 @@ import { supabase } from "../utils/supabaseClient";
 import { useDispatch } from "react-redux";
 import { resetAllUserState } from "../app/store";
 import { SETTINGS_STORAGE_KEY } from "../slices/settingsSlice";
+import { fetchUserProfile } from "../slices/userSlice";
 import { GoogleAuth } from "@codetrix-studio/capacitor-google-auth";
 import {
   demoSession,
@@ -59,11 +60,12 @@ function deriveBaseUsername(user) {
  * username is derived from the Google display name and de-duped
  * against existing usernames (Jane -> Jane2 -> Jane3, etc).
  *
- * No-ops (and returns quickly) for users that already have a profile,
- * so this is safe to call on every SIGNED_IN event.
+ * No-ops for users that already have a profile, and for email accounts:
+ * signup() creates those, and inserting here too would make it fail.
+ * Returns true when it created the profile.
  */
 async function ensureProfileExists(user) {
-  if (!user) return;
+  if (!user || user.app_metadata?.provider === "email") return false;
 
   try {
     const { data: existingProfile, error: fetchError } = await supabase
@@ -73,10 +75,10 @@ async function ensureProfileExists(user) {
       .single();
 
     // PGRST116 = no rows found, which is the expected "needs creation" case
-    if (existingProfile) return;
+    if (existingProfile) return false;
     if (fetchError && fetchError.code !== "PGRST116") {
       console.error("[ensureProfileExists] lookup failed:", fetchError);
-      return;
+      return false;
     }
 
     const baseUsername = deriveBaseUsername(user);
@@ -110,9 +112,12 @@ async function ensureProfileExists(user) {
       if (insertError.code !== "23505") {
         console.error("[ensureProfileExists] insert failed:", insertError);
       }
+      return false;
     }
+    return true;
   } catch (err) {
     console.error("[ensureProfileExists] unexpected error:", err);
+    return false;
   }
 }
 
@@ -127,6 +132,7 @@ export default function useAuth() {
   const [successMessage, setSuccessMessage] = useState(null);
 
   const currentUserIdRef = useRef(null);
+  const profileCheckedForRef = useRef(null);
 
   useEffect(() => {
     let mounted = true;
@@ -140,7 +146,10 @@ export default function useAuth() {
           return;
         }
 
-        const { data } = await supabase.auth.getSession();
+        const { data, error: sessionError } = await supabase.auth.getSession();
+        // Offline or server unreachable: the login is still saved and supabase keeps
+        // retrying, so wait for TOKEN_REFRESHED below instead of asking to log in.
+        if (sessionError?.name === "AuthRetryableFetchError") return;
         if (mounted) {
           const initialSession = data?.session ?? null;
           setSession(initialSession);
@@ -157,42 +166,37 @@ export default function useAuth() {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (event, data) => {
-      if (!mounted) return;
+    } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      // INITIAL_SESSION: init() above already reads the saved session
+      if (!mounted || event === "INITIAL_SESSION") return;
 
-      const nextSession = data?.session ?? null;
       const nextUserId = nextSession?.user?.id || null;
 
       if (event === "SIGNED_OUT") {
         // Clear localStorage FIRST so resetAllUserState picks up clean defaults
         clearUserLocalStorage();
         dispatch(resetAllUserState());
-        currentUserIdRef.current = null;
       } else if (event === "SIGNED_IN") {
-        if (nextUserId && nextUserId !== currentUserIdRef.current) {
-          // Different user — clear previous user's cached settings before reset
+        // Also fires for the saved user at startup and on every return to the app:
+        // only a switch from another user clears the cached settings.
+        if (currentUserIdRef.current && nextUserId !== currentUserIdRef.current) {
           clearUserLocalStorage();
           dispatch(resetAllUserState());
-          currentUserIdRef.current = nextUserId;
         }
 
-        // Safe no-op for existing users; only creates a row for
-        // first-time Google OAuth sign-ins that lack a profile.
-        if (nextSession?.user) {
-          ensureProfileExists(nextSession.user);
+        // First-time Google sign-ins have no profile yet. Not awaited: supabase
+        // calls inside this callback would wait for the callback itself.
+        if (nextUserId && profileCheckedForRef.current !== nextUserId) {
+          profileCheckedForRef.current = nextUserId;
+          ensureProfileExists(nextSession.user).then((created) => {
+            if (created) dispatch(fetchUserProfile(nextUserId));
+          });
         }
       }
 
+      currentUserIdRef.current = nextUserId;
       setSession(nextSession);
-
-      if (event === "SIGNED_IN" && !nextSession) {
-        supabase.auth.getSession().then(({ data: sessionData }) => {
-          if (mounted) {
-            setSession(sessionData.session ?? null);
-            currentUserIdRef.current = sessionData.session?.user?.id || null;
-          }
-        });
-      }
+      setLoading(false);
     });
 
     return () => {

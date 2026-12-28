@@ -73,7 +73,7 @@ function DeckCardItem({
     ${activeTheme?.text?.primary || "text-gray-900"}
     ${
       isList
-        ? "p-3.5 w-[82vw] max-w-[320px] shrink-0 snap-center select-none"
+        ? "p-3.5 w-[82vw] max-w-[320px] shrink-0 select-none"
         : "p-4 hover:shadow-xl"
     }
     ${!logic.isEditing ? "cursor-pointer hover:-translate-y-1" : ""}

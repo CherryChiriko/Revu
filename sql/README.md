@@ -46,3 +46,5 @@ Keep `supabase_sql.sql` as the canonical migration/source-of-truth file.
 `withdrawal_migration.sql` records web purchases so buyers can withdraw within 14 days. Run it before deploying `stripe-webhook` and `withdraw-purchase`: the webhook fails without the table.
 
 `lifetime_limit_migration.sql` stops selling Lifetime after 300 sales, web and Google Play together. Run it before deploying `create-checkout-session`, `stripe-webhook` and `revenuecat-webhook`. The query at the end of the file shows how many are sold.
+
+`streak_rules_migration.sql` holds the streak rules (listed at the top of the file): a streak is lost at midnight if the goal was missed although there were enough cards, and frozen if there weren't. Run it last, and again after re-running `supabase_sql.sql`, `mastery_migration.sql`, `streak_patch.sql` or `streak_patch2`, which bring back the old rules. Don't re-run `streak_patch.sql` on real data: it deletes all streak history and card progress.

@@ -139,6 +139,7 @@
 | `cards_reviewed` | `int4` |  Nullable |
 | `streak_state` | `text` |  Nullable |
 | `max_global_streak` | `int4` |  Nullable |
+| `streak_checked` | `bool` |  |
 
 ## Table `daily_deck_stats`
 
@@ -161,5 +162,6 @@
 | `cards_learned` | `int4` |  |
 | `review_available_count` | `int4` |  |
 | `learn_available_count` | `int4` |  |
+| `streak_checked` | `bool` |  |
 | `suspended_count` | `int4` |  |
 

@@ -1,5 +1,8 @@
 import React from "react";
+import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import { selectIsProUser, selectUserProfile } from "../../../slices/userSlice";
+import { allowedAvatar } from "../../../utils/avatar";
 
 /**
  * Renders the correct avatar based on settings state.
@@ -8,6 +11,8 @@ import { useTranslation } from "react-i18next";
  * 1. avatarUrl set → uploaded photo (no background color)
  * 2. avatarIcon starts with "/avatars/" → preset PNG on profileColor background
  * 3. Otherwise → letter/emoji on profileColor background
+ *
+ * Pro avatars fall back to the initial once Pro ends (see allowedAvatar).
  *
  * Use this everywhere an avatar is displayed so the logic stays in one place.
  */
@@ -18,8 +23,13 @@ export function AvatarDisplay({
   style = {},
 }) {
   const { t } = useTranslation();
-  const avatarUrl = settings.avatarUrl;
-  const avatarIcon = settings.avatarIcon ?? "";
+  const isPro = useSelector(selectIsProUser);
+  const profileLoaded = !!useSelector(selectUserProfile);
+  // The plan is unknown until the profile loads
+  const { url: avatarUrl, icon: avatarIcon } = allowedAvatar(
+    settings,
+    isPro || !profileLoaded,
+  );
   const color = settings.profileColor ?? "#6366f1";
   const fallback = (username?.[0] ?? "?").toUpperCase();
 

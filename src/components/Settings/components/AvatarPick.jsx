@@ -15,14 +15,14 @@ import { updateSettings } from "../../../slices/settingsSlice";
 import { updateLocalProfile } from "../../../slices/userSlice";
 import { persistAvatarState } from "../hooks/useSettings";
 import { ModalTemplate } from "../../General/ui/ModalTemplate";
+import {
+  allowedAvatar,
+  FREE_PRESET_COUNT,
+  PRESET_AVATARS,
+} from "../../../utils/avatar";
 import { useTranslation } from "react-i18next";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
-
-const PRESET_AVATARS = Array.from(
-  { length: 10 },
-  (_, i) => `/avatars/avatar${i + 1}.png`,
-);
 
 const PALETTE = [
   "#6366f1", // indigo
@@ -34,10 +34,6 @@ const PALETTE = [
   "#e11d48", // rose
   "#f59e0b", // amber
 ];
-
-// Free users get the first few presets; the rest plus photo upload are Pro.
-// shortcut: enforced in the UI only (storage policy still allows uploads), add a storage check if abused.
-const FREE_PRESET_COUNT = 3;
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
 const MAX_HISTORY = 5;
@@ -81,8 +77,8 @@ export function AvatarPick({
     () => settings.avatarHistory ?? [],
     [settings.avatarHistory],
   );
-  const activeUrl = settings.avatarUrl; // null = icon mode
-  const activeIcon = settings.avatarIcon ?? ""; // letter/emoji
+  // url null = icon mode; icon = letter/emoji/preset path
+  const { url: activeUrl, icon: activeIcon } = allowedAvatar(settings, isPro);
   const activeColor = settings.profileColor ?? "#6366f1";
   const initial = (profile?.username?.[0] ?? "?").toUpperCase();
 
@@ -407,7 +403,10 @@ export function AvatarPick({
               {history.map((entry) => (
                 <div key={entry.path} className="relative">
                   <button
-                    onClick={() => selectHistoryEntry(entry)}
+                    onClick={() =>
+                      isPro ? selectHistoryEntry(entry) : setShowPaywall(true)
+                    }
+                    aria-label={isPro ? undefined : t("settings.avatar.proAvatar")}
                     className="relative w-full aspect-square rounded-xl overflow-hidden focus:outline-none"
                   >
                     <img
@@ -419,6 +418,11 @@ export function AvatarPick({
                       active={activeUrl === entry.url}
                       activeTheme={activeTheme}
                     />
+                    {!isPro && (
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/40 text-white text-xs">
+                        <FontAwesomeIcon icon={faLock} />
+                      </span>
+                    )}
                   </button>
                   <button
                     onClick={() => removeHistoryEntry(entry)}

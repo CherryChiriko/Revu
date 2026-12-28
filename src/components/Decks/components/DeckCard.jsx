@@ -24,7 +24,7 @@ export default function DeckCard({
       className={`
         grid grid-rows-2 grid-flow-col auto-cols-[85vw] gap-3
         px-4 pt-2 pb-6 -mx-4
-        overflow-x-auto snap-x snap-mandatory scrollbar-hide
+        overflow-x-auto snap-x snap-mandatory scroll-px-4 scrollbar-hide
 
         md:grid-rows-none md:grid-flow-row md:auto-cols-auto
         md:overflow-visible md:snap-none

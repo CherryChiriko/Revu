@@ -1,9 +1,13 @@
 Fix the behaviour in supabase. Focus for now on the SQL_database folder.
 1. Remove duplicated or useless code
 2. Make sure the streak behaviour is as follows:
-- A streak is active is the user completes either a certain number of reviewed cards or a certain number of learned cards. These numbers refer to a single deck. Completing at least one deck's streak qualifies for completing a global streak.
-- At midnight in the user's timezone, the streak becomes inactive and keeps the number it had the previous day. If the user completes the objective as described above, the streak turns active and the number is incremented by 1 only once. If the user fails to complete the objective, the streak must return to 0.
-- There is a special state for a streak, which is "freeze". The streak stays at the current number without resetting or incrementing if the user has no significant work to do. Meaning that if the user cannot complete the objective because there are not enough cards to study or review, the number stays the same and the status is "frozen". The streak should only reset if the user ignored work that was actually available.
+- Each deck has its own streak. The goal of the day is a number of reviews OR a number of new cards (chosen in Settings), in that one deck. The day ends at midnight in the user's timezone.
+- Active: today's goal is met. The number goes up by 1, only once a day.
+- Inactive: today's goal isn't met yet, but there is still time and there are enough cards to meet it. The number doesn't change.
+- Frozen: there aren't enough cards to meet the goal today. The number doesn't change, for as many days as this lasts.
+- Lost: midnight passed without meeting the goal although there were enough cards. The number goes back to 0. This also applies to days when the app wasn't opened.
+- The global streak follows the same rules. Meeting the goal in one deck is enough, and it only freezes when no deck has enough cards.
+- The code is in sql/streak_rules_migration.sql.
 3. Make sure the card behaviour is as follows:
 - A card starts out as "new" when it has never been studied before. 
 - Once a card has been studied, it changes its status to "waiting". "waiting" cards are such that are not yet due, meaning they can't be reviewed yet. 

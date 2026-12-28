@@ -480,7 +480,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "package_dependencies_xlsx",
-      "community": 2,
+      "community": 4,
       "norm_label": "xlsx"
     },
     {
@@ -754,23 +754,13 @@
       "norm_label": "app()"
     },
     {
-      "label": "App.test.js",
-      "file_type": "code",
-      "source_file": "src/App.test.js",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "src_app_test",
-      "community": 32,
-      "norm_label": "app.test.js"
-    },
-    {
       "label": "store.js",
       "file_type": "code",
       "source_file": "src/app/store.js",
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_store",
-      "community": 6,
+      "community": 46,
       "norm_label": "store.js"
     },
     {
@@ -780,7 +770,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_app_store_checkmidnightreset",
-      "community": 6,
+      "community": 46,
       "norm_label": "checkmidnightreset()"
     },
     {
@@ -810,7 +800,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "src_app_store_previouspersistedsettings",
-      "community": 6,
+      "community": 46,
       "norm_label": "previouspersistedsettings"
     },
     {
@@ -820,7 +810,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_app_store_rationale_38",
-      "community": 6,
+      "community": 46,
       "norm_label": "important: useauth clears localstorage before dispatching this, so that"
     },
     {
@@ -870,7 +860,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_activity_components_columnchart",
-      "community": 19,
+      "community": 30,
       "norm_label": "columnchart.jsx"
     },
     {
@@ -880,7 +870,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_components_activity_components_columnchart_columnchart",
-      "community": 19,
+      "community": 30,
       "norm_label": "columnchart()"
     },
     {
@@ -890,7 +880,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_activity_components_learninginsights",
-      "community": 19,
+      "community": 30,
       "norm_label": "learninginsights.jsx"
     },
     {
@@ -900,7 +890,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_activity_components_learninginsights_ratings",
-      "community": 19,
+      "community": 30,
       "norm_label": "ratings"
     },
     {
@@ -910,7 +900,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_activity_components_learninginsights_raterow",
-      "community": 19,
+      "community": 30,
       "norm_label": "raterow()"
     },
     {
@@ -920,7 +910,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_components_activity_components_learninginsights_learninginsights",
-      "community": 39,
+      "community": 30,
       "norm_label": "learninginsights()"
     },
     {
@@ -930,7 +920,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_activity_components_lockedinsights",
-      "community": 19,
+      "community": 2,
       "norm_label": "lockedinsights.jsx"
     },
     {
@@ -940,7 +930,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_components_activity_components_lockedinsights_lockedinsights",
-      "community": 19,
+      "community": 2,
       "norm_label": "lockedinsights()"
     },
     {
@@ -950,7 +940,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_activity_hooks_useactivityanalytics",
-      "community": 42,
+      "community": 8,
       "norm_label": "useactivityanalytics.js"
     },
     {
@@ -960,7 +950,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_components_activity_hooks_useactivityanalytics_useactivityanalytics",
-      "community": 42,
+      "community": 32,
       "norm_label": "useactivityanalytics()"
     },
     {
@@ -970,7 +960,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_activity_views_activitypage",
-      "community": 19,
+      "community": 30,
       "norm_label": "activitypage.jsx"
     },
     {
@@ -980,7 +970,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_components_activity_views_activitypage_activitypage",
-      "community": 39,
+      "community": 30,
       "norm_label": "activitypage()"
     },
     {
@@ -990,7 +980,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_activity_views_activitypage_test",
-      "community": 12,
+      "community": 30,
       "norm_label": "activitypage.test.js"
     },
     {
@@ -1000,7 +990,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_components_activity_views_activitypage_test_now",
-      "community": 12,
+      "community": 30,
       "norm_label": "now"
     },
     {
@@ -1010,7 +1000,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_components_activity_views_activitypage_test_reviews",
-      "community": 12,
+      "community": 30,
       "norm_label": "reviews()"
     },
     {
@@ -1020,7 +1010,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_components_activity_views_activitypage_test_deck",
-      "community": 12,
+      "community": 30,
       "norm_label": "deck()"
     },
     {
@@ -1030,7 +1020,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_components_activity_views_activitypage_test_serve",
-      "community": 12,
+      "community": 30,
       "norm_label": "serve()"
     },
     {
@@ -1040,7 +1030,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "src_components_activity_views_activitypage_test_openpage",
-      "community": 12,
+      "community": 30,
       "norm_label": "openpage()"
     },
     {
@@ -1050,7 +1040,7 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "src_components_activity_views_activitypage_test_text",
-      "community": 12,
+      "community": 30,
       "norm_label": "text()"
     },
     {
@@ -1060,7 +1050,7 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "src_components_activity_views_activitypage_test_button",
-      "community": 12,
+      "community": 30,
       "norm_label": "button()"
     },
     {
@@ -1070,7 +1060,7 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "src_components_activity_views_activitypage_test_t",
-      "community": 12,
+      "community": 32,
       "norm_label": "t()"
     },
     {
@@ -1140,7 +1130,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_carddetails_hooks_usecarddetails",
-      "community": 1,
+      "community": 42,
       "norm_label": "usecarddetails.js"
     },
     {
@@ -1150,7 +1140,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_components_carddetails_hooks_usecarddetails_usecarddetails",
-      "community": 1,
+      "community": 42,
       "norm_label": "usecarddetails()"
     },
     {
@@ -1160,7 +1150,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_carddetails_views_carddetails",
-      "community": 1,
+      "community": 42,
       "norm_label": "carddetails.jsx"
     },
     {
@@ -1170,7 +1160,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_components_carddetails_views_carddetails_carddetails",
-      "community": 1,
+      "community": 42,
       "norm_label": "carddetails()"
     },
     {
@@ -1310,37 +1300,37 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_deckdetails_components_deckmetaeditor",
-      "community": 9,
+      "community": 42,
       "norm_label": "deckmetaeditor.jsx"
     },
     {
       "label": "C_LANGUAGES",
       "file_type": "code",
       "source_file": "src/components/DeckDetails/components/DeckMetaEditor.jsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "_origin": "ast",
       "id": "src_components_deckdetails_components_deckmetaeditor_c_languages",
-      "community": 9,
+      "community": 42,
       "norm_label": "c_languages"
     },
     {
       "label": "firstGrapheme()",
       "file_type": "code",
       "source_file": "src/components/DeckDetails/components/DeckMetaEditor.jsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "_origin": "ast",
       "id": "src_components_deckdetails_components_deckmetaeditor_firstgrapheme",
-      "community": 9,
+      "community": 42,
       "norm_label": "firstgrapheme()"
     },
     {
       "label": "DeckMetaEditor()",
       "file_type": "code",
       "source_file": "src/components/DeckDetails/components/DeckMetaEditor.jsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "_origin": "ast",
       "id": "src_components_deckdetails_components_deckmetaeditor_deckmetaeditor",
-      "community": 9,
+      "community": 42,
       "norm_label": "deckmetaeditor()"
     },
     {
@@ -1400,7 +1390,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_deckdetails_components_sections_deckheadersection",
-      "community": 9,
+      "community": 42,
       "norm_label": "deckheadersection.jsx"
     },
     {
@@ -1410,7 +1400,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_components_deckdetails_components_sections_deckheadersection_deckheadersection",
-      "community": 9,
+      "community": 42,
       "norm_label": "deckheadersection()"
     },
     {
@@ -1440,7 +1430,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_deckdetails_components_sections_shareddecknotice",
-      "community": 2,
+      "community": 42,
       "norm_label": "shareddecknotice.jsx"
     },
     {
@@ -1450,7 +1440,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_components_deckdetails_components_sections_shareddecknotice_shareddecknotice",
-      "community": 2,
+      "community": 42,
       "norm_label": "shareddecknotice()"
     },
     {
@@ -1550,7 +1540,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_deckdetails_hooks_usebulkcardactions",
-      "community": 1,
+      "community": 42,
       "norm_label": "usebulkcardactions.js"
     },
     {
@@ -1560,7 +1550,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_components_deckdetails_hooks_usebulkcardactions_usebulkcardactions",
-      "community": 1,
+      "community": 42,
       "norm_label": "usebulkcardactions()"
     },
     {
@@ -1570,7 +1560,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_deckdetails_hooks_usedeckdetails",
-      "community": 1,
+      "community": 42,
       "norm_label": "usedeckdetails.js"
     },
     {
@@ -1580,7 +1570,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_deckdetails_hooks_usedeckdetails_usedeckdetails",
-      "community": 1,
+      "community": 42,
       "norm_label": "usedeckdetails()"
     },
     {
@@ -1590,7 +1580,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_deckdetails_views_deckdetails",
-      "community": 1,
+      "community": 42,
       "norm_label": "deckdetails.jsx"
     },
     {
@@ -1600,7 +1590,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_components_deckdetails_views_deckdetails_deckdetails",
-      "community": 1,
+      "community": 42,
       "norm_label": "deckdetails()"
     },
     {
@@ -1610,7 +1600,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_deckmenu_components_deckdelete",
-      "community": 9,
+      "community": 42,
       "norm_label": "deckdelete.jsx"
     },
     {
@@ -1620,7 +1610,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_components_deckmenu_components_deckdelete_deckdelete",
-      "community": 9,
+      "community": 42,
       "norm_label": "deckdelete()"
     },
     {
@@ -1680,7 +1670,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_components_decks_components_deckactions_answer_mode_buttons",
-      "community": 9,
+      "community": 7,
       "norm_label": "answer_mode_buttons"
     },
     {
@@ -1750,7 +1740,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_decks_components_deckcarditem",
-      "community": 9,
+      "community": 42,
       "norm_label": "deckcarditem.jsx"
     },
     {
@@ -1760,7 +1750,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_components_decks_components_deckcarditem_deckcarditem",
-      "community": 9,
+      "community": 42,
       "norm_label": "deckcarditem()"
     },
     {
@@ -1870,7 +1860,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_decks_hooks_usedecklogic",
-      "community": 9,
+      "community": 42,
       "norm_label": "usedecklogic.js"
     },
     {
@@ -1880,7 +1870,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_decks_hooks_usedecklogic_default_counts",
-      "community": 9,
+      "community": 42,
       "norm_label": "default_counts"
     },
     {
@@ -1890,7 +1880,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_components_decks_hooks_usedecklogic_usedecklogic",
-      "community": 9,
+      "community": 42,
       "norm_label": "usedecklogic()"
     },
     {
@@ -1990,17 +1980,17 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_general_ui_avatardisplay",
-      "community": 2,
+      "community": 32,
       "norm_label": "avatardisplay.jsx"
     },
     {
       "label": "AvatarDisplay()",
       "file_type": "code",
       "source_file": "src/components/General/ui/AvatarDisplay.jsx",
-      "source_location": "L14",
+      "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_general_ui_avatardisplay_avatardisplay",
-      "community": 2,
+      "community": 32,
       "norm_label": "avatardisplay()"
     },
     {
@@ -2060,7 +2050,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_general_ui_confirmationdialog",
-      "community": 4,
+      "community": 42,
       "norm_label": "confirmationdialog.jsx"
     },
     {
@@ -2070,7 +2060,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_components_general_ui_confirmationdialog_confirmationdialog",
-      "community": 4,
+      "community": 42,
       "norm_label": "confirmationdialog()"
     },
     {
@@ -2140,7 +2130,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_general_ui_languageswitcher",
-      "community": 2,
+      "community": 30,
       "norm_label": "languageswitcher.jsx"
     },
     {
@@ -2150,8 +2140,28 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_components_general_ui_languageswitcher_languageswitcher",
-      "community": 2,
+      "community": 30,
       "norm_label": "languageswitcher()"
+    },
+    {
+      "label": "LegalLinks.jsx",
+      "file_type": "code",
+      "source_file": "src/components/General/ui/LegalLinks.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_components_general_ui_legallinks",
+      "community": 11,
+      "norm_label": "legallinks.jsx"
+    },
+    {
+      "label": "LegalLinks()",
+      "file_type": "code",
+      "source_file": "src/components/General/ui/LegalLinks.jsx",
+      "source_location": "L5",
+      "_origin": "ast",
+      "id": "src_components_general_ui_legallinks_legallinks",
+      "community": 11,
+      "norm_label": "legallinks()"
     },
     {
       "label": "LoadingSpinner.jsx",
@@ -2240,7 +2250,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_general_ui_segmentedbar",
-      "community": 19,
+      "community": 9,
       "norm_label": "segmentedbar.jsx"
     },
     {
@@ -2250,7 +2260,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_components_general_ui_segmentedbar_segmentedbar",
-      "community": 19,
+      "community": 9,
       "norm_label": "segmentedbar()"
     },
     {
@@ -2260,7 +2270,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_general_ui_settingcard",
-      "community": 19,
+      "community": 2,
       "norm_label": "settingcard.jsx"
     },
     {
@@ -2270,7 +2280,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_components_general_ui_settingcard_settingcard",
-      "community": 19,
+      "community": 2,
       "norm_label": "settingcard()"
     },
     {
@@ -2362,6 +2372,66 @@
       "id": "src_components_import_components_newdeck_newdeck",
       "community": 4,
       "norm_label": "newdeck()"
+    },
+    {
+      "label": "ReportDeckModal.jsx",
+      "file_type": "code",
+      "source_file": "src/components/Import/components/ReportDeckModal.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_components_import_components_reportdeckmodal",
+      "community": 4,
+      "norm_label": "reportdeckmodal.jsx"
+    },
+    {
+      "label": "ReportDeckModal()",
+      "file_type": "code",
+      "source_file": "src/components/Import/components/ReportDeckModal.jsx",
+      "source_location": "L8",
+      "_origin": "ast",
+      "id": "src_components_import_components_reportdeckmodal_reportdeckmodal",
+      "community": 4,
+      "norm_label": "reportdeckmodal()"
+    },
+    {
+      "label": "ReportDeckModal.test.js",
+      "file_type": "code",
+      "source_file": "src/components/Import/components/ReportDeckModal.test.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_components_import_components_reportdeckmodal_test",
+      "community": 4,
+      "norm_label": "reportdeckmodal.test.js"
+    },
+    {
+      "label": "mockT()",
+      "file_type": "code",
+      "source_file": "src/components/Import/components/ReportDeckModal.test.js",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "src_components_import_components_reportdeckmodal_test_mockt",
+      "community": 4,
+      "norm_label": "mockt()"
+    },
+    {
+      "label": "part",
+      "file_type": "code",
+      "source_file": "src/components/Import/components/ReportDeckModal.test.js",
+      "source_location": "L10",
+      "_origin": "ast",
+      "id": "src_components_import_components_reportdeckmodal_test_part",
+      "community": 4,
+      "norm_label": "part"
+    },
+    {
+      "label": "theme",
+      "file_type": "code",
+      "source_file": "src/components/Import/components/ReportDeckModal.test.js",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "src_components_import_components_reportdeckmodal_test_theme",
+      "community": 4,
+      "norm_label": "theme"
     },
     {
       "label": "ConvertMode.jsx",
@@ -2490,7 +2560,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_import_hooks_generatereading",
-      "community": 1,
+      "community": 4,
       "norm_label": "generatereading.js"
     },
     {
@@ -2500,7 +2570,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_components_import_hooks_generatereading_pinyintonum",
-      "community": 1,
+      "community": 4,
       "norm_label": "pinyintonum()"
     },
     {
@@ -2510,7 +2580,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "src_components_import_hooks_generatereading_generatereading",
-      "community": 1,
+      "community": 4,
       "norm_label": "generatereading()"
     },
     {
@@ -2520,7 +2590,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_import_hooks_usecreatenew",
-      "community": 2,
+      "community": 4,
       "norm_label": "usecreatenew.js"
     },
     {
@@ -2530,7 +2600,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_components_import_hooks_usecreatenew_usecreatenew",
-      "community": 2,
+      "community": 4,
       "norm_label": "usecreatenew()"
     },
     {
@@ -2540,7 +2610,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_import_hooks_useimportlogic",
-      "community": 2,
+      "community": 4,
       "norm_label": "useimportlogic.js"
     },
     {
@@ -2550,7 +2620,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_import_hooks_useimportlogic_useimportlogic",
-      "community": 2,
+      "community": 4,
       "norm_label": "useimportlogic()"
     },
     {
@@ -2750,27 +2820,27 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_import_views_importpublicdeck",
-      "community": 11,
+      "community": 32,
       "norm_label": "importpublicdeck.jsx"
     },
     {
       "label": "loadCards()",
       "file_type": "code",
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "_origin": "ast",
       "id": "src_components_import_views_importpublicdeck_loadcards",
-      "community": 11,
+      "community": 32,
       "norm_label": "loadcards()"
     },
     {
       "label": "ImportPublicDeck()",
       "file_type": "code",
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L42",
+      "source_location": "L43",
       "_origin": "ast",
       "id": "src_components_import_views_importpublicdeck_importpublicdeck",
-      "community": 11,
+      "community": 32,
       "norm_label": "importpublicdeck()"
     },
     {
@@ -2910,7 +2980,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_loaders_decksloader",
-      "community": 2,
+      "community": 42,
       "norm_label": "decksloader.jsx"
     },
     {
@@ -2920,7 +2990,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_components_loaders_decksloader_decksloader",
-      "community": 2,
+      "community": 42,
       "norm_label": "decksloader()"
     },
     {
@@ -2930,7 +3000,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_loaders_statsloader",
-      "community": 1,
+      "community": 44,
       "norm_label": "statsloader.jsx"
     },
     {
@@ -2940,7 +3010,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_components_loaders_statsloader_statsloader",
-      "community": 1,
+      "community": 44,
       "norm_label": "statsloader()"
     },
     {
@@ -2950,17 +3020,17 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_login_components_loginpage",
-      "community": 4,
+      "community": 32,
       "norm_label": "loginpage.jsx"
     },
     {
       "label": "LoginPage()",
       "file_type": "code",
       "source_file": "src/components/Login/components/LoginPage.jsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_login_components_loginpage_loginpage",
-      "community": 4,
+      "community": 32,
       "norm_label": "loginpage()"
     },
     {
@@ -2990,7 +3060,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_login_hooks_uselogin",
-      "community": 4,
+      "community": 32,
       "norm_label": "uselogin.js"
     },
     {
@@ -3000,7 +3070,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_components_login_hooks_uselogin_uselogin",
-      "community": 4,
+      "community": 32,
       "norm_label": "uselogin()"
     },
     {
@@ -3127,11 +3197,51 @@
       "label": "PlansModal()",
       "file_type": "code",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L13",
+      "source_location": "L15",
       "_origin": "ast",
       "id": "src_components_paywall_plansmodal_plansmodal",
       "community": 11,
       "norm_label": "plansmodal()"
+    },
+    {
+      "label": "PlansModal.test.js",
+      "file_type": "code",
+      "source_file": "src/components/Paywall/PlansModal.test.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_components_paywall_plansmodal_test",
+      "community": 11,
+      "norm_label": "plansmodal.test.js"
+    },
+    {
+      "label": "mockT()",
+      "file_type": "code",
+      "source_file": "src/components/Paywall/PlansModal.test.js",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "src_components_paywall_plansmodal_test_mockt",
+      "community": 11,
+      "norm_label": "mockt()"
+    },
+    {
+      "label": "part",
+      "file_type": "code",
+      "source_file": "src/components/Paywall/PlansModal.test.js",
+      "source_location": "L19",
+      "_origin": "ast",
+      "id": "src_components_paywall_plansmodal_test_part",
+      "community": 11,
+      "norm_label": "part"
+    },
+    {
+      "label": "theme",
+      "file_type": "code",
+      "source_file": "src/components/Paywall/PlansModal.test.js",
+      "source_location": "L20",
+      "_origin": "ast",
+      "id": "src_components_paywall_plansmodal_test_theme",
+      "community": 11,
+      "norm_label": "theme"
     },
     {
       "label": "SettingsPage.jsx",
@@ -3140,27 +3250,27 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_settings_settingspage",
-      "community": 2,
+      "community": 11,
       "norm_label": "settingspage.jsx"
     },
     {
       "label": "SettingsPage()",
       "file_type": "code",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "_origin": "ast",
       "id": "src_components_settings_settingspage_settingspage",
-      "community": 6,
+      "community": 11,
       "norm_label": "settingspage()"
     },
     {
       "label": "SettingsAccountPage()",
       "file_type": "code",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L110",
+      "source_location": "L112",
       "_origin": "ast",
       "id": "src_components_settings_settingspage_settingsaccountpage",
-      "community": 2,
+      "community": 11,
       "norm_label": "settingsaccountpage()"
     },
     {
@@ -3264,16 +3374,6 @@
       "norm_label": "avatarpick.jsx"
     },
     {
-      "label": "PRESET_AVATARS",
-      "file_type": "code",
-      "source_file": "src/components/Settings/components/AvatarPick.jsx",
-      "source_location": "L22",
-      "_origin": "ast",
-      "id": "src_components_settings_components_avatarpick_preset_avatars",
-      "community": 2,
-      "norm_label": "preset_avatars"
-    },
-    {
       "label": "PALETTE",
       "file_type": "code",
       "source_file": "src/components/Settings/components/AvatarPick.jsx",
@@ -3287,7 +3387,7 @@
       "label": "SectionTitle()",
       "file_type": "code",
       "source_file": "src/components/Settings/components/AvatarPick.jsx",
-      "source_location": "L47",
+      "source_location": "L43",
       "_origin": "ast",
       "id": "src_components_settings_components_avatarpick_sectiontitle",
       "community": 2,
@@ -3297,7 +3397,7 @@
       "label": "Ring()",
       "file_type": "code",
       "source_file": "src/components/Settings/components/AvatarPick.jsx",
-      "source_location": "L56",
+      "source_location": "L52",
       "_origin": "ast",
       "id": "src_components_settings_components_avatarpick_ring",
       "community": 2,
@@ -3307,7 +3407,7 @@
       "label": "AvatarPick()",
       "file_type": "code",
       "source_file": "src/components/Settings/components/AvatarPick.jsx",
-      "source_location": "L65",
+      "source_location": "L61",
       "_origin": "ast",
       "id": "src_components_settings_components_avatarpick_avatarpick",
       "community": 2,
@@ -3407,7 +3507,7 @@
       "label": "SubscriptionSection()",
       "file_type": "code",
       "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
-      "source_location": "L20",
+      "source_location": "L23",
       "_origin": "ast",
       "id": "src_components_settings_components_subscriptionsection_subscriptionsection",
       "community": 11,
@@ -3434,13 +3534,113 @@
       "norm_label": "themesection()"
     },
     {
+      "label": "WithdrawSection.jsx",
+      "file_type": "code",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_components_settings_components_withdrawsection",
+      "community": 4,
+      "norm_label": "withdrawsection.jsx"
+    },
+    {
+      "label": "WithdrawSection()",
+      "file_type": "code",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "src_components_settings_components_withdrawsection_withdrawsection",
+      "community": 4,
+      "norm_label": "withdrawsection()"
+    },
+    {
+      "label": "WithdrawSection.test.js",
+      "file_type": "code",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_components_settings_components_withdrawsection_test",
+      "community": 4,
+      "norm_label": "withdrawsection.test.js"
+    },
+    {
+      "label": "mockT()",
+      "file_type": "code",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "src_components_settings_components_withdrawsection_test_mockt",
+      "community": 4,
+      "norm_label": "mockt()"
+    },
+    {
+      "label": "mockDispatch",
+      "file_type": "code",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "src_components_settings_components_withdrawsection_test_mockdispatch",
+      "community": 4,
+      "norm_label": "mockdispatch"
+    },
+    {
+      "label": "part",
+      "file_type": "code",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L20",
+      "_origin": "ast",
+      "id": "src_components_settings_components_withdrawsection_test_part",
+      "community": 4,
+      "norm_label": "part"
+    },
+    {
+      "label": "theme",
+      "file_type": "code",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L21",
+      "_origin": "ast",
+      "id": "src_components_settings_components_withdrawsection_test_theme",
+      "community": 4,
+      "norm_label": "theme"
+    },
+    {
+      "label": "at()",
+      "file_type": "code",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L23",
+      "_origin": "ast",
+      "id": "src_components_settings_components_withdrawsection_test_at",
+      "community": 4,
+      "norm_label": "at()"
+    },
+    {
+      "label": "purchase()",
+      "file_type": "code",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "src_components_settings_components_withdrawsection_test_purchase",
+      "community": 4,
+      "norm_label": "purchase()"
+    },
+    {
+      "label": "show()",
+      "file_type": "code",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L28",
+      "_origin": "ast",
+      "id": "src_components_settings_components_withdrawsection_test_show",
+      "community": 4,
+      "norm_label": "show()"
+    },
+    {
       "label": "useAccountSettings.js",
       "file_type": "code",
       "source_file": "src/components/Settings/hooks/useAccountSettings.js",
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_settings_hooks_useaccountsettings",
-      "community": 2,
+      "community": 4,
       "norm_label": "useaccountsettings.js"
     },
     {
@@ -4480,7 +4680,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_context_authcontext_useauthcontext",
-      "community": 4,
+      "community": 32,
       "norm_label": "useauthcontext()"
     },
     {
@@ -4590,7 +4790,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_hooks_useappboot",
-      "community": 2,
+      "community": 42,
       "norm_label": "useappboot.js"
     },
     {
@@ -4617,7 +4817,7 @@
       "label": "clearUserLocalStorage()",
       "file_type": "code",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L23",
+      "source_location": "L25",
       "_origin": "ast",
       "id": "src_hooks_useauth_clearuserlocalstorage",
       "community": 6,
@@ -4627,7 +4827,7 @@
       "label": "deriveBaseUsername()",
       "file_type": "code",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L43",
+      "source_location": "L45",
       "_origin": "ast",
       "id": "src_hooks_useauth_derivebaseusername",
       "community": 6,
@@ -4637,7 +4837,7 @@
       "label": "ensureProfileExists()",
       "file_type": "code",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L64",
+      "source_location": "L67",
       "_origin": "ast",
       "id": "src_hooks_useauth_ensureprofileexists",
       "community": 6,
@@ -4647,7 +4847,7 @@
       "label": "useAuth()",
       "file_type": "code",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L118",
+      "source_location": "L124",
       "_origin": "ast",
       "id": "src_hooks_useauth_useauth",
       "community": 6,
@@ -4687,7 +4887,7 @@
       "label": "Probe()",
       "file_type": "code",
       "source_file": "src/hooks/useAuth.test.js",
-      "source_location": "L26",
+      "source_location": "L27",
       "_origin": "ast",
       "id": "src_hooks_useauth_test_probe",
       "community": 6,
@@ -4697,7 +4897,7 @@
       "label": "unsubscribe()",
       "file_type": "code",
       "source_file": "src/hooks/useAuth.test.js",
-      "source_location": "L34",
+      "source_location": "L35",
       "_origin": "ast",
       "id": "src_hooks_useauth_test_unsubscribe",
       "community": 6,
@@ -4707,7 +4907,7 @@
       "label": "run()",
       "file_type": "code",
       "source_file": "src/hooks/useAuth.test.js",
-      "source_location": "L43",
+      "source_location": "L44",
       "_origin": "ast",
       "id": "src_hooks_useauth_test_run",
       "community": 6,
@@ -4850,7 +5050,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_hooks_usedeckautoplay",
-      "community": 2,
+      "community": 42,
       "norm_label": "usedeckautoplay.js"
     },
     {
@@ -4870,7 +5070,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_hooks_usedeckautoplay_test",
-      "community": 2,
+      "community": 42,
       "norm_label": "usedeckautoplay.test.js"
     },
     {
@@ -4880,7 +5080,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_hooks_usedeckautoplay_test_mockdispatch",
-      "community": 2,
+      "community": 42,
       "norm_label": "mockdispatch"
     },
     {
@@ -4890,7 +5090,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_hooks_usedecklivesync",
-      "community": 2,
+      "community": 42,
       "norm_label": "usedecklivesync.js"
     },
     {
@@ -4900,7 +5100,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_hooks_usedecklivesync_usedecklivesync",
-      "community": 32,
+      "community": 42,
       "norm_label": "usedecklivesync()"
     },
     {
@@ -4920,7 +5120,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_hooks_useglobalstatslivesync",
-      "community": 2,
+      "community": 42,
       "norm_label": "useglobalstatslivesync.js"
     },
     {
@@ -4954,6 +5154,36 @@
       "norm_label": "uselearninganalytics()"
     },
     {
+      "label": "useLifetimeSoldOut.js",
+      "file_type": "code",
+      "source_file": "src/hooks/useLifetimeSoldOut.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_hooks_uselifetimesoldout",
+      "community": 11,
+      "norm_label": "uselifetimesoldout.js"
+    },
+    {
+      "label": "isLifetimeSoldOut()",
+      "file_type": "code",
+      "source_file": "src/hooks/useLifetimeSoldOut.js",
+      "source_location": "L5",
+      "_origin": "ast",
+      "id": "src_hooks_uselifetimesoldout_islifetimesoldout",
+      "community": 11,
+      "norm_label": "islifetimesoldout()"
+    },
+    {
+      "label": "useLifetimeSoldOut()",
+      "file_type": "code",
+      "source_file": "src/hooks/useLifetimeSoldOut.js",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "src_hooks_uselifetimesoldout_uselifetimesoldout",
+      "community": 11,
+      "norm_label": "uselifetimesoldout()"
+    },
+    {
       "label": "useUpgradeToPro.js",
       "file_type": "code",
       "source_file": "src/hooks/useUpgradeToPro.js",
@@ -4967,7 +5197,7 @@
       "label": "PURCHASABLE",
       "file_type": "code",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L13",
+      "source_location": "L16",
       "_origin": "ast",
       "id": "src_hooks_useupgradetopro_purchasable",
       "community": 11,
@@ -4977,7 +5207,7 @@
       "label": "useUpgradeToPro()",
       "file_type": "code",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L15",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "src_hooks_useupgradetopro_useupgradetopro",
       "community": 11,
@@ -5010,7 +5240,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_i18n",
-      "community": 2,
+      "community": 30,
       "norm_label": "i18n.js"
     },
     {
@@ -5020,7 +5250,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_i18n_supported_languages",
-      "community": 2,
+      "community": 30,
       "norm_label": "supported_languages"
     },
     {
@@ -5030,7 +5260,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_i18n_synchtmllang",
-      "community": 2,
+      "community": 30,
       "norm_label": "synchtmllang()"
     },
     {
@@ -5050,7 +5280,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "src_i18n_currentlocale",
-      "community": 2,
+      "community": 30,
       "norm_label": "currentlocale()"
     },
     {
@@ -5080,7 +5310,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_lib_format",
-      "community": 39,
+      "community": 30,
       "norm_label": "format.js"
     },
     {
@@ -5100,7 +5330,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_lib_format_formatnumber",
-      "community": 39,
+      "community": 30,
       "norm_label": "formatnumber()"
     },
     {
@@ -5110,7 +5340,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_lib_format_formatpercent",
-      "community": 39,
+      "community": 30,
       "norm_label": "formatpercent()"
     },
     {
@@ -5120,7 +5350,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_lib_format_formatdate",
-      "community": 39,
+      "community": 30,
       "norm_label": "formatdate()"
     },
     {
@@ -5130,7 +5360,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_lib_format_formatdatekey",
-      "community": 39,
+      "community": 30,
       "norm_label": "formatdatekey()"
     },
     {
@@ -5140,7 +5370,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "src_lib_format_formatrelative",
-      "community": 39,
+      "community": 30,
       "norm_label": "formatrelative()"
     },
     {
@@ -5150,7 +5380,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_lib_format_formatduration",
-      "community": 42,
+      "community": 46,
       "norm_label": "formatduration()"
     },
     {
@@ -5230,7 +5460,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_slices_activityslice_fetchdailyactivity",
-      "community": 1,
+      "community": 42,
       "norm_label": "fetchdailyactivity"
     },
     {
@@ -5250,7 +5480,7 @@
       "source_location": "L197",
       "_origin": "ast",
       "id": "src_slices_activityslice_selectactivitydays",
-      "community": 8,
+      "community": 39,
       "norm_label": "selectactivitydays()"
     },
     {
@@ -5310,7 +5540,7 @@
       "source_location": "L245",
       "_origin": "ast",
       "id": "src_slices_activityslice_selecthaspracticedcharactertoday",
-      "community": 9,
+      "community": 1,
       "norm_label": "selecthaspracticedcharactertoday"
     },
     {
@@ -5350,7 +5580,7 @@
       "source_location": "L280",
       "_origin": "ast",
       "id": "src_slices_activityslice_selectactivedayscount",
-      "community": 19,
+      "community": 8,
       "norm_label": "selectactivedayscount"
     },
     {
@@ -5360,7 +5590,7 @@
       "source_location": "L291",
       "_origin": "ast",
       "id": "src_slices_activityslice_selectactivitybydate",
-      "community": 8,
+      "community": 39,
       "norm_label": "selectactivitybydate()"
     },
     {
@@ -5370,7 +5600,7 @@
       "source_location": "L311",
       "_origin": "ast",
       "id": "src_slices_activityslice_selecttotalactivity",
-      "community": 19,
+      "community": 8,
       "norm_label": "selecttotalactivity"
     },
     {
@@ -5380,7 +5610,7 @@
       "source_location": "L348",
       "_origin": "ast",
       "id": "src_slices_activityslice_selectheatmapdata",
-      "community": 8,
+      "community": 39,
       "norm_label": "selectheatmapdata"
     },
     {
@@ -5410,7 +5640,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_slices_analyticsslice_ranges",
-      "community": 19,
+      "community": 30,
       "norm_label": "ranges"
     },
     {
@@ -5570,7 +5800,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_slices_cardslice",
-      "community": 1,
+      "community": 42,
       "norm_label": "cardslice.js"
     },
     {
@@ -5580,7 +5810,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_slices_cardslice_loadlinkedcards",
-      "community": 1,
+      "community": 42,
       "norm_label": "loadlinkedcards()"
     },
     {
@@ -5590,7 +5820,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_slices_cardslice_islinkeddeck",
-      "community": 1,
+      "community": 42,
       "norm_label": "islinkeddeck()"
     },
     {
@@ -5600,7 +5830,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "src_slices_cardslice_loadcardsfordeck",
-      "community": 1,
+      "community": 42,
       "norm_label": "loadcardsfordeck()"
     },
     {
@@ -5620,7 +5850,7 @@
       "source_location": "L261",
       "_origin": "ast",
       "id": "src_slices_cardslice_fetchcardspage",
-      "community": 1,
+      "community": 42,
       "norm_label": "fetchcardspage"
     },
     {
@@ -5630,7 +5860,7 @@
       "source_location": "L284",
       "_origin": "ast",
       "id": "src_slices_cardslice_fetchmorecards",
-      "community": 1,
+      "community": 42,
       "norm_label": "fetchmorecards"
     },
     {
@@ -5640,7 +5870,7 @@
       "source_location": "L307",
       "_origin": "ast",
       "id": "src_slices_cardslice_cardslice",
-      "community": 1,
+      "community": 42,
       "norm_label": "cardslice"
     },
     {
@@ -5670,7 +5900,7 @@
       "source_location": "L363",
       "_origin": "ast",
       "id": "src_slices_cardslice_selectcardserror",
-      "community": 1,
+      "community": 42,
       "norm_label": "selectcardserror()"
     },
     {
@@ -5730,7 +5960,7 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "src_slices_deckslice_fetchdecks",
-      "community": 2,
+      "community": 42,
       "norm_label": "fetchdecks"
     },
     {
@@ -5740,7 +5970,7 @@
       "source_location": "L131",
       "_origin": "ast",
       "id": "src_slices_deckslice_fetchdeckcounts",
-      "community": 1,
+      "community": 42,
       "norm_label": "fetchdeckcounts"
     },
     {
@@ -5830,7 +6060,7 @@
       "source_location": "L363",
       "_origin": "ast",
       "id": "src_slices_deckslice_selecttotalduecards",
-      "community": 42,
+      "community": 32,
       "norm_label": "selecttotalduecards()"
     },
     {
@@ -5840,7 +6070,7 @@
       "source_location": "L370",
       "_origin": "ast",
       "id": "src_slices_deckslice_selecttotalmasteredcards",
-      "community": 42,
+      "community": 32,
       "norm_label": "selecttotalmasteredcards()"
     },
     {
@@ -5870,7 +6100,7 @@
       "source_location": "L380",
       "_origin": "ast",
       "id": "src_slices_deckslice_selecttotalfamiliarcards",
-      "community": 42,
+      "community": 8,
       "norm_label": "selecttotalfamiliarcards()"
     },
     {
@@ -5880,7 +6110,7 @@
       "source_location": "L385",
       "_origin": "ast",
       "id": "src_slices_deckslice_selecttotalsolidcards",
-      "community": 42,
+      "community": 8,
       "norm_label": "selecttotalsolidcards()"
     },
     {
@@ -5890,7 +6120,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_slices_progressslice",
-      "community": 2,
+      "community": 1,
       "norm_label": "progressslice.js"
     },
     {
@@ -5900,7 +6130,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_slices_progressslice_tables",
-      "community": 2,
+      "community": 1,
       "norm_label": "tables"
     },
     {
@@ -5920,7 +6150,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "src_slices_progressslice_progressslice",
-      "community": 2,
+      "community": 1,
       "norm_label": "progressslice"
     },
     {
@@ -5930,7 +6160,7 @@
       "source_location": "L84",
       "_origin": "ast",
       "id": "src_slices_progressslice_selectprogress",
-      "community": 2,
+      "community": 1,
       "norm_label": "selectprogress()"
     },
     {
@@ -5940,7 +6170,7 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "src_slices_progressslice_selectprogressstatus",
-      "community": 2,
+      "community": 1,
       "norm_label": "selectprogressstatus()"
     },
     {
@@ -5950,7 +6180,7 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "src_slices_progressslice_selectprogresserror",
-      "community": 2,
+      "community": 1,
       "norm_label": "selectprogresserror()"
     },
     {
@@ -5960,7 +6190,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "src_slices_progressslice_selectcardprogress",
-      "community": 2,
+      "community": 1,
       "norm_label": "selectcardprogress()"
     },
     {
@@ -5970,7 +6200,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_slices_settingsslice",
-      "community": 6,
+      "community": 19,
       "norm_label": "settingsslice.js"
     },
     {
@@ -5980,7 +6210,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_slices_settingsslice_defaultsettings",
-      "community": 6,
+      "community": 19,
       "norm_label": "defaultsettings"
     },
     {
@@ -5990,7 +6220,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "src_slices_settingsslice_loadpersistedsettings",
-      "community": 6,
+      "community": 19,
       "norm_label": "loadpersistedsettings()"
     },
     {
@@ -6000,7 +6230,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "src_slices_settingsslice_persistedsettings",
-      "community": 6,
+      "community": 19,
       "norm_label": "persistedsettings"
     },
     {
@@ -6010,7 +6240,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "src_slices_settingsslice_persistedsettingkeys",
-      "community": 6,
+      "community": 19,
       "norm_label": "persistedsettingkeys"
     },
     {
@@ -6020,7 +6250,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "src_slices_settingsslice_settingspersistkeys",
-      "community": 6,
+      "community": 19,
       "norm_label": "settingspersistkeys"
     },
     {
@@ -6030,7 +6260,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "src_slices_settingsslice_getpersistablesettings",
-      "community": 6,
+      "community": 46,
       "norm_label": "getpersistablesettings()"
     },
     {
@@ -6040,7 +6270,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "src_slices_settingsslice_initialstate",
-      "community": 6,
+      "community": 19,
       "norm_label": "initialstate"
     },
     {
@@ -6050,7 +6280,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "src_slices_settingsslice_settingsslice",
-      "community": 6,
+      "community": 19,
       "norm_label": "settingsslice"
     },
     {
@@ -6120,7 +6350,7 @@
       "source_location": "L140",
       "_origin": "ast",
       "id": "src_slices_settingsslice_selectavatarurl",
-      "community": 6,
+      "community": 19,
       "norm_label": "selectavatarurl()"
     },
     {
@@ -6140,7 +6370,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_slices_streakslice_fetchdailystreakstats",
-      "community": 1,
+      "community": 44,
       "norm_label": "fetchdailystreakstats"
     },
     {
@@ -6190,7 +6420,7 @@
       "source_location": "L166",
       "_origin": "ast",
       "id": "src_slices_streakslice_selectglobalstreak",
-      "community": 44,
+      "community": 8,
       "norm_label": "selectglobalstreak"
     },
     {
@@ -6200,7 +6430,7 @@
       "source_location": "L171",
       "_origin": "ast",
       "id": "src_slices_streakslice_selectglobalmaxstreak",
-      "community": 44,
+      "community": 8,
       "norm_label": "selectglobalmaxstreak"
     },
     {
@@ -6220,7 +6450,7 @@
       "source_location": "L182",
       "_origin": "ast",
       "id": "src_slices_streakslice_selectdeckstreakbyid",
-      "community": 44,
+      "community": 42,
       "norm_label": "selectdeckstreakbyid()"
     },
     {
@@ -6350,7 +6580,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_slices_userslice_fetchuserprofile",
-      "community": 11,
+      "community": 32,
       "norm_label": "fetchuserprofile"
     },
     {
@@ -6370,7 +6600,7 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "src_slices_userslice_recordimportedcards",
-      "community": 2,
+      "community": 4,
       "norm_label": "recordimportedcards"
     },
     {
@@ -6450,7 +6680,7 @@
       "source_location": "L190",
       "_origin": "ast",
       "id": "src_slices_userslice_selectisprouser",
-      "community": 9,
+      "community": 32,
       "norm_label": "selectisprouser()"
     },
     {
@@ -6624,13 +6854,63 @@
       "norm_label": "ja()"
     },
     {
+      "label": "avatar.js",
+      "file_type": "code",
+      "source_file": "src/utils/avatar.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_utils_avatar",
+      "community": 2,
+      "norm_label": "avatar.js"
+    },
+    {
+      "label": "PRESET_AVATARS",
+      "file_type": "code",
+      "source_file": "src/utils/avatar.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_utils_avatar_preset_avatars",
+      "community": 2,
+      "norm_label": "preset_avatars"
+    },
+    {
+      "label": "allowedAvatar()",
+      "file_type": "code",
+      "source_file": "src/utils/avatar.js",
+      "source_location": "L14",
+      "_origin": "ast",
+      "id": "src_utils_avatar_allowedavatar",
+      "community": 2,
+      "norm_label": "allowedavatar()"
+    },
+    {
+      "label": "avatar.test.js",
+      "file_type": "code",
+      "source_file": "src/utils/avatar.test.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_utils_avatar_test",
+      "community": 2,
+      "norm_label": "avatar.test.js"
+    },
+    {
+      "label": "preset()",
+      "file_type": "code",
+      "source_file": "src/utils/avatar.test.js",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "src_utils_avatar_test_preset",
+      "community": 2,
+      "norm_label": "preset()"
+    },
+    {
       "label": "cardMastery.js",
       "file_type": "code",
       "source_file": "src/utils/cardMastery.js",
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_cardmastery",
-      "community": 5,
+      "community": 1,
       "norm_label": "cardmastery.js"
     },
     {
@@ -6640,7 +6920,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_cardmastery_mastery_stages",
-      "community": 5,
+      "community": 1,
       "norm_label": "mastery_stages"
     },
     {
@@ -6650,7 +6930,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "src_utils_cardmastery_stage_labels",
-      "community": 5,
+      "community": 1,
       "norm_label": "stage_labels"
     },
     {
@@ -6660,7 +6940,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_utils_cardmastery_stage_descriptions",
-      "community": 5,
+      "community": 1,
       "norm_label": "stage_descriptions"
     },
     {
@@ -6670,7 +6950,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_utils_cardmastery_mastery_thresholds",
-      "community": 5,
+      "community": 1,
       "norm_label": "mastery_thresholds"
     },
     {
@@ -6680,7 +6960,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_utils_cardmastery_getmasterystage",
-      "community": 5,
+      "community": 1,
       "norm_label": "getmasterystage()"
     },
     {
@@ -6690,7 +6970,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_utils_cardmastery_getmasteryprogress",
-      "community": 5,
+      "community": 1,
       "norm_label": "getmasteryprogress()"
     },
     {
@@ -6700,7 +6980,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_utils_cardmastery_getmasterysummary",
-      "community": 5,
+      "community": 1,
       "norm_label": "getmasterysummary()"
     },
     {
@@ -6710,7 +6990,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_cardutils",
-      "community": 1,
+      "community": 42,
       "norm_label": "cardutils.js"
     },
     {
@@ -6720,7 +7000,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "src_utils_cardutils_schedulestatus",
-      "community": 1,
+      "community": 42,
       "norm_label": "schedulestatus()"
     },
     {
@@ -6730,7 +7010,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_utils_cardutils_getcardstatus",
-      "community": 1,
+      "community": 42,
       "norm_label": "getcardstatus()"
     },
     {
@@ -6850,7 +7130,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_datehelper_getusertimezone",
-      "community": 1,
+      "community": 42,
       "norm_label": "getusertimezone()"
     },
     {
@@ -6920,7 +7200,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_demomode",
-      "community": 2,
+      "community": 41,
       "norm_label": "demomode.js"
     },
     {
@@ -6930,7 +7210,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_utils_demomode_now",
-      "community": 2,
+      "community": 41,
       "norm_label": "now"
     },
     {
@@ -6940,7 +7220,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_utils_demomode_dateoffset",
-      "community": 2,
+      "community": 41,
       "norm_label": "dateoffset()"
     },
     {
@@ -6950,7 +7230,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_utils_demomode_demoactivityrows",
-      "community": 2,
+      "community": 41,
       "norm_label": "demoactivityrows"
     },
     {
@@ -6960,7 +7240,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "src_utils_demomode_demoprofile",
-      "community": 2,
+      "community": 41,
       "norm_label": "demoprofile"
     },
     {
@@ -6970,7 +7250,7 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "src_utils_demomode_demosession",
-      "community": 2,
+      "community": 41,
       "norm_label": "demosession"
     },
     {
@@ -6980,7 +7260,7 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "src_utils_demomode_demodecks",
-      "community": 2,
+      "community": 41,
       "norm_label": "demodecks"
     },
     {
@@ -6990,7 +7270,7 @@
       "source_location": "L144",
       "_origin": "ast",
       "id": "src_utils_demomode_baseprogress",
-      "community": 2,
+      "community": 41,
       "norm_label": "baseprogress"
     },
     {
@@ -7000,7 +7280,7 @@
       "source_location": "L154",
       "_origin": "ast",
       "id": "src_utils_demomode_democards",
-      "community": 1,
+      "community": 42,
       "norm_label": "democards"
     },
     {
@@ -7010,7 +7290,7 @@
       "source_location": "L269",
       "_origin": "ast",
       "id": "src_utils_demomode_demostreakrows",
-      "community": 2,
+      "community": 41,
       "norm_label": "demostreakrows"
     },
     {
@@ -7030,7 +7310,7 @@
       "source_location": "L294",
       "_origin": "ast",
       "id": "src_utils_demomode_isdemosession",
-      "community": 6,
+      "community": 32,
       "norm_label": "isdemosession()"
     },
     {
@@ -7040,7 +7320,7 @@
       "source_location": "L297",
       "_origin": "ast",
       "id": "src_utils_demomode_isdemomodeenabled",
-      "community": 6,
+      "community": 19,
       "norm_label": "isdemomodeenabled()"
     },
     {
@@ -7132,6 +7412,16 @@
       "id": "src_utils_getrecentdays_getrecentdays",
       "community": 46,
       "norm_label": "getrecentdays()"
+    },
+    {
+      "label": "links.js",
+      "file_type": "code",
+      "source_file": "src/utils/links.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_utils_links",
+      "community": 6,
+      "norm_label": "links.js"
     },
     {
       "label": "nativeBilling.js",
@@ -7380,7 +7670,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_removedeck",
-      "community": 9,
+      "community": 42,
       "norm_label": "removedeck.js"
     },
     {
@@ -7390,7 +7680,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_utils_removedeck_run",
-      "community": 9,
+      "community": 42,
       "norm_label": "run()"
     },
     {
@@ -7400,7 +7690,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_utils_removedeck_setofficialdeckhidden",
-      "community": 9,
+      "community": 42,
       "norm_label": "setofficialdeckhidden()"
     },
     {
@@ -7410,7 +7700,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_utils_removedeck_removedeck",
-      "community": 9,
+      "community": 42,
       "norm_label": "removedeck()"
     },
     {
@@ -7420,7 +7710,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_removedeck_test",
-      "community": 9,
+      "community": 42,
       "norm_label": "removedeck.test.js"
     },
     {
@@ -7510,7 +7800,7 @@
       "source_location": "L111",
       "_origin": "ast",
       "id": "src_utils_srs_canmarkknown",
-      "community": 1,
+      "community": 42,
       "norm_label": "canmarkknown()"
     },
     {
@@ -7570,7 +7860,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_utils_supabaseclient",
-      "community": 2,
+      "community": 42,
       "norm_label": "supabaseclient.js"
     },
     {
@@ -7580,7 +7870,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "src_utils_supabaseclient_supabase",
-      "community": 2,
+      "community": 42,
       "norm_label": "supabase"
     },
     {
@@ -8084,6 +8374,116 @@
       "norm_label": "json()"
     },
     {
+      "label": "index.ts",
+      "file_type": "code",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "supabase_functions_withdraw_purchase_index",
+      "community": 12,
+      "norm_label": "index.ts"
+    },
+    {
+      "label": "CORS",
+      "file_type": "code",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "supabase_functions_withdraw_purchase_index_cors",
+      "community": 12,
+      "norm_label": "cors"
+    },
+    {
+      "label": "stripe",
+      "file_type": "code",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L15",
+      "_origin": "ast",
+      "id": "supabase_functions_withdraw_purchase_index_stripe",
+      "community": 12,
+      "norm_label": "stripe"
+    },
+    {
+      "label": "admin",
+      "file_type": "code",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L19",
+      "_origin": "ast",
+      "id": "supabase_functions_withdraw_purchase_index_admin",
+      "community": 12,
+      "norm_label": "admin"
+    },
+    {
+      "label": "SMTP_PORT",
+      "file_type": "code",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L23",
+      "_origin": "ast",
+      "id": "supabase_functions_withdraw_purchase_index_smtp_port",
+      "community": 12,
+      "norm_label": "smtp_port"
+    },
+    {
+      "label": "json()",
+      "file_type": "code",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L25",
+      "_origin": "ast",
+      "id": "supabase_functions_withdraw_purchase_index_json",
+      "community": 12,
+      "norm_label": "json()"
+    },
+    {
+      "label": "Purchase",
+      "file_type": "code",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L31",
+      "_origin": "ast",
+      "id": "supabase_functions_withdraw_purchase_index_purchase",
+      "community": 12,
+      "norm_label": "purchase"
+    },
+    {
+      "label": "save()",
+      "file_type": "code",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L44",
+      "_origin": "ast",
+      "id": "supabase_functions_withdraw_purchase_index_save",
+      "community": 12,
+      "norm_label": "save()"
+    },
+    {
+      "label": "refund()",
+      "file_type": "code",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L49",
+      "_origin": "ast",
+      "id": "supabase_functions_withdraw_purchase_index_refund",
+      "community": 12,
+      "norm_label": "refund()"
+    },
+    {
+      "label": "endAndRefund()",
+      "file_type": "code",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L59",
+      "_origin": "ast",
+      "id": "supabase_functions_withdraw_purchase_index_endandrefund",
+      "community": 12,
+      "norm_label": "endandrefund()"
+    },
+    {
+      "label": "receipt()",
+      "file_type": "code",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L87",
+      "_origin": "ast",
+      "id": "supabase_functions_withdraw_purchase_index_receipt",
+      "community": 12,
+      "norm_label": "receipt()"
+    },
+    {
       "label": "tailwind.config.js",
       "file_type": "code",
       "source_file": "tailwind.config.js",
@@ -8427,7 +8827,7 @@
       "label": "Table `daily_deck_stats`",
       "file_type": "document",
       "source_file": "sql/schema.md",
-      "source_location": "L143",
+      "source_location": "L144",
       "_origin": "ast",
       "id": "sql_schema_table_daily_deck_stats",
       "community": 13,
@@ -8437,9 +8837,9 @@
       "label": "Columns",
       "file_type": "document",
       "source_file": "sql/schema.md",
-      "source_location": "L145",
+      "source_location": "L146",
       "_origin": "ast",
-      "id": "sql_schema_columns_145",
+      "id": "sql_schema_columns_146",
       "community": 13,
       "norm_label": "columns"
     }
@@ -8995,7 +9395,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Settings/components/AvatarPick.jsx",
-      "source_location": "L80",
+      "source_location": "L76",
       "weight": 1.0,
       "source": "src_components_settings_components_avatarpick_avatarpick",
       "target": "package_dependencies_react"
@@ -9984,17 +10384,6 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "src/App.test.js",
-      "source_location": "L2",
-      "weight": 1.0,
-      "source": "src_app_test",
-      "target": "src_app",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
       "source_file": "src/index.js",
       "source_location": "L5",
       "weight": 1.0,
@@ -10165,17 +10554,6 @@
       "weight": 1.0,
       "source": "src_app_app",
       "target": "src_utils_demomode_isdemosession",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/App.test.js",
-      "source_location": "L2",
-      "weight": 1.0,
-      "source": "src_app_test",
-      "target": "src_app_app",
       "confidence_score": 1.0
     },
     {
@@ -10421,7 +10799,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L168",
+      "source_location": "L178",
       "weight": 1.0,
       "source": "src_hooks_useauth_useauth",
       "target": "src_app_store_resetalluserstate"
@@ -11713,7 +12091,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/components/Import/views/BrowseDecksView.jsx",
-      "source_location": "L187",
+      "source_location": "L201",
       "weight": 1.0,
       "source": "src_components_import_views_browsedecksview_browsedecksview",
       "target": "src_components_activity_views_activitypage_test_deck"
@@ -13282,7 +13660,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/DeckDetails/components/DeckMetaEditor.jsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "source": "src_components_deckdetails_components_deckmetaeditor",
       "target": "src_components_deckdetails_components_deckmetaeditor_c_languages",
@@ -13292,7 +13670,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/DeckDetails/components/DeckMetaEditor.jsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0,
       "source": "src_components_deckdetails_components_deckmetaeditor",
       "target": "src_components_deckdetails_components_deckmetaeditor_deckmetaeditor",
@@ -13302,10 +13680,32 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/DeckDetails/components/DeckMetaEditor.jsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "source": "src_components_deckdetails_components_deckmetaeditor",
       "target": "src_components_deckdetails_components_deckmetaeditor_firstgrapheme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/DeckDetails/components/DeckMetaEditor.jsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "src_components_deckdetails_components_deckmetaeditor",
+      "target": "src_components_general_ui_legallinks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/DeckDetails/components/DeckMetaEditor.jsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "src_components_deckdetails_components_deckmetaeditor",
+      "target": "src_components_general_ui_legallinks_legallinks",
       "confidence_score": 1.0
     },
     {
@@ -13401,7 +13801,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/DeckDetails/components/DeckMetaEditor.jsx",
-      "source_location": "L262",
+      "source_location": "L263",
       "weight": 1.0,
       "source": "src_components_deckdetails_components_deckmetaeditor_deckmetaeditor",
       "target": "src_components_deckdetails_components_deckmetaeditor_firstgrapheme",
@@ -13413,7 +13813,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/components/DeckDetails/components/DeckMetaEditor.jsx",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0,
       "source": "src_components_deckdetails_components_deckmetaeditor_deckmetaeditor",
       "target": "src_slices_userslice_selectisprouser"
@@ -13424,7 +13824,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/DeckDetails/components/DeckMetaEditor.jsx",
-      "source_location": "L251",
+      "source_location": "L252",
       "weight": 1.0,
       "source": "src_components_deckdetails_components_deckmetaeditor_deckmetaeditor",
       "target": "src_utils_deckcover_getdeckcover"
@@ -16467,10 +16867,65 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/General/ui/AvatarDisplay.jsx",
-      "source_location": "L14",
+      "source_location": "L19",
       "weight": 1.0,
       "source": "src_components_general_ui_avatardisplay",
       "target": "src_components_general_ui_avatardisplay_avatardisplay",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/General/ui/AvatarDisplay.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_general_ui_avatardisplay",
+      "target": "src_slices_userslice",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/General/ui/AvatarDisplay.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_general_ui_avatardisplay",
+      "target": "src_slices_userslice_selectisprouser",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/General/ui/AvatarDisplay.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_general_ui_avatardisplay",
+      "target": "src_slices_userslice_selectuserprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/General/ui/AvatarDisplay.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_general_ui_avatardisplay",
+      "target": "src_utils_avatar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/General/ui/AvatarDisplay.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_general_ui_avatardisplay",
+      "target": "src_utils_avatar_allowedavatar",
       "confidence_score": 1.0
     },
     {
@@ -16505,6 +16960,39 @@
       "source": "src_components_settings_views_settingsview",
       "target": "src_components_general_ui_avatardisplay",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/components/General/ui/AvatarDisplay.jsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "src_components_general_ui_avatardisplay_avatardisplay",
+      "target": "src_slices_userslice_selectisprouser"
+    },
+    {
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/components/General/ui/AvatarDisplay.jsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "src_components_general_ui_avatardisplay_avatardisplay",
+      "target": "src_slices_userslice_selectuserprofile"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/General/ui/AvatarDisplay.jsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "src_components_general_ui_avatardisplay_avatardisplay",
+      "target": "src_utils_avatar_allowedavatar"
     },
     {
       "relation": "imports",
@@ -16779,6 +17267,17 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal",
+      "target": "src_components_general_ui_formfield",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/components/Login/components/LoginPage.jsx",
       "source_location": "L4",
       "weight": 1.0,
@@ -16801,6 +17300,17 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
+      "target": "src_components_general_ui_formfield",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/views/AccountEditView.jsx",
       "source_location": "L7",
       "weight": 1.0,
@@ -16816,6 +17326,28 @@
       "source_location": "L9",
       "weight": 1.0,
       "source": "src_components_import_components_newdeck",
+      "target": "src_components_general_ui_formfield_formfield",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal",
+      "target": "src_components_general_ui_formfield_formfield",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
       "target": "src_components_general_ui_formfield_formfield",
       "confidence_score": 1.0
     },
@@ -16889,6 +17421,28 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal",
+      "target": "src_components_general_ui_formfield_inputcls",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Import/components/ReportDeckModal.jsx",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal_reportdeckmodal",
+      "target": "src_components_general_ui_formfield_inputcls"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/components/Login/components/LoginPage.jsx",
       "source_location": "L4",
       "weight": 1.0,
@@ -16901,7 +17455,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Login/components/LoginPage.jsx",
-      "source_location": "L134",
+      "source_location": "L135",
       "weight": 1.0,
       "source": "src_components_login_components_loginpage_loginpage",
       "target": "src_components_general_ui_formfield_inputcls",
@@ -16927,6 +17481,28 @@
       "source_location": "L71",
       "weight": 1.0,
       "source": "src_components_login_components_resetpasswordpage_resetpasswordpage",
+      "target": "src_components_general_ui_formfield_inputcls"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
+      "target": "src_components_general_ui_formfield_inputcls",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L102",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_withdrawsection",
       "target": "src_components_general_ui_formfield_inputcls"
     },
     {
@@ -17108,7 +17684,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Login/components/LoginPage.jsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "src_components_login_components_loginpage",
       "target": "src_components_general_ui_languageswitcher",
@@ -17119,10 +17695,97 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Login/components/LoginPage.jsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "src_components_login_components_loginpage",
       "target": "src_components_general_ui_languageswitcher_languageswitcher",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/General/ui/LegalLinks.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_general_ui_legallinks",
+      "target": "src_components_general_ui_legallinks_legallinks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/General/ui/LegalLinks.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_general_ui_legallinks",
+      "target": "src_utils_links",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Login/components/LoginPage.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_components_login_components_loginpage",
+      "target": "src_components_general_ui_legallinks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Paywall/PlansModal.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal",
+      "target": "src_components_general_ui_legallinks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/SettingsPage.jsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "src_components_settings_settingspage",
+      "target": "src_components_general_ui_legallinks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Login/components/LoginPage.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_components_login_components_loginpage",
+      "target": "src_components_general_ui_legallinks_legallinks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Paywall/PlansModal.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal",
+      "target": "src_components_general_ui_legallinks_legallinks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/SettingsPage.jsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "src_components_settings_settingspage",
+      "target": "src_components_general_ui_legallinks_legallinks",
       "confidence_score": 1.0
     },
     {
@@ -17300,6 +17963,17 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal",
+      "target": "src_components_general_ui_modaltemplate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/components/Import/views/QuickCreateView.jsx",
       "source_location": "L3",
       "weight": 1.0,
@@ -17312,7 +17986,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_components_general_ui_modaltemplate",
@@ -17326,6 +18000,17 @@
       "source_location": "L17",
       "weight": 1.0,
       "source": "src_components_settings_components_avatarpick",
+      "target": "src_components_general_ui_modaltemplate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
       "target": "src_components_general_ui_modaltemplate",
       "confidence_score": 1.0
     },
@@ -17344,6 +18029,17 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal",
+      "target": "src_components_general_ui_modaltemplate_modaltemplate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/components/Import/views/QuickCreateView.jsx",
       "source_location": "L3",
       "weight": 1.0,
@@ -17356,7 +18052,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_components_general_ui_modaltemplate_modaltemplate",
@@ -17370,6 +18066,17 @@
       "source_location": "L17",
       "weight": 1.0,
       "source": "src_components_settings_components_avatarpick",
+      "target": "src_components_general_ui_modaltemplate_modaltemplate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
       "target": "src_components_general_ui_modaltemplate_modaltemplate",
       "confidence_score": 1.0
     },
@@ -17892,6 +18599,134 @@
       "weight": 1.0,
       "source": "src_components_import_views_quickcreateview",
       "target": "src_components_import_components_newdeck_newdeck",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal",
+      "target": "src_components_import_components_reportdeckmodal_reportdeckmodal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal",
+      "target": "src_utils_supabaseclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal",
+      "target": "src_utils_supabaseclient_supabase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal_test",
+      "target": "src_components_import_components_reportdeckmodal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "src_components_import_views_importpublicdeck",
+      "target": "src_components_import_components_reportdeckmodal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal_test",
+      "target": "src_components_import_components_reportdeckmodal_reportdeckmodal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "src_components_import_views_importpublicdeck",
+      "target": "src_components_import_components_reportdeckmodal_reportdeckmodal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.test.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal_test",
+      "target": "src_components_import_components_reportdeckmodal_test_mockt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.test.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal_test",
+      "target": "src_components_import_components_reportdeckmodal_test_part",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.test.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal_test",
+      "target": "src_components_import_components_reportdeckmodal_test_theme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.test.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal_test",
+      "target": "src_utils_supabaseclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Import/components/ReportDeckModal.test.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_import_components_reportdeckmodal_test",
+      "target": "src_utils_supabaseclient_supabase",
       "confidence_score": 1.0
     },
     {
@@ -19044,7 +19879,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Import/views/BrowseDecksView.jsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "source": "src_components_import_views_browsedecksview_browsedecksview",
       "target": "src_components_import_views_browsedecksview_cleanquery",
@@ -19089,7 +19924,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Import/views/BrowseDecksView.jsx",
-      "source_location": "L99",
+      "source_location": "L113",
       "weight": 1.0,
       "source": "src_components_import_views_browsedecksview_browsedecksview",
       "target": "src_utils_plans_getremainingimports"
@@ -19100,7 +19935,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Import/views/BrowseDecksView.jsx",
-      "source_location": "L187",
+      "source_location": "L201",
       "weight": 1.0,
       "source": "src_components_import_views_browsedecksview_browsedecksview",
       "target": "src_utils_publicdecks_getdeckaction"
@@ -19109,7 +19944,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L42",
+      "source_location": "L43",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck",
       "target": "src_components_import_views_importpublicdeck_importpublicdeck",
@@ -19119,7 +19954,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck",
       "target": "src_components_import_views_importpublicdeck_loadcards",
@@ -19405,7 +20240,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L107",
+      "source_location": "L109",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck_importpublicdeck",
       "target": "src_components_import_views_importpublicdeck_loadcards",
@@ -19417,7 +20252,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L52",
+      "source_location": "L53",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck_importpublicdeck",
       "target": "src_context_authcontext_useauthcontext"
@@ -19428,7 +20263,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L69",
+      "source_location": "L71",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck_importpublicdeck",
       "target": "src_slices_deckslice_fetchdeckcounts"
@@ -19439,7 +20274,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L68",
+      "source_location": "L70",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck_importpublicdeck",
       "target": "src_slices_deckslice_fetchdecks"
@@ -19450,7 +20285,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck_importpublicdeck",
       "target": "src_slices_themeslice_selectactivetheme"
@@ -19461,7 +20296,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L79",
+      "source_location": "L81",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck_importpublicdeck",
       "target": "src_slices_userslice_fetchuserprofile"
@@ -19472,7 +20307,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L51",
+      "source_location": "L52",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck_importpublicdeck",
       "target": "src_slices_userslice_selectuserprofile"
@@ -19483,7 +20318,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L84",
+      "source_location": "L86",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck_importpublicdeck",
       "target": "src_utils_demomode_isdemosession"
@@ -19494,7 +20329,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L153",
+      "source_location": "L155",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck_importpublicdeck",
       "target": "src_utils_plans_getplanbyid"
@@ -19505,7 +20340,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L113",
+      "source_location": "L115",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck_importpublicdeck",
       "target": "src_utils_plans_getremainingimports"
@@ -19516,7 +20351,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Import/views/ImportPublicDeck.jsx",
-      "source_location": "L97",
+      "source_location": "L99",
       "weight": 1.0,
       "source": "src_components_import_views_importpublicdeck_importpublicdeck",
       "target": "src_utils_removedeck_setofficialdeckhidden"
@@ -19975,7 +20810,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Login/components/LoginPage.jsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "source": "src_components_login_components_loginpage",
       "target": "src_components_login_components_loginpage_loginpage",
@@ -20008,7 +20843,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Login/components/LoginPage.jsx",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0,
       "source": "src_components_login_components_loginpage_loginpage",
       "target": "src_components_login_hooks_uselogin_uselogin",
@@ -20505,7 +21340,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_components_paywall_plansmodal_plansmodal",
@@ -20538,7 +21373,29 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L7",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal",
+      "target": "src_hooks_uselifetimesoldout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Paywall/PlansModal.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal",
+      "target": "src_hooks_uselifetimesoldout_uselifetimesoldout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Paywall/PlansModal.jsx",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_hooks_useupgradetopro",
@@ -20549,7 +21406,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_hooks_useupgradetopro_useupgradetopro",
@@ -20560,7 +21417,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_lib_format",
@@ -20571,7 +21428,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_lib_format_formatpercent",
@@ -20582,7 +21439,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_lib_format_formatprice",
@@ -20593,7 +21450,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_slices_userslice",
@@ -20604,7 +21461,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_slices_userslice_selectsubscription",
@@ -20615,7 +21472,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_slices_userslice_selectuserprofile",
@@ -20626,7 +21483,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_utils_nativebilling",
@@ -20637,7 +21494,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal",
       "target": "src_utils_nativebilling_getnativeprices",
@@ -20647,8 +21504,19 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/components/Paywall/PlansModal.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal_test",
+      "target": "src_components_paywall_plansmodal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "source": "src_components_settings_components_subscriptionsection",
       "target": "src_components_paywall_plansmodal",
@@ -20660,7 +21528,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L30",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal_plansmodal",
+      "target": "src_hooks_uselifetimesoldout_uselifetimesoldout"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Paywall/PlansModal.jsx",
+      "source_location": "L33",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal_plansmodal",
       "target": "src_hooks_useupgradetopro_useupgradetopro"
@@ -20671,7 +21550,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L96",
+      "source_location": "L103",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal_plansmodal",
       "target": "src_lib_format_formatpercent"
@@ -20682,7 +21561,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L115",
+      "source_location": "L126",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal_plansmodal",
       "target": "src_lib_format_formatprice"
@@ -20693,7 +21572,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal_plansmodal",
       "target": "src_slices_userslice_selectsubscription"
@@ -20704,7 +21583,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L36",
+      "source_location": "L43",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal_plansmodal",
       "target": "src_slices_userslice_selectuserprofile"
@@ -20715,7 +21594,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Paywall/PlansModal.jsx",
-      "source_location": "L40",
+      "source_location": "L47",
       "weight": 1.0,
       "source": "src_components_paywall_plansmodal_plansmodal",
       "target": "src_utils_nativebilling_getnativeprices"
@@ -20724,11 +21603,74 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/components/Paywall/PlansModal.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal_test",
+      "target": "src_components_paywall_plansmodal_plansmodal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "source": "src_components_settings_components_subscriptionsection",
       "target": "src_components_paywall_plansmodal_plansmodal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Paywall/PlansModal.test.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal_test",
+      "target": "src_components_paywall_plansmodal_test_mockt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Paywall/PlansModal.test.js",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal_test",
+      "target": "src_components_paywall_plansmodal_test_part",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Paywall/PlansModal.test.js",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal_test",
+      "target": "src_components_paywall_plansmodal_test_theme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Paywall/PlansModal.test.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal_test",
+      "target": "src_utils_supabaseclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Paywall/PlansModal.test.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_paywall_plansmodal_test",
+      "target": "src_utils_supabaseclient_supabase",
       "confidence_score": 1.0
     },
     {
@@ -20889,7 +21831,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L110",
+      "source_location": "L112",
       "weight": 1.0,
       "source": "src_components_settings_settingspage",
       "target": "src_components_settings_settingspage_settingsaccountpage",
@@ -20899,7 +21841,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0,
       "source": "src_components_settings_settingspage",
       "target": "src_components_settings_settingspage_settingspage",
@@ -20910,7 +21852,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "source": "src_components_settings_settingspage",
       "target": "src_components_settings_views_subscriptionexpiryview",
@@ -20921,7 +21863,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "source": "src_components_settings_settingspage",
       "target": "src_components_settings_views_subscriptionexpiryview_subscriptionexpiryview",
@@ -20932,7 +21874,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "source": "src_components_settings_settingspage",
       "target": "src_hooks_useupgradetopro",
@@ -20943,7 +21885,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "source": "src_components_settings_settingspage",
       "target": "src_hooks_useupgradetopro_useupgradetopro",
@@ -20954,7 +21896,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "source": "src_components_settings_settingspage",
       "target": "src_slices_userslice",
@@ -20965,7 +21907,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "source": "src_components_settings_settingspage",
       "target": "src_slices_userslice_selectexpirystatus",
@@ -20976,7 +21918,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "source": "src_components_settings_settingspage",
       "target": "src_utils_demomode",
@@ -20987,7 +21929,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "source": "src_components_settings_settingspage",
       "target": "src_utils_demomode_isdemomodeenabled",
@@ -20999,7 +21941,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0,
       "source": "src_components_settings_settingspage_settingspage",
       "target": "src_hooks_useupgradetopro_useupgradetopro"
@@ -21010,7 +21952,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Settings/SettingsPage.jsx",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0,
       "source": "src_components_settings_settingspage_settingspage",
       "target": "src_utils_demomode_isdemomodeenabled"
@@ -21188,7 +22130,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/components/AvatarPick.jsx",
-      "source_location": "L65",
+      "source_location": "L61",
       "weight": 1.0,
       "source": "src_components_settings_components_avatarpick",
       "target": "src_components_settings_components_avatarpick_avatarpick",
@@ -21208,17 +22150,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/components/AvatarPick.jsx",
-      "source_location": "L22",
-      "weight": 1.0,
-      "source": "src_components_settings_components_avatarpick",
-      "target": "src_components_settings_components_avatarpick_preset_avatars",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/Settings/components/AvatarPick.jsx",
-      "source_location": "L56",
+      "source_location": "L52",
       "weight": 1.0,
       "source": "src_components_settings_components_avatarpick",
       "target": "src_components_settings_components_avatarpick_ring",
@@ -21228,7 +22160,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/components/AvatarPick.jsx",
-      "source_location": "L47",
+      "source_location": "L43",
       "weight": 1.0,
       "source": "src_components_settings_components_avatarpick",
       "target": "src_components_settings_components_avatarpick_sectiontitle",
@@ -21294,6 +22226,39 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/components/AvatarPick.jsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "src_components_settings_components_avatarpick",
+      "target": "src_utils_avatar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/AvatarPick.jsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "src_components_settings_components_avatarpick",
+      "target": "src_utils_avatar_allowedavatar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/AvatarPick.jsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "src_components_settings_components_avatarpick",
+      "target": "src_utils_avatar_preset_avatars",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/AvatarPick.jsx",
       "source_location": "L13",
       "weight": 1.0,
       "source": "src_components_settings_components_avatarpick",
@@ -21328,7 +22293,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Settings/components/AvatarPick.jsx",
-      "source_location": "L115",
+      "source_location": "L111",
       "weight": 1.0,
       "source": "src_components_settings_components_avatarpick_avatarpick",
       "target": "src_components_settings_hooks_usesettings_persistavatarstate"
@@ -21339,10 +22304,21 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src/components/Settings/components/AvatarPick.jsx",
-      "source_location": "L74",
+      "source_location": "L70",
       "weight": 1.0,
       "source": "src_components_settings_components_avatarpick_avatarpick",
       "target": "src_slices_userslice_selectisprouser"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Settings/components/AvatarPick.jsx",
+      "source_location": "L81",
+      "weight": 1.0,
+      "source": "src_components_settings_components_avatarpick_avatarpick",
+      "target": "src_utils_avatar_allowedavatar"
     },
     {
       "relation": "imports",
@@ -21872,10 +22848,76 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
-      "source_location": "L20",
+      "source_location": "L23",
       "weight": 1.0,
       "source": "src_components_settings_components_subscriptionsection",
       "target": "src_components_settings_components_subscriptionsection_subscriptionsection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "src_components_settings_components_subscriptionsection",
+      "target": "src_components_settings_components_withdrawsection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "src_components_settings_components_subscriptionsection",
+      "target": "src_components_settings_components_withdrawsection_withdrawsection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "src_components_settings_components_subscriptionsection",
+      "target": "src_data_plans",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "src_components_settings_components_subscriptionsection",
+      "target": "src_data_plans_plan",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "src_components_settings_components_subscriptionsection",
+      "target": "src_hooks_useupgradetopro",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "src_components_settings_components_subscriptionsection",
+      "target": "src_hooks_useupgradetopro_useupgradetopro",
       "confidence_score": 1.0
     },
     {
@@ -21916,7 +22958,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
-      "source_location": "L18",
+      "source_location": "L21",
       "weight": 1.0,
       "source": "src_components_settings_components_subscriptionsection",
       "target": "src_utils_plans",
@@ -21927,7 +22969,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
-      "source_location": "L18",
+      "source_location": "L21",
       "weight": 1.0,
       "source": "src_components_settings_components_subscriptionsection",
       "target": "src_utils_plans_expirycopy",
@@ -21972,7 +23014,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
-      "source_location": "L43",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "src_components_settings_components_subscriptionsection_subscriptionsection",
+      "target": "src_hooks_useupgradetopro_useupgradetopro"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
+      "source_location": "L47",
       "weight": 1.0,
       "source": "src_components_settings_components_subscriptionsection_subscriptionsection",
       "target": "src_slices_userslice_fetchuserprofile"
@@ -21983,7 +23036,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
-      "source_location": "L32",
+      "source_location": "L35",
       "weight": 1.0,
       "source": "src_components_settings_components_subscriptionsection_subscriptionsection",
       "target": "src_utils_plans_expirycopy"
@@ -21994,7 +23047,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
-      "source_location": "L31",
+      "source_location": "L34",
       "weight": 1.0,
       "source": "src_components_settings_components_subscriptionsection_subscriptionsection",
       "target": "src_utils_plans_getremainingimports"
@@ -22005,7 +23058,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
-      "source_location": "L110",
+      "source_location": "L137",
       "weight": 1.0,
       "source": "src_components_settings_components_subscriptionsection_subscriptionsection",
       "target": "src_utils_plans_hasunlimitedimports"
@@ -22016,7 +23069,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Settings/components/SubscriptionSection.jsx",
-      "source_location": "L30",
+      "source_location": "L33",
       "weight": 1.0,
       "source": "src_components_settings_components_subscriptionsection_subscriptionsection",
       "target": "src_utils_plans_normalizesubscription"
@@ -22107,6 +23160,240 @@
       "weight": 1.0,
       "source": "src_components_settings_components_themesection_themesection",
       "target": "src_slices_userslice_selectisprouser"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
+      "target": "src_components_settings_components_withdrawsection_withdrawsection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
+      "target": "src_context_authcontext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
+      "target": "src_context_authcontext_useauthcontext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
+      "target": "src_slices_userslice",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
+      "target": "src_slices_userslice_fetchuserprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
+      "target": "src_utils_supabaseclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection",
+      "target": "src_utils_supabaseclient_supabase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test",
+      "target": "src_components_settings_components_withdrawsection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test",
+      "target": "src_components_settings_components_withdrawsection_withdrawsection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_withdrawsection",
+      "target": "src_components_settings_components_withdrawsection_test_purchase"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_withdrawsection",
+      "target": "src_context_authcontext_useauthcontext"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Settings/components/WithdrawSection.jsx",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_withdrawsection",
+      "target": "src_slices_userslice_fetchuserprofile"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test",
+      "target": "src_components_settings_components_withdrawsection_test_at",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test",
+      "target": "src_components_settings_components_withdrawsection_test_mockdispatch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test",
+      "target": "src_components_settings_components_withdrawsection_test_mockt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test",
+      "target": "src_components_settings_components_withdrawsection_test_part",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test",
+      "target": "src_components_settings_components_withdrawsection_test_purchase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test",
+      "target": "src_components_settings_components_withdrawsection_test_show",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test",
+      "target": "src_components_settings_components_withdrawsection_test_theme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test",
+      "target": "src_utils_supabaseclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test",
+      "target": "src_utils_supabaseclient_supabase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Settings/components/WithdrawSection.test.js",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "src_components_settings_components_withdrawsection_test_purchase",
+      "target": "src_components_settings_components_withdrawsection_test_at",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -25783,7 +27070,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro",
       "target": "src_data_plans",
@@ -25860,7 +27147,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro",
       "target": "src_data_plans_plan_ids",
@@ -25945,7 +27232,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L23",
+      "source_location": "L25",
       "weight": 1.0,
       "source": "src_hooks_useauth",
       "target": "src_hooks_useauth_clearuserlocalstorage",
@@ -25955,7 +27242,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L43",
+      "source_location": "L45",
       "weight": 1.0,
       "source": "src_hooks_useauth",
       "target": "src_hooks_useauth_derivebaseusername",
@@ -25965,7 +27252,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L64",
+      "source_location": "L67",
       "weight": 1.0,
       "source": "src_hooks_useauth",
       "target": "src_hooks_useauth_ensureprofileexists",
@@ -25975,7 +27262,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L118",
+      "source_location": "L124",
       "weight": 1.0,
       "source": "src_hooks_useauth",
       "target": "src_hooks_useauth_useauth",
@@ -25997,7 +27284,29 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L10",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_hooks_useauth",
+      "target": "src_slices_userslice",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useAuth.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_hooks_useauth",
+      "target": "src_slices_userslice_fetchuserprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useAuth.js",
+      "source_location": "L11",
       "weight": 1.0,
       "source": "src_hooks_useauth",
       "target": "src_utils_demomode",
@@ -26008,7 +27317,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "source": "src_hooks_useauth",
       "target": "src_utils_demomode_demosession",
@@ -26019,7 +27328,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "source": "src_hooks_useauth",
       "target": "src_utils_demomode_isdemomodeenabled",
@@ -26030,7 +27339,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "source": "src_hooks_useauth",
       "target": "src_utils_demomode_isdemosession",
@@ -26041,10 +27350,21 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "source": "src_hooks_useauth",
       "target": "src_utils_demomode_setdemomodeenabled",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useAuth.js",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "src_hooks_useauth",
+      "target": "src_utils_links",
       "confidence_score": 1.0
     },
     {
@@ -26085,7 +27405,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L167",
+      "source_location": "L177",
       "weight": 1.0,
       "source": "src_hooks_useauth_useauth",
       "target": "src_hooks_useauth_clearuserlocalstorage",
@@ -26096,7 +27416,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L81",
+      "source_location": "L84",
       "weight": 1.0,
       "source": "src_hooks_useauth_ensureprofileexists",
       "target": "src_hooks_useauth_derivebaseusername",
@@ -26107,7 +27427,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L181",
+      "source_location": "L191",
       "weight": 1.0,
       "source": "src_hooks_useauth_useauth",
       "target": "src_hooks_useauth_ensureprofileexists",
@@ -26129,7 +27449,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.test.js",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "source": "src_hooks_useauth_test_probe",
       "target": "src_hooks_useauth_useauth",
@@ -26141,7 +27461,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L135",
+      "source_location": "L192",
+      "weight": 1.0,
+      "source": "src_hooks_useauth_useauth",
+      "target": "src_slices_userslice_fetchuserprofile"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/hooks/useAuth.js",
+      "source_location": "L142",
       "weight": 1.0,
       "source": "src_hooks_useauth_useauth",
       "target": "src_utils_demomode_isdemomodeenabled"
@@ -26152,7 +27483,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L405",
+      "source_location": "L411",
       "weight": 1.0,
       "source": "src_hooks_useauth_useauth",
       "target": "src_utils_demomode_isdemosession"
@@ -26163,7 +27494,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/hooks/useAuth.js",
-      "source_location": "L410",
+      "source_location": "L416",
       "weight": 1.0,
       "source": "src_hooks_useauth_useauth",
       "target": "src_utils_demomode_setdemomodeenabled"
@@ -26192,7 +27523,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.test.js",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "source": "src_hooks_useauth_test",
       "target": "src_hooks_useauth_test_probe",
@@ -26202,7 +27533,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.test.js",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0,
       "source": "src_hooks_useauth_test",
       "target": "src_hooks_useauth_test_run",
@@ -26212,7 +27543,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useAuth.test.js",
-      "source_location": "L34",
+      "source_location": "L98",
       "weight": 1.0,
       "source": "src_hooks_useauth_test",
       "target": "src_hooks_useauth_test_unsubscribe",
@@ -26955,8 +28286,94 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useLifetimeSoldOut.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_hooks_uselifetimesoldout",
+      "target": "src_hooks_uselifetimesoldout_islifetimesoldout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useLifetimeSoldOut.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "src_hooks_uselifetimesoldout",
+      "target": "src_hooks_uselifetimesoldout_uselifetimesoldout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useLifetimeSoldOut.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_hooks_uselifetimesoldout",
+      "target": "src_utils_supabaseclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useLifetimeSoldOut.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_hooks_uselifetimesoldout",
+      "target": "src_utils_supabaseclient_supabase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L13",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_hooks_useupgradetopro",
+      "target": "src_hooks_uselifetimesoldout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useLifetimeSoldOut.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "src_hooks_uselifetimesoldout_uselifetimesoldout",
+      "target": "src_hooks_uselifetimesoldout_islifetimesoldout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpgradeToPro.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_hooks_useupgradetopro",
+      "target": "src_hooks_uselifetimesoldout_islifetimesoldout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/hooks/useUpgradeToPro.js",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "src_hooks_useupgradetopro_useupgradetopro",
+      "target": "src_hooks_uselifetimesoldout_islifetimesoldout"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpgradeToPro.js",
+      "source_location": "L16",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro",
       "target": "src_hooks_useupgradetopro_purchasable",
@@ -26966,7 +28383,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L15",
+      "source_location": "L18",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro",
       "target": "src_hooks_useupgradetopro_useupgradetopro",
@@ -26977,7 +28394,29 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L5",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_hooks_useupgradetopro",
+      "target": "src_slices_userslice",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpgradeToPro.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_hooks_useupgradetopro",
+      "target": "src_slices_userslice_selectuserprofile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpgradeToPro.js",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro",
       "target": "src_utils_nativebilling",
@@ -26988,7 +28427,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L5",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro",
       "target": "src_utils_nativebilling_isnativebilling",
@@ -26999,7 +28438,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L5",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro",
       "target": "src_utils_nativebilling_purchasenative",
@@ -27010,7 +28449,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L5",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro",
       "target": "src_utils_nativebilling_restorenative",
@@ -27021,7 +28460,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro",
       "target": "src_utils_supabaseclient",
@@ -27032,7 +28471,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro",
       "target": "src_utils_supabaseclient_supabase",
@@ -27044,10 +28483,21 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L32",
+      "source_location": "L39",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro_useupgradetopro",
       "target": "src_hooks_useupgradetopro_purchasable"
+    },
+    {
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/hooks/useUpgradeToPro.js",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "src_hooks_useupgradetopro_useupgradetopro",
+      "target": "src_slices_userslice_selectuserprofile"
     },
     {
       "relation": "calls",
@@ -27055,7 +28505,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L40",
+      "source_location": "L23",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro_useupgradetopro",
       "target": "src_utils_nativebilling_isnativebilling"
@@ -27066,7 +28516,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L46",
+      "source_location": "L57",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro_useupgradetopro",
       "target": "src_utils_nativebilling_purchasenative"
@@ -27077,7 +28527,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/hooks/useUpgradeToPro.js",
-      "source_location": "L123",
+      "source_location": "L134",
       "weight": 1.0,
       "source": "src_hooks_useupgradetopro_useupgradetopro",
       "target": "src_utils_nativebilling_restorenative"
@@ -29707,6 +31157,80 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "src/utils/avatar.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "src_utils_avatar",
+      "target": "src_utils_avatar_allowedavatar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/avatar.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_utils_avatar",
+      "target": "src_utils_avatar_preset_avatars",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/avatar.test.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_utils_avatar_test",
+      "target": "src_utils_avatar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/utils/avatar.js",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "src_utils_avatar_allowedavatar",
+      "target": "src_utils_avatar_preset_avatars"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/avatar.test.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_utils_avatar_test",
+      "target": "src_utils_avatar_preset_avatars",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/avatar.test.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_utils_avatar_test",
+      "target": "src_utils_avatar_allowedavatar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/avatar.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_utils_avatar_test",
+      "target": "src_utils_avatar_test_preset",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "src/utils/cardMastery.js",
       "source_location": "L38",
       "weight": 1.0,
@@ -31528,6 +33052,117 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "supabase_functions_withdraw_purchase_index",
+      "target": "supabase_functions_withdraw_purchase_index_admin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "supabase_functions_withdraw_purchase_index",
+      "target": "supabase_functions_withdraw_purchase_index_cors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "supabase_functions_withdraw_purchase_index",
+      "target": "supabase_functions_withdraw_purchase_index_endandrefund",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "supabase_functions_withdraw_purchase_index",
+      "target": "supabase_functions_withdraw_purchase_index_json",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "supabase_functions_withdraw_purchase_index",
+      "target": "supabase_functions_withdraw_purchase_index_purchase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "supabase_functions_withdraw_purchase_index",
+      "target": "supabase_functions_withdraw_purchase_index_receipt",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "supabase_functions_withdraw_purchase_index",
+      "target": "supabase_functions_withdraw_purchase_index_refund",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "supabase_functions_withdraw_purchase_index",
+      "target": "supabase_functions_withdraw_purchase_index_save",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "supabase_functions_withdraw_purchase_index",
+      "target": "supabase_functions_withdraw_purchase_index_smtp_port",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "supabase_functions_withdraw_purchase_index",
+      "target": "supabase_functions_withdraw_purchase_index_stripe",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "supabase/functions/withdraw-purchase/index.ts",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "supabase_functions_withdraw_purchase_index_endandrefund",
+      "target": "supabase_functions_withdraw_purchase_index_refund",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "AGENTS.md",
       "source_location": "L1",
       "weight": 1.0,
@@ -31719,7 +33354,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "sql/schema.md",
-      "source_location": "L143",
+      "source_location": "L144",
       "weight": 1.0,
       "source": "sql_schema",
       "target": "sql_schema_table_daily_deck_stats",
@@ -31829,13 +33464,13 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "sql/schema.md",
-      "source_location": "L145",
+      "source_location": "L146",
       "weight": 1.0,
       "source": "sql_schema_table_daily_deck_stats",
-      "target": "sql_schema_columns_145",
+      "target": "sql_schema_columns_146",
       "confidence_score": 1.0
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a941a07bc86741109e00a1fe12757237a293292c"
+  "built_at_commit": "36057b305e3cb704c4fba478e36fb9b9df298138"
 }
