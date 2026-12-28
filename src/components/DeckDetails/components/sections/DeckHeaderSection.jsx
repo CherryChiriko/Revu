@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { getDeckCover } from "../../../../utils/deckCover";
 import { useDispatch } from "react-redux";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTags } from "@fortawesome/free-solid-svg-icons";
+import { faCircleCheck, faTags } from "@fortawesome/free-solid-svg-icons";
 import { DeckMenu } from "../../../DeckMenu/components/DeckMenu";
 import DeckDelete from "../../../DeckMenu/components/DeckDelete";
 import DeckMetaEditor from "../DeckMetaEditor";
@@ -17,6 +17,8 @@ export default function DeckHeaderSection({
   deckId,
   activeTheme,
   onDeckDeleted,
+  isModified,
+  children, // study buttons, bottom right
 }) {
   const { t } = useTranslation();
   const gradientFrom = activeTheme?.gradients?.from || "from-indigo-500";
@@ -62,6 +64,18 @@ export default function DeckHeaderSection({
               className={`${activeTheme.text.accent1} font-semibold text-[10px] md:text-xs uppercase tracking-wider`}
             >
               {t("deckDetails.title")}
+              {(deck?.is_linked || deck?.is_official) && (
+                <span
+                  className={`ml-2 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 normal-case tracking-normal ${activeTheme.border.secondary}`}
+                >
+                  <FontAwesomeIcon icon={faCircleCheck} />
+                  {t(
+                    isModified
+                      ? "deckDetails.shared.modified"
+                      : "import.browse.official",
+                  )}
+                </span>
+              )}
             </p>
           )}
 
@@ -144,6 +158,10 @@ export default function DeckHeaderSection({
           </div>
         )}
       </div>
+
+      {!isEditingMeta && children && (
+        <div className="mt-4 sm:flex sm:justify-end">{children}</div>
+      )}
 
       {deleteError && (
         <p role="alert" className="mt-3 text-sm text-red-500">

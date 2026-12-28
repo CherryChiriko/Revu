@@ -503,7 +503,7 @@
     "continue": "Reprendre l’apprentissage",
     "browse": "Parcourir",
     "noDecks": "Aucun paquet pour l’instant",
-    "createDeck": "Créer un paquet"
+    "createDeck": "Créer ou importer un paquet"
   },
   "activity": {
     "description": "Vos jours d’étude, vos séries et la progression de vos cartes.",
@@ -883,8 +883,8 @@
     "bulkPauseFailed": "Impossible de mettre en pause ou de reprendre les cartes sélectionnées.",
     "bulkDeleteFailed": "Impossible de supprimer les cartes sélectionnées.",
     "shared": {
-      "info": "Paquet officiel Revu : les cartes sont partagées, votre progression vous appartient. Pour modifier les cartes, créez une copie depuis Import.",
-      "progress": "{{unlocked, number}} cartes ajoutées sur {{total, number}}",
+      "modified": "Officiel · Modifié",
+      "incomplete": "Paquet incomplet : {{unlocked, number}}/{{total, number}} cartes ajoutées",
       "addMore": "Ajouter des cartes"
     }
   },

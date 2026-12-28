@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { supabase } from "../../../utils/supabaseClient";
 import { fetchCardsPage } from "../../../slices/cardSlice";
 import { fetchDeckCounts, selectDecks } from "../../../slices/deckSlice";
-import { CHUNK_SIZE } from "../../../utils/constants";
+import { CHUNK_SIZE, PROGRESS } from "../../../utils/constants";
 import { selectUserProfile } from "../../../slices/userSlice";
 
 export function useDeckDetails(deckId) {
@@ -19,6 +19,22 @@ export function useDeckDetails(deckId) {
     selectDecks(s).find((d) => d.deck_id === deckId || d.id === deckId),
   );
   const profile = useSelector(selectUserProfile);
+
+  // Edits this user made to an official deck, on any page (sql/card_edits_migration.sql)
+  const [hasSavedEdits, setHasSavedEdits] = useState(false);
+  useEffect(() => {
+    if (!deck?.is_linked || !userId) return;
+    supabase
+      .from(PROGRESS[deck.study_mode || "A"])
+      .select("card_id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("deck_id", deck.id)
+      .not("card_edits", "is", null)
+      .then(({ count }) => setHasSavedEdits(count > 0));
+  }, [deck?.id, deck?.is_linked, deck?.study_mode, userId]);
+  const isModified =
+    hasSavedEdits ||
+    Object.values(cardsByPage).flat().some((c) => c.card_edits);
 
   const totalCardCount = Number(deck?.cards_count || 0);
   const totalPages = Math.max(0, Math.ceil(totalCardCount / CHUNK_SIZE));
@@ -173,6 +189,7 @@ export function useDeckDetails(deckId) {
 
   return {
     deck,
+    isModified,
     userId,
     filter,
     setFilter,

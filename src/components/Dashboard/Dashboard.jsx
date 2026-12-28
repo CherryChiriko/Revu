@@ -231,7 +231,7 @@ const Dashboard = () => {
                 </p>
                 <button
                   onClick={() => navigate("/decks")}
-                  className={`px-5 py-2 md:px-6 md:py-2 rounded-full text-sm font-semibold ${activeTheme.button.primary}`}
+                  className={`px-5 py-2 md:px-6 md:py-2 rounded-full text-sm font-semibold text-white ${activeTheme.button.primary}`}
                 >
                   {t("dashboard.createDeck")}
                 </button>

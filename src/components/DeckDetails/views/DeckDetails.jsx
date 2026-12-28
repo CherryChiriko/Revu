@@ -176,20 +176,22 @@ export default function DeckDetails({ activeTheme }) {
           deckId={deckId}
           activeTheme={activeTheme}
           onDeckDeleted={() => navigate(-1)}
-        />
-
-        {(study.showLearn || study.showReview) && (
-          <DeckActions
-            deck={state.deck}
-            activeTheme={activeTheme}
-            showLearn={study.showLearn}
-            showReview={study.showReview}
-            handleAction={study.handleAction}
-            due={study.counts.due}
-            isCharacterMode={studyMode === "C"}
-            onOpenPlans={() => setShowPlans(true)}
-          />
-        )}
+          isModified={state.isModified}
+        >
+          {(study.showLearn || study.showReview) && (
+            <DeckActions
+              prominent
+              deck={state.deck}
+              activeTheme={activeTheme}
+              showLearn={study.showLearn}
+              showReview={study.showReview}
+              handleAction={study.handleAction}
+              due={study.counts.due}
+              isCharacterMode={studyMode === "C"}
+              onOpenPlans={() => setShowPlans(true)}
+            />
+          )}
+        </DeckHeaderSection>
 
         {state.deck.source_deck_id && (
           <SharedDeckNotice deck={state.deck} activeTheme={activeTheme} />
@@ -281,7 +283,7 @@ export default function DeckDetails({ activeTheme }) {
           progressTable={progressTable}
           onClose={() => setSelectedCard(null)}
           onUpdate={state.handleCardUpdate}
-          readOnly={isShared}
+          isShared={isShared}
           activeTheme={activeTheme}
         />
       )}

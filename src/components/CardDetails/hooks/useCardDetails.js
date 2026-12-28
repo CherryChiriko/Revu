@@ -15,6 +15,7 @@ export const useCardDetails = ({
   userId,
   studyMode,
   progressTable,
+  isShared = false, // card of an official deck: edits are saved for this user only
   onUpdate,
   onClose,
 }) => {
@@ -105,16 +106,38 @@ export const useCardDetails = ({
         }
       }
 
-      const { data: updatedData, error: dbError } = await supabase
-        .from(cardTable)
-        .update(payload)
-        .eq("id", targetCardId)
-        .select("*")
-        .single();
+      if (isShared) {
+        const changed = Object.fromEntries(
+          Object.entries(payload).filter(
+            ([key, value]) =>
+              JSON.stringify(value ?? null) !== JSON.stringify(card[key] ?? null),
+          ),
+        );
+        if ("front" in changed) changed.audioUrl = null; // it says the old word
+        if (Object.keys(changed).length) {
+          const card_edits = { ...card.card_edits, ...changed };
+          const { error: dbError } = await supabase
+            .from(progressTable)
+            .update({ card_edits })
+            .eq("user_id", userId)
+            .eq("card_id", targetCardId)
+            .select("card_id")
+            .single();
+          if (dbError) throw dbError;
+          await onUpdate({ ...card, ...changed, card_edits });
+        }
+      } else {
+        const { data: updatedData, error: dbError } = await supabase
+          .from(cardTable)
+          .update(payload)
+          .eq("id", targetCardId)
+          .select("*")
+          .single();
 
-      if (dbError) throw dbError;
+        if (dbError) throw dbError;
 
-      await onUpdate({ ...card, ...updatedData });
+        await onUpdate({ ...card, ...updatedData });
+      }
       setIsEditing(false);
     } catch (err) {
       console.error(err);

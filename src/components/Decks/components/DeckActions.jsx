@@ -56,6 +56,7 @@ export function DeckActions({
   activeTheme,
   due = 0,
   large = false,
+  prominent = false, // deck details banner
   isCharacterMode,
   onOpenPlans,
 }) {
@@ -96,6 +97,13 @@ export function DeckActions({
   const compactClasses =
     "h-7 px-2.5 rounded-full flex items-center gap-1.5 text-xs font-semibold";
 
+  const sizeClasses = large
+    ? largeClasses
+    : prominent
+    ? "flex-1 sm:flex-none h-12 px-4 sm:px-7 rounded-xl flex items-center justify-center gap-2 text-base font-bold shadow-md whitespace-nowrap"
+    : compactClasses;
+  const iconClasses = large ? "mr-2" : prominent ? "w-4 h-4" : "w-3 h-3";
+
   return (
     <>
       {large && (
@@ -129,17 +137,17 @@ export function DeckActions({
           })}
         </div>
       )}
-      <div className={large ? "mt-3 flex gap-3" : "flex flex-wrap gap-2"}>
+      <div className={large ? "mt-3 flex gap-3" : prominent ? "flex gap-3" : "flex flex-wrap gap-2"}>
         {showLearn && (
           <button
             onClick={(e) => onButtonClick(e, "learn")}
             className={`${activeTheme.button.primary} ${
               activeTheme.text.activeButton
-            } ${large ? largeClasses : compactClasses}`}
+            } ${sizeClasses}`}
           >
             <FontAwesomeIcon
               icon={faGraduationCap}
-              className={large ? "mr-2" : "w-3 h-3"}
+              className={iconClasses}
             />
             {t("decks.learn")}
           </button>
@@ -149,11 +157,11 @@ export function DeckActions({
             onClick={(e) => onButtonClick(e, "review")}
             className={`${activeTheme.button.accent} ${
               activeTheme.text.activeButton
-            } ${large ? largeClasses : compactClasses}`}
+            } ${sizeClasses}`}
           >
             <FontAwesomeIcon
               icon={faRedo}
-              className={large ? "mr-2" : "w-3 h-3"}
+              className={iconClasses}
             />
             {t("decks.review", { count: due })}
           </button>

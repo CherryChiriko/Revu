@@ -138,7 +138,7 @@ export function useQuickCreate(onClose) {
       // Shared deck: copy the cards this user has unlocked
       const progress = PROGRESS[mode];
       query = query
-        .select(`*, progress:${progress}!${progress}_card_id_fkey!inner(user_id)`)
+        .select(`*, progress:${progress}!${progress}_card_id_fkey!inner(*)`)
         .eq("progress.user_id", selectedDeck.user_id)
         .eq("progress.deck_id", deckId);
     } else {
@@ -146,7 +146,7 @@ export function useQuickCreate(onClose) {
     }
     const { data, error } = await query.order("created_at", { ascending: true });
     if (error) throw error;
-    return data ?? [];
+    return (data ?? []).map((card) => ({ ...card, ...card.progress?.[0]?.card_edits }));
   };
 
   // ── Build insert payload per clone type ───────────────────────────────────

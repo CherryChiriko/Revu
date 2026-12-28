@@ -503,7 +503,7 @@
     "continue": "Continue Learning",
     "browse": "Browse",
     "noDecks": "No decks yet",
-    "createDeck": "Create Deck"
+    "createDeck": "Create or import a deck"
   },
   "activity": {
     "description": "Your study days, streaks and card progress.",
@@ -883,8 +883,8 @@
     "bulkPauseFailed": "Could not pause or resume the selected cards.",
     "bulkDeleteFailed": "Could not delete the selected cards.",
     "shared": {
-      "info": "Official Revu deck: the cards are shared, your progress is yours. To edit the cards, make a copy from Import.",
-      "progress": "{{unlocked, number}} of {{total, number}} cards added",
+      "modified": "Official · Modified",
+      "incomplete": "Incomplete deck: {{unlocked, number}}/{{total, number}} cards added",
       "addMore": "Add more cards"
     }
   },

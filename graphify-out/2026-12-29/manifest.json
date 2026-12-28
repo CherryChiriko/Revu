@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/App.js": {
-    "mtime": 1798018281.1004467,
-    "ast_hash": "92c2ec7e8c523a97fd1e789d99420936",
+    "mtime": 1798498863.5121462,
+    "ast_hash": "e64f4267a5ebe58377f70e1862521707",
     "semantic_hash": ""
   },
   "src/app/store.js": {
@@ -65,8 +65,8 @@
     "semantic_hash": ""
   },
   "src/components/Dashboard/Dashboard.jsx": {
-    "mtime": 1798004470.711119,
-    "ast_hash": "27ad3d40af65d66ab515826b806eaabe",
+    "mtime": 1798450735.7785418,
+    "ast_hash": "5f8c4352b33459cf2cdb129832530d34",
     "semantic_hash": ""
   },
   "src/components/Dashboard/Heatmap.jsx": {
@@ -215,8 +215,8 @@
     "semantic_hash": ""
   },
   "src/components/General/ui/AvatarDisplay.jsx": {
-    "mtime": 1798435995.902311,
-    "ast_hash": "08192815b1475412869a43e6f1f07a28",
+    "mtime": 1798498863.5402653,
+    "ast_hash": "bf64944d7d9864a0ffd4f55038ec4a1a",
     "semantic_hash": ""
   },
   "src/components/General/ui/Bar.jsx": {
@@ -370,18 +370,18 @@
     "semantic_hash": ""
   },
   "src/components/Login/components/ResetPasswordPage.jsx": {
-    "mtime": 1797457768.9239502,
-    "ast_hash": "f3e3cc8677c8e13fc5b87c4f567a86ca",
+    "mtime": 1798498863.4715571,
+    "ast_hash": "bc92beff902776db99e5b868b9b4c956",
     "semantic_hash": ""
   },
   "src/components/Login/hooks/useLogin.js": {
-    "mtime": 1798016897.4576192,
-    "ast_hash": "d729df4f90eef643532648c00559614f",
+    "mtime": 1798498863.474845,
+    "ast_hash": "153d9610e9dd192303eb27d3774482dd",
     "semantic_hash": ""
   },
   "src/components/Login/hooks/useResetPassword.js": {
-    "mtime": 1797457768.9249508,
-    "ast_hash": "dc3d9a312fe61a1dc04e5cc7dec0aee9",
+    "mtime": 1798498863.4705427,
+    "ast_hash": "20a88944df48e211b9260904b90e16f9",
     "semantic_hash": ""
   },
   "src/components/Navbar/NavItem.jsx": {
@@ -410,8 +410,8 @@
     "semantic_hash": ""
   },
   "src/components/Settings/components/AvatarPick.jsx": {
-    "mtime": 1798435995.9036915,
-    "ast_hash": "4a8bd8576c4fb7a05ee6672b3b43b93b",
+    "mtime": 1798498863.5412645,
+    "ast_hash": "30111164519fdd56de002ffcf8455e25",
     "semantic_hash": ""
   },
   "src/components/Settings/components/AvatarSection.jsx": {
@@ -555,8 +555,8 @@
     "semantic_hash": ""
   },
   "src/hooks/useAuth.js": {
-    "mtime": 1798435995.898942,
-    "ast_hash": "7a6f77fb707d5e4774acaab607682bda",
+    "mtime": 1798498863.473833,
+    "ast_hash": "f1093d9fe4282f5ba9dbcf85eb6bbe2e",
     "semantic_hash": ""
   },
   "src/hooks/useDeckLiveSync.js": {
@@ -675,8 +675,8 @@
     "semantic_hash": ""
   },
   "src/utils/supabaseClient.js": {
-    "mtime": 1798281416.3420906,
-    "ast_hash": "10dc6e41f99c0e0ce750c82c265cc8dd",
+    "mtime": 1798498863.4680977,
+    "ast_hash": "d936562930b0e52169d129dacb1286b8",
     "semantic_hash": ""
   },
   "src/utils/xp.js": {
@@ -1250,13 +1250,13 @@
     "semantic_hash": ""
   },
   "src/locales/en.json": {
-    "mtime": 1798337555.8115642,
-    "ast_hash": "9b5b14ce87214538d870f24257bc3406",
+    "mtime": 1798498927.5806775,
+    "ast_hash": "c612c28cb3d22a49aa8988e3bde6c0d9",
     "semantic_hash": ""
   },
   "src/locales/fr.json": {
-    "mtime": 1798337555.8135626,
-    "ast_hash": "a21f5c52b681a1fa212b9340a19aa9b1",
+    "mtime": 1798498927.6063583,
+    "ast_hash": "9abe4ab4812fd1558439f883e1260631",
     "semantic_hash": ""
   },
   "sql/settings_enums_migration.sql": {
@@ -1532,6 +1532,21 @@
   "supabase/functions/withdraw-purchase/index.ts": {
     "mtime": 1798337555.5442274,
     "ast_hash": "c1eaaa97689c3b096d7478fbb965eea8",
+    "semantic_hash": ""
+  },
+  "src/components/General/ui/AvatarDisplay.test.js": {
+    "mtime": 1798498863.956959,
+    "ast_hash": "aac57f26046e09776148895842521335",
+    "semantic_hash": ""
+  },
+  "src/utils/recoveryLink.js": {
+    "mtime": 1798498863.074156,
+    "ast_hash": "6bf998a41d1d7e1f34e3eb374e98d78c",
+    "semantic_hash": ""
+  },
+  "src/utils/recoveryLink.test.js": {
+    "mtime": 1798498863.131935,
+    "ast_hash": "cd9336ebbd3f1250709f46374c380e6f",
     "semantic_hash": ""
   }
 }

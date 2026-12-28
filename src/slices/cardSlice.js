@@ -30,6 +30,7 @@ async function loadLinkedCards({ deck_id, study_mode, user_id, sessionMode, page
   return (data ?? []).map(({ progress: [progress], ...card }) => ({
     ...card,
     ...progress,
+    ...progress.card_edits, // this user's own changes (sql/card_edits_migration.sql)
     status: getCardStatus(progress),
     card_id: card.id,
   }));
