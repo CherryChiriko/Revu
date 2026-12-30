@@ -20,7 +20,6 @@ import { selectUserProfile, completeTutorial } from "../../../slices/userSlice";
 import { AddCardMenu } from "../components/AddCardMenu";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faArrowLeft,
   faCircleQuestion,
   faSquareCheck,
   faXmark,
@@ -161,20 +160,12 @@ export default function DeckDetails({ activeTheme }) {
       className={`min-h-dvh ${activeTheme.background.app} ${activeTheme.text.primary} w-full`}
     >
       <div className="relative max-w-5xl mx-auto px-3 md:px-4 py-4 md:py-6 space-y-3 md:space-y-4 pb-24">
-        {/* Back */}
-        <button
-          onClick={() => navigate(-1)}
-          className={`inline-flex items-center gap-2 text-xs md:text-sm font-semibold px-3 py-1.5 rounded-xl border transition-colors ${activeTheme.border.secondary} ${activeTheme.text.secondary} hover:${activeTheme.background.canvas}`}
-        >
-          <FontAwesomeIcon icon={faArrowLeft} className="text-xs" />
-          <span className="hidden md:inline">Back</span>
-        </button>
-
         {/* Hero */}
         <DeckHeaderSection
           deck={state.deck}
           deckId={deckId}
           activeTheme={activeTheme}
+          onBack={() => navigate(-1)}
           onDeckDeleted={() => navigate(-1)}
           isModified={state.isModified}
         >

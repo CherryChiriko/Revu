@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { getDeckCover } from "../../../../utils/deckCover";
 import { useDispatch } from "react-redux";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleCheck, faTags } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft, faCircleCheck, faTags } from "@fortawesome/free-solid-svg-icons";
 import { DeckMenu } from "../../../DeckMenu/components/DeckMenu";
 import DeckDelete from "../../../DeckMenu/components/DeckDelete";
 import DeckMetaEditor from "../DeckMetaEditor";
@@ -16,6 +16,7 @@ export default function DeckHeaderSection({
   deck,
   deckId,
   activeTheme,
+  onBack,
   onDeckDeleted,
   isModified,
   children, // study buttons, bottom right
@@ -60,9 +61,18 @@ export default function DeckHeaderSection({
       <div className="flex flex-row items-start justify-between gap-2 md:gap-6 w-full">
         <div className="w-full space-y-1 md:space-y-3 min-w-0 flex-1">
           {!isEditingMeta && (
-            <p
-              className={`${activeTheme.text.accent1} font-semibold text-[10px] md:text-xs uppercase tracking-wider`}
+            <div
+              className={`flex items-center ${activeTheme.text.accent1} font-semibold text-[10px] md:text-xs uppercase tracking-wider`}
             >
+              <button
+                type="button"
+                onClick={onBack}
+                title={t("common.goBack")}
+                aria-label={t("common.goBack")}
+                className={`-ml-2 -my-1.5 mr-1 flex items-center justify-center w-8 h-8 rounded-full shrink-0 transition-colors ${activeTheme.text.secondary} ${activeTheme.link.hoverBg}`}
+              >
+                <FontAwesomeIcon icon={faArrowLeft} className="w-3.5 h-3.5" />
+              </button>
               {t("deckDetails.title")}
               {(deck?.is_linked || deck?.is_official) && (
                 <span
@@ -76,7 +86,7 @@ export default function DeckHeaderSection({
                   )}
                 </span>
               )}
-            </p>
+            </div>
           )}
 
           {isEditingMeta ? (

@@ -48,6 +48,7 @@ export default function CardDetails(props) {
   } = useBulkCardActions(props);
 
   const {
+    language,
     isEditing,
     editFront,
     setEditFront,
@@ -123,6 +124,7 @@ export default function CardDetails(props) {
             editQuizOptions={editQuizOptions}
             setEditQuizOptions={setEditQuizOptions}
             isC={isC}
+            language={language}
             activeTheme={activeTheme}
             inputCls={inputCls}
           />

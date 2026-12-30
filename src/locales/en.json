@@ -159,7 +159,7 @@
       },
       "s2": {
         "title": "Character cards",
-        "body": "Designed specifically for Chinese, character cards guide you through a specialized three-step learning process:\n\n1. Animation: Visualize the character being drawn.\n2. Outline: Trace it yourself following the proper stroke order.\n3. Draw: Write it entirely from memory.\n\nIf you struggle, a hint will appear. Your rating is automatically calculated based on your precision!"
+        "body": "Designed for Chinese and Japanese, character cards guide you through a specialized three-step learning process:\n\n1. Animation: Visualize the character being drawn.\n2. Outline: Trace it yourself following the proper stroke order.\n3. Draw: Write it entirely from memory.\n\nIf you struggle, a hint will appear. Your rating is automatically calculated based on your precision!"
       },
       "modes": {
         "title": "Answer modes",
@@ -181,7 +181,7 @@
       },
       "s2": {
         "title": "Character cards",
-        "body": "Designed specifically for Chinese, character cards guide you through a specialized three-step learning process:\n\n1. Animation: Visualize the character being drawn.\n2. Outline: Trace it yourself following the proper stroke order.\n3. Draw: Write it entirely from memory.\n\nIf you struggle, a hint will appear. Your rating is automatically calculated based on your precision!"
+        "body": "Designed for Chinese and Japanese, character cards guide you through a specialized three-step learning process:\n\n1. Animation: Visualize the character being drawn.\n2. Outline: Trace it yourself following the proper stroke order.\n3. Draw: Write it entirely from memory.\n\nIf you struggle, a hint will appear. Your rating is automatically calculated based on your precision!"
       },
       "s3": {
         "title": "Decks",
@@ -779,14 +779,15 @@
     }
   },
   "cardEdit": {
-    "frontPlaceholderC": "Chinese character(s)",
+    "frontPlaceholderC": "Chinese or Japanese character(s)",
     "frontPlaceholder": "Word or phrase",
-    "needsCJK": "Front must contain at least one Chinese character.",
+    "needsCJK": "Front must contain at least one Chinese or Japanese character.",
     "backPlaceholder": "Meaning or translation",
     "quizOptions": "Quiz options (optional)",
     "quizOptionsHint": "Wrong answers for quiz mode, comma-separated. Leave blank to use similar words from the deck.",
     "quizOptionsPlaceholder": "e.g. to drink, to sleep, to walk",
     "reading": "Reading (Pinyin)",
+    "readingJa": "Reading (Kana)",
     "readingHint": "Changing the character will regenerate tones and stroke colours automatically.",
     "readingPlaceholder": "e.g. nǐ hǎo  (auto-generated if blank)",
     "empty": "Front and back cannot be empty.",
@@ -822,13 +823,16 @@
   },
   "addCard": {
     "title": "Add a card",
-    "subtitleC": "Character, meaning and optional pinyin.",
+    "subtitleC": "Character, meaning and optional reading.",
     "subtitle": "Front and back for your new flashcard.",
     "character": "Character",
     "characterPlaceholder": "e.g. 你好",
-    "needsCJK": "This field must contain at least one Chinese character.",
+    "characterPlaceholderJa": "e.g. 日本",
+    "needsCJK": "This field must contain at least one Chinese or Japanese character.",
     "meaning": "Meaning",
     "readingPlaceholder": "e.g. nǐ hǎo",
+    "readingPlaceholderJa": "e.g. にほん",
+    "readingHintJa": "Optional. Type it in kana or romaji.",
     "autoReading": "Auto-generated if left blank.",
     "audio": "Audio",
     "autoAudio": "Auto-generated from the front if left blank.",
@@ -914,8 +918,8 @@
       "mustDiffer": "The front and back fields must be different."
     },
     "toC": {
-      "fields": "The <b>front</b> of each card will become the Chinese character and the <b>back</b> will become the meaning.",
-      "pinyin": "Pinyin will be generated automatically.",
+      "fields": "The <b>front</b> of each card will become the character and the <b>back</b> will become the meaning.",
+      "pinyin": "For Chinese, pinyin is generated automatically. For Japanese, you can add readings afterwards.",
       "skipped": "Cards whose front doesn't contain a valid character will be skipped."
     },
     "missed": {
@@ -991,8 +995,8 @@
       "title": "Step 1: Choose your flashcard type",
       "body": "Select the flashcard structure that matches your learning content",
       "standardDesc": "Basic flashcards with front and back",
-      "chinese": "Chinese writing",
-      "chineseDesc": "Flashcards with Chinese characters and pinyin"
+      "characters": "Character writing",
+      "charactersDesc": "Flashcards with Chinese or Japanese characters and their reading"
     },
     "step2": {
       "title": "Step 2: Upload your file",
@@ -1011,7 +1015,7 @@
       "back": "The definition or translation",
       "character": "The character to learn",
       "readingLabel": "(optional) Reading",
-      "reading": "Pronunciation (pinyin)"
+      "reading": "Pronunciation: pinyin for Chinese (generated if blank), kana or romaji for Japanese"
     },
     "step3": {
       "title": "Step 3: Map columns",
@@ -1021,7 +1025,7 @@
       "column": "Column {{n}}",
       "columnSample": "{{label}} (e.g. \"{{sample}}\")",
       "noCJK": "The front column you selected does not contain any valid characters.",
-      "noCJKHint": "Double-check your column mapping, or make sure your file actually contains Chinese characters.",
+      "noCJKHint": "Double-check your column mapping, or make sure your file actually contains Chinese or Japanese characters.",
       "preview": "Preview · First 3 cards"
     },
     "step4": {

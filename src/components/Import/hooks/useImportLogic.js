@@ -130,8 +130,8 @@ export const useImportLogic = () => {
         filePath: "/templates/template_standard.xlsx",
       },
       2: {
-        fileName: "template_chinese.xlsx",
-        filePath: "/templates/template_chinese.xlsx",
+        fileName: "template_character.xlsx",
+        filePath: "/templates/template_character.xlsx",
       },
     };
     const { fileName, filePath } = map[type] ?? {};
@@ -331,34 +331,40 @@ export const useImportLogic = () => {
     return selectedStudyType === 2 ? "C" : "A";
   };
 
-  const isChineseMode = () => {
+  const isCharacterMode = () => {
     const type =
       importMode === "existing" ? existingStudyType : selectedStudyType;
     return type === 2;
   };
 
+  // An existing deck already has its language; a new one gets it in the last step
+  const cardLanguage =
+    importMode === "existing" ? targetDeck?.language : deckSettings.language;
+
   const prepareCardsForInsert = (row) => {
+    // Excel gives numbers for cells like 1, so everything is made text
+    const cell = (key) => String(row[mappedColumns[key]] ?? "").trim();
     const type =
       importMode === "existing" ? existingStudyType : selectedStudyType;
     switch (type) {
       case 1:
         return {
-          front: row[mappedColumns.front],
-          back: row[mappedColumns.back],
-          audioUrl: row[mappedColumns.audioUrl] || null,
+          front: cell("front"),
+          back: cell("back"),
+          audioUrl: cell("audioUrl") || null,
           created_at: new Date(),
         };
       case 2: {
         const card = {
-          front: row[mappedColumns.front],
-          back: row[mappedColumns.back],
-          audioUrl: row[mappedColumns.audioUrl] || null,
-          reading: row[mappedColumns.reading] || null,
+          front: cell("front"),
+          back: cell("back"),
+          audioUrl: cell("audioUrl") || null,
+          reading: cell("reading") || null,
           created_at: new Date(),
         };
         const { reading, strokeColors, tones } = generateReading(
           card.front,
-          deckSettings.language,
+          cardLanguage,
           card.reading,
         );
         return { ...card, reading, strokeColors, tones };
@@ -374,10 +380,10 @@ export const useImportLogic = () => {
 
     const prepared = fileContent
       .map((row) => prepareCardsForInsert(row))
-      .filter((c) => c.front?.trim() && c.back?.trim());
+      .filter((c) => c.front && c.back);
 
-    // For Chinese mode, validate that the mapped character column contains CJK
-    if (isChineseMode() && mappedColumns.front) {
+    // For character mode, validate that the mapped character column contains CJK
+    if (isCharacterMode() && mappedColumns.front) {
       const valid = prepared.filter((c) => hasCJKCharacter(c.front));
       const skipped = prepared.length - valid.length;
       if (skipped > 0) {
@@ -390,7 +396,7 @@ export const useImportLogic = () => {
 
     setCjkWarning(null);
     return prepared;
-  }, [fileContent, mappedColumns, selectedStudyType, importMode, targetDeckId]);
+  }, [fileContent, mappedColumns, selectedStudyType, importMode, targetDeckId, cardLanguage]);
 
   const uploadCards = async (deckId, targetTable) => {
     const cardsWithDeck = allCards.map((c) => ({ ...c, deck_id: deckId }));
@@ -573,6 +579,7 @@ export const useImportLogic = () => {
     targetDeckId,
     setTargetDeckId,
     targetDeck,
+    existingStudyType,
     allDecks,
     currentStep,
     setCurrentStep,

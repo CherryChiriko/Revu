@@ -14,7 +14,11 @@ import { useTranslation } from "react-i18next";
 const Step2 = ({ activeTheme, logic, onNext, onBack }) => {
   const { t } = useTranslation();
   const Format = () => {
-    switch (logic.selectedStudyType) {
+    const type =
+      logic.importMode === "existing"
+        ? logic.existingStudyType
+        : logic.selectedStudyType;
+    switch (type) {
       case 1:
         return (
           <div className={`text-sm ${activeTheme.text.muted} space-y-1`}>

@@ -52,6 +52,7 @@ export function AddCardMenu({
   if (!isOpen) return null;
 
   const isC = studyMode === "C";
+  const isJapanese = language === "Japanese";
   const isButtonDisabled = !isValid || isSubmitting;
 
   return (
@@ -110,7 +111,7 @@ export function AddCardMenu({
               onChange={(e) => setField("front", e.target.value)}
               placeholder={
                 isC
-                  ? t("addCard.characterPlaceholder")
+                  ? t(isJapanese ? "addCard.characterPlaceholderJa" : "addCard.characterPlaceholder")
                   : t("cardEdit.frontPlaceholder")
               }
               className={inputCls(activeTheme)}
@@ -147,17 +148,17 @@ export function AddCardMenu({
               <p
                 className={`text-xs font-semibold uppercase tracking-wider ${activeTheme.text.muted}`}
               >
-                {t("cardEdit.reading")}
+                {t(isJapanese ? "cardEdit.readingJa" : "cardEdit.reading")}
               </p>
               <input
                 type="text"
                 value={fields.reading}
                 onChange={(e) => setField("reading", e.target.value)}
-                placeholder={t("addCard.readingPlaceholder")}
+                placeholder={t(isJapanese ? "addCard.readingPlaceholderJa" : "addCard.readingPlaceholder")}
                 className={inputCls(activeTheme)}
               />
               <p className={`text-[10px] ${activeTheme.text.muted}`}>
-                {t("addCard.autoReading")}
+                {t(isJapanese ? "addCard.readingHintJa" : "addCard.autoReading")}
               </p>
             </div>
           )}

@@ -7,10 +7,9 @@ import { updateDeckLocally } from "../../../slices/deckSlice";
 import { useSelector } from "react-redux";
 import { selectIsProUser } from "../../../slices/userSlice";
 import { getDeckCover } from "../../../utils/deckCover";
+import { CHARACTER_LANGUAGES } from "../../../utils/constants";
 import LegalLinks from "../../General/ui/LegalLinks";
 import { useTranslation } from "react-i18next";
-
-const C_LANGUAGES = ["Chinese", "Japanese"];
 
 const firstGrapheme = (v) =>
   new Intl.Segmenter().segment(v)[Symbol.iterator]().next().value?.segment ??
@@ -160,7 +159,7 @@ export default function DeckMetaEditor({
             <option value="" disabled>
               {t("deckMeta.selectLanguage")}
             </option>
-            {C_LANGUAGES.map((l) => (
+            {CHARACTER_LANGUAGES.map((l) => (
               <option key={l} value={l}>
                 {l}
               </option>

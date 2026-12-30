@@ -20,8 +20,8 @@ const Step1 = ({ activeTheme, logic, onNext }) => {
     },
     {
       id: 2,
-      title: t("import.step1.chinese"),
-      description: t("import.step1.chineseDesc"),
+      title: t("import.step1.characters"),
+      description: t("import.step1.charactersDesc"),
     },
   ];
 

@@ -177,15 +177,17 @@ export default function AnswerInput({
   return (
     <div className="w-full flex-1 min-h-0 flex flex-col">
       <div className={bodyCls(isDemo)}>
-        <div className="w-full my-auto flex flex-col gap-3">
+        <div className={`w-full my-auto flex flex-col ${isDemo ? "gap-2" : "gap-3"}`}>
           {children}
-          <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div className={`w-full grid gap-2 ${isDemo ? "grid-cols-2" : "grid-cols-1 md:grid-cols-2"}`}>
             {choices.map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => onSubmit(c)}
-                className={`rounded-xl px-3 py-2 text-sm md:text-base font-semibold border break-words ${
+                className={`rounded-xl px-3 ${
+                  isDemo ? "py-1.5 text-xs" : "py-2 text-sm md:text-base"
+                } font-semibold border break-words ${
                   activeTheme.border?.secondary || "border-gray-300"
                 } ${
                   activeTheme.text.primary
@@ -197,7 +199,7 @@ export default function AnswerInput({
           </div>
         </div>
       </div>
-      <Controls isDemo={isDemo} />
+      {!isDemo && <Controls />}
     </div>
   );
 }

@@ -27,8 +27,7 @@ export default function TourModal({
 
   const current = steps[step];
   const stepIcon = current?.icon;
-  const isImageIcon =
-    typeof stepIcon === "string" && stepIcon.startsWith("http");
+  const isImageIcon = typeof stepIcon === "string";
   const hasDemo = typeof renderDemo === "function" && renderDemo(step) != null;
 
   React.useEffect(() => {

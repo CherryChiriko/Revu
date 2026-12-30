@@ -29,11 +29,7 @@ export function TutorialFlipCardDemo({ activeTheme }) {
   );
 }
 
-const QUIZ_POOL = [
-  { id: "demo-1", front: "Merci", back: "Thank you" },
-  { id: "demo-2", front: "Au revoir", back: "Goodbye" },
-  { id: "demo-3", front: "Oui", back: "Yes" },
-];
+const QUIZ_POOL = ["Thank you", "Goodbye", "Yes"]; // wrong answers, as text
 
 export function TutorialAnswerModeDemo({ activeTheme }) {
   const { t } = useTranslation();
@@ -61,7 +57,7 @@ export function TutorialAnswerModeDemo({ activeTheme }) {
           </button>
         ))}
       </div>
-      <div className="w-full h-44 sm:h-48 relative">
+      <div className="w-full h-52 relative">
         <FlipCard
           key={mode}
           card={{ id: "demo-card", front: "Bonjour", back: "Hello" }}

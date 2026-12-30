@@ -22,14 +22,14 @@ const Step3 = ({ activeTheme, logic, onNext, onBack }) => {
         ? 2
         : 1
       : logic.selectedStudyType;
-  const isChineseMode = currentType === 2;
+  const isCharacterMode = currentType === 2;
 
   const requiredFieldsMapped = fields
     .filter((f) => f.required)
     .every((f) => logic.mappedColumns[f.key]);
 
   const hasNoValidCjkRows =
-    isChineseMode &&
+    isCharacterMode &&
     requiredFieldsMapped &&
     rows.length > 0 &&
     logic.allCards.length === 0;

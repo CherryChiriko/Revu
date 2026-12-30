@@ -307,6 +307,7 @@ export const useCardDetails = ({
   };
 
   return {
+    language,
     isEditing,
     editFront,
     setEditFront,

@@ -13,10 +13,12 @@ export function CardEdit({
   editQuizOptions,
   setEditQuizOptions,
   isC,
+  language,
   activeTheme,
   inputCls,
 }) {
   const { t } = useTranslation();
+  const isJapanese = language === "Japanese";
   const baseInputCls = inputCls(activeTheme);
 
   return (
@@ -72,15 +74,15 @@ export function CardEdit({
 
       {isC && (
         <FormField
-          label={t("cardEdit.reading")}
-          hint={t("cardEdit.readingHint")}
+          label={t(isJapanese ? "cardEdit.readingJa" : "cardEdit.reading")}
+          hint={t(isJapanese ? "addCard.readingHintJa" : "cardEdit.readingHint")}
           activeTheme={activeTheme}
         >
           <input
             type="text"
             value={editReading}
             onChange={(e) => setEditReading(e.target.value)}
-            placeholder={t("cardEdit.readingPlaceholder")}
+            placeholder={t(isJapanese ? "addCard.readingPlaceholderJa" : "cardEdit.readingPlaceholder")}
             className={`${baseInputCls} resize-none text-base md:text-sm`}
             autoComplete="off"
             enterKeyHint="done"

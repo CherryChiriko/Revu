@@ -7,6 +7,7 @@ import {
 import { useCreateNew } from "../hooks/useCreateNew";
 import { inputCls, selectCls } from "../../General/ui/FormField";
 import { FormField } from "../../General/ui/FormField";
+import { CHARACTER_LANGUAGES } from "../../../utils/constants";
 import { useTranslation } from "react-i18next";
 
 const STUDY_MODES = [
@@ -49,18 +50,36 @@ export function NewDeck({ activeTheme, onCreated }) {
             required
             activeTheme={activeTheme}
           >
-            <input
-              type="text"
-              id="deck-language"
-              value={state.language}
-              onChange={(e) => state.setLanguage(e.target.value)}
-              placeholder={t("import.languagePlaceholder")}
-              className={`${baseInputCls} text-base`}
-              autoComplete="off"
-              autoCapitalize="off"
-              autoCorrect="off"
-              enterKeyHint="next"
-            />
+            {state.studyMode === "C" ? (
+              <select
+                id="deck-language"
+                value={state.language}
+                onChange={(e) => state.setLanguage(e.target.value)}
+                className={`${selectCls(activeTheme)} text-base`}
+              >
+                <option value="" disabled>
+                  {t("deckMeta.selectLanguage")}
+                </option>
+                {CHARACTER_LANGUAGES.map((l) => (
+                  <option key={l} value={l}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                type="text"
+                id="deck-language"
+                value={state.language}
+                onChange={(e) => state.setLanguage(e.target.value)}
+                placeholder={t("import.languagePlaceholder")}
+                className={`${baseInputCls} text-base`}
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                enterKeyHint="next"
+              />
+            )}
           </FormField>
         </div>
 
@@ -70,7 +89,15 @@ export function NewDeck({ activeTheme, onCreated }) {
               <select
                 id="deck-study-mode"
                 value={state.studyMode}
-                onChange={(e) => state.setStudyMode(e.target.value)}
+                onChange={(e) => {
+                  state.setStudyMode(e.target.value);
+                  // Character decks only exist for some languages
+                  if (
+                    e.target.value === "C" &&
+                    !CHARACTER_LANGUAGES.includes(state.language)
+                  )
+                    state.setLanguage("");
+                }}
                 className={`${selectCls(activeTheme)} text-base`}
               >
                 {STUDY_MODES.map((m) => (

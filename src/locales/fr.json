@@ -159,7 +159,7 @@
       },
       "s2": {
         "title": "Cartes de caractères",
-        "body": "Conçues pour le chinois, les cartes de caractères vous guident en trois étapes :\n\n1. Animation : regardez le caractère se tracer.\n2. Contour : tracez-le vous-même en suivant l'ordre des traits.\n3. Dessin : écrivez-le entièrement de mémoire.\n\nSi vous bloquez, un indice apparaît. Votre note est calculée automatiquement selon votre précision !"
+        "body": "Conçues pour le chinois et le japonais, les cartes de caractères vous guident en trois étapes :\n\n1. Animation : regardez le caractère se tracer.\n2. Contour : tracez-le vous-même en suivant l'ordre des traits.\n3. Dessin : écrivez-le entièrement de mémoire.\n\nSi vous bloquez, un indice apparaît. Votre note est calculée automatiquement selon votre précision !"
       },
       "modes": {
         "title": "Modes de réponse",
@@ -181,7 +181,7 @@
       },
       "s2": {
         "title": "Cartes de caractères",
-        "body": "Conçues pour le chinois, les cartes de caractères vous guident en trois étapes :\n\n1. Animation : regardez le caractère se tracer.\n2. Contour : tracez-le vous-même en suivant l'ordre des traits.\n3. Dessin : écrivez-le entièrement de mémoire.\n\nSi vous bloquez, un indice apparaît. Votre note est calculée automatiquement selon votre précision !"
+        "body": "Conçues pour le chinois et le japonais, les cartes de caractères vous guident en trois étapes :\n\n1. Animation : regardez le caractère se tracer.\n2. Contour : tracez-le vous-même en suivant l'ordre des traits.\n3. Dessin : écrivez-le entièrement de mémoire.\n\nSi vous bloquez, un indice apparaît. Votre note est calculée automatiquement selon votre précision !"
       },
       "s3": {
         "title": "Paquets",
@@ -779,14 +779,15 @@
     }
   },
   "cardEdit": {
-    "frontPlaceholderC": "Caractère(s) chinois",
+    "frontPlaceholderC": "Caractère(s) chinois ou japonais",
     "frontPlaceholder": "Mot ou expression",
-    "needsCJK": "Le recto doit contenir au moins un caractère chinois.",
+    "needsCJK": "Le recto doit contenir au moins un caractère chinois ou japonais.",
     "backPlaceholder": "Sens ou traduction",
     "quizOptions": "Options du quiz (facultatif)",
     "quizOptionsHint": "Mauvaises réponses pour le mode quiz, séparées par des virgules. Laissez vide pour utiliser des mots similaires du paquet.",
     "quizOptionsPlaceholder": "ex. boire, dormir, marcher",
     "reading": "Lecture (pinyin)",
+    "readingJa": "Lecture (kana)",
     "readingHint": "Modifier le caractère régénère automatiquement les tons et les couleurs des traits.",
     "readingPlaceholder": "ex. nǐ hǎo  (généré automatiquement si vide)",
     "empty": "Le recto et le verso ne peuvent pas être vides.",
@@ -822,13 +823,16 @@
   },
   "addCard": {
     "title": "Ajouter une carte",
-    "subtitleC": "Caractère, sens et pinyin facultatif.",
+    "subtitleC": "Caractère, sens et lecture facultative.",
     "subtitle": "Recto et verso de votre nouvelle carte.",
     "character": "Caractère",
     "characterPlaceholder": "ex. 你好",
-    "needsCJK": "Ce champ doit contenir au moins un caractère chinois.",
+    "characterPlaceholderJa": "ex. 日本",
+    "needsCJK": "Ce champ doit contenir au moins un caractère chinois ou japonais.",
     "meaning": "Sens",
     "readingPlaceholder": "ex. nǐ hǎo",
+    "readingPlaceholderJa": "ex. にほん",
+    "readingHintJa": "Facultatif. Saisissez-la en kana ou en romaji.",
     "autoReading": "Généré automatiquement si vide.",
     "audio": "Audio",
     "autoAudio": "Généré automatiquement à partir du recto si vide.",
@@ -914,8 +918,8 @@
       "mustDiffer": "Le recto et le verso doivent être différents."
     },
     "toC": {
-      "fields": "Le <b>recto</b> de chaque carte deviendra le caractère chinois et le <b>verso</b> deviendra le sens.",
-      "pinyin": "Le pinyin sera généré automatiquement.",
+      "fields": "Le <b>recto</b> de chaque carte deviendra le caractère et le <b>verso</b> deviendra le sens.",
+      "pinyin": "Pour le chinois, le pinyin est généré automatiquement. Pour le japonais, vous pourrez ajouter les lectures ensuite.",
       "skipped": "Les cartes dont le recto ne contient pas de caractère valide seront ignorées."
     },
     "missed": {
@@ -991,8 +995,8 @@
       "title": "Étape 1 : choisissez le type de carte",
       "body": "Choisissez la structure de carte adaptée à votre contenu",
       "standardDesc": "Cartes simples avec recto et verso",
-      "chinese": "Écriture chinoise",
-      "chineseDesc": "Cartes avec caractères chinois et pinyin"
+      "characters": "Écriture de caractères",
+      "charactersDesc": "Cartes avec caractères chinois ou japonais et leur lecture"
     },
     "step2": {
       "title": "Étape 2 : importez votre fichier",
@@ -1011,7 +1015,7 @@
       "back": "La définition ou la traduction",
       "character": "Le caractère à apprendre",
       "readingLabel": "(facultatif) Lecture",
-      "reading": "Prononciation (pinyin)"
+      "reading": "Prononciation : pinyin pour le chinois (généré si vide), kana ou romaji pour le japonais"
     },
     "step3": {
       "title": "Étape 3 : associez les colonnes",
@@ -1021,7 +1025,7 @@
       "column": "Colonne {{n}}",
       "columnSample": "{{label}} (ex. « {{sample}} »)",
       "noCJK": "La colonne choisie pour le recto ne contient aucun caractère valide.",
-      "noCJKHint": "Vérifiez l'association des colonnes, ou assurez-vous que votre fichier contient bien des caractères chinois.",
+      "noCJKHint": "Vérifiez l'association des colonnes, ou assurez-vous que votre fichier contient bien des caractères chinois ou japonais.",
       "preview": "Aperçu · 3 premières cartes"
     },
     "step4": {

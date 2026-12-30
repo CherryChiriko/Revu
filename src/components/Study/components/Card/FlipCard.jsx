@@ -105,7 +105,11 @@ const FlipCard = ({
   );
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex items-center justify-center p-0 md:p-4">
+    <div
+      className={`w-full h-full flex-1 min-h-0 flex items-center justify-center ${
+        isDemo ? "" : "md:p-4"
+      }`}
+    >
       <div
         className={`relative w-full my-auto ${
           isDemo
@@ -128,7 +132,7 @@ const FlipCard = ({
               activeTheme.background.secondary
             } ${
               activeTheme.border?.secondary || "border border-gray-200"
-            } p-4 md:p-7 shadow-lg md:shadow-md`}
+            } ${isDemo ? "p-3" : "p-4 md:p-7"} shadow-lg md:shadow-md`}
             style={{
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
@@ -207,7 +211,7 @@ const FlipCard = ({
               activeTheme.background.secondary
             } ${
               activeTheme.border?.secondary || "border border-gray-200"
-            } p-4 md:p-7 shadow-lg md:shadow-md`}
+            } ${isDemo ? "p-3" : "p-4 md:p-7"} shadow-lg md:shadow-md`}
             style={{
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",

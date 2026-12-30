@@ -8,6 +8,7 @@ import {
   faLayerGroup,
   faTriangleExclamation,
 } from "@fortawesome/free-solid-svg-icons";
+import { CHARACTER_LANGUAGES } from "../../../utils/constants";
 import { useTranslation } from "react-i18next";
 
 // sentinel option value; its label is translated
@@ -118,7 +119,7 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
       case 1:
         return [...logic.existingLanguages, ADD_LANGUAGE];
       case 2:
-        return ["Chinese", "Japanese"];
+        return CHARACTER_LANGUAGES;
       default:
         return [ADD_LANGUAGE];
     }
@@ -354,6 +355,8 @@ const Step4 = ({ activeTheme, logic, onNext, onBack }) => {
               logic.isCheckingName ||
               logic.isNameTaken ||
               !logic.deckSettings.name ||
+              (logic.selectedStudyType === 2 &&
+                !CHARACTER_LANGUAGES.includes(logic.deckSettings.language)) ||
               Boolean(logic.importLimitMessage)
             }
             className={`px-4 py-3.5 sm:py-2 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed min-h-12 sm:min-h-0 text-base sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform`}

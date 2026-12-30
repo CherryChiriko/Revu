@@ -31,6 +31,9 @@ export const STUDY_MODES = {
   C: "Character",
 };
 
+// Languages whose characters have stroke data and readings (study mode C).
+export const CHARACTER_LANGUAGES = ["Chinese", "Japanese"];
+
 export const PHASES = {
   A: [
     { displayState: "animation", allowRating: false },
