@@ -169,3 +169,68 @@ test("review events carry an integer rating, and a failed log does not stop the 
   consoleError.mockRestore();
   await act(async () => root.unmount());
 });
+
+// Without act(), React applies updates in the same order as in a browser: the store
+// changes made while saving re-render before the cleared session updates do.
+test("finishing a demo session saves it once", async () => {
+  const deck = { id: "n", deck_id: "n", study_mode: "A" };
+  let saves = 0;
+  const countSaves = () => (next) => (action) => {
+    if (action.type === logStudySession.type && ++saves > 20)
+      throw new Error("Session is saved over and over");
+    return next(action);
+  };
+  const store = configureStore({
+    reducer: {
+      users: require("../../../slices/userSlice").default,
+      cards: require("../../../slices/cardSlice").default,
+      decks: require("../../../slices/deckSlice").default,
+      activity: require("../../../slices/activitySlice").default,
+      settings: () => ({ reviewLimit: 30, learnLimit: 1 }),
+    },
+    preloadedState: {
+      decks: { decks: [deck], deckCounts: {}, activeDeckId: "n" },
+    },
+    middleware: (d) =>
+      d({ serializableCheck: false, immutableCheck: false }).concat(countSaves),
+  });
+  let session;
+  const Probe = () => {
+    const activeDeck = useSelector(selectActiveDeck);
+    session = useStudySession({
+      deck: activeDeck,
+      navMode: "learn",
+      userId: mockUser,
+    });
+    useSelector(selectTodayActivity); // the summary screen shows today's total
+    const answer = () =>
+      session.currentPhase.allowRating
+        ? session.handleRate("good")
+        : session.handlePassComplete();
+    return <button onClick={answer} />;
+  };
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 50));
+  jest.spyOn(console, "error").mockImplementation(() => {});
+  global.IS_REACT_ACT_ENVIRONMENT = false;
+  const container = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(container);
+  try {
+    root.render(
+      <Provider store={store}>
+        <MemoryRouter><Probe /></MemoryRouter>
+      </Provider>,
+    );
+    await settle();
+    for (let i = 0; i < 5 && !session.sessionFinished; i++) {
+      container.querySelector("button").click();
+      await settle();
+    }
+    expect(session.sessionFinished).toBe(true);
+    expect(saves).toBe(1);
+  } finally {
+    root.unmount();
+    container.remove();
+    global.IS_REACT_ACT_ENVIRONMENT = true;
+    console.error.mockRestore();
+  }
+});

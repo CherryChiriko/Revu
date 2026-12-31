@@ -1,11 +1,17 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { act } from "react-dom/test-utils";
+import { Capacitor } from "@capacitor/core";
+import { TextToSpeech } from "@capacitor-community/text-to-speech";
 import { supabase } from "../utils/supabaseClient";
 import { preloadCardAudio, useCardAudio } from "./useCardAudio";
 
 jest.mock("../utils/supabaseClient", () => ({
   supabase: { functions: { invoke: jest.fn() } },
+}));
+jest.mock("@capacitor/core", () => ({ Capacitor: { isNativePlatform: jest.fn() } }));
+jest.mock("@capacitor-community/text-to-speech", () => ({
+  TextToSpeech: { speak: jest.fn(), stop: jest.fn() },
 }));
 jest.mock("react-redux", () => ({ useSelector: () => true })); // Pro user
 
@@ -33,6 +39,9 @@ let played;
 beforeEach(() => {
   played = [];
   supabase.functions.invoke.mockReset();
+  Capacitor.isNativePlatform.mockReturnValue(false);
+  TextToSpeech.speak.mockReset();
+  TextToSpeech.stop.mockReset().mockResolvedValue();
   global.fetch = jest.fn(() => Promise.resolve());
   global.Audio = function (url) {
     this.play = async () => played.push(url);
@@ -80,4 +89,32 @@ test("stopping or muting ends the playback, and a muted card can still be played
 
   await act(async () => { audio.play(); });
   expect(audio.isPlaying).toBe(true);
+});
+
+test("on Android a card without audio uses the phone's voice, and can be stopped", async () => {
+  Capacitor.isNativePlatform.mockReturnValue(true);
+  supabase.functions.invoke.mockRejectedValue(new Error("no tts function"));
+  TextToSpeech.speak.mockReturnValue(new Promise(() => {})); // as the plugin does when interrupted
+  const { audio } = await renderAudio({ id: 4, front: "hello" });
+
+  let finished = false;
+  await act(async () => { audio.play().then(() => (finished = true)); });
+  expect(TextToSpeech.speak).toHaveBeenCalledWith({ text: "hello", lang: "en-US" });
+  expect(audio.isPlaying).toBe(true);
+
+  await act(async () => audio.stop());
+  expect(TextToSpeech.stop).toHaveBeenCalledTimes(1);
+  expect(audio.isPlaying).toBe(false);
+  expect(finished).toBe(true);
+});
+
+test("a phone without a voice for the language does not leave the card playing", async () => {
+  Capacitor.isNativePlatform.mockReturnValue(true);
+  supabase.functions.invoke.mockRejectedValue(new Error("no tts function"));
+  TextToSpeech.speak.mockRejectedValue(new Error("This language is not supported."));
+  const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+  const { audio } = await renderAudio({ id: 5, front: "hola" });
+  await act(async () => audio.play());
+  expect(audio.isPlaying).toBe(false);
+  warn.mockRestore();
 });

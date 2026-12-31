@@ -134,7 +134,7 @@ export default function TourModal({
                       icon={showDemo ? faFileText : faEye}
                       className="w-3 h-3"
                     />
-                    {showDemo ? "Description" : "Demo"}
+                    {showDemo ? t("tour.showDescription") : t("tour.showDemo")}
                   </button>
                 )}
               </div>

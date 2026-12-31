@@ -104,6 +104,7 @@ export default function useStudySession({ deck, navMode, userId }) {
   const sessionStartedAtRef = useRef(Date.now());
   const userIdRef = useRef(userId || null);
   const fetchedKeyRef = useRef(null);
+  const savedUpdatesRef = useRef(null); // the sessionUpdates array already sent to be saved
 
   const reviewLimit = useSelector(selectReviewLimit);
   const learnLimit = useSelector(selectLearnLimit);
@@ -294,6 +295,11 @@ export default function useStudySession({ deck, navMode, userId }) {
     const resolvedUserId = userIdRef.current;
     if (!resolvedUserId) return;
 
+    // Saving changes `deck`, which re-runs this effect, and store changes can render before
+    // setSessionUpdates([]) below does. Without this, a demo session is saved forever.
+    if (savedUpdatesRef.current === sessionUpdates) return;
+    savedUpdatesRef.current = sessionUpdates;
+
     if (isWeakMode && !isPro) markFreeWeakUsed(resolvedUserId);
 
     const updatesSnapshot = [...sessionUpdates];
@@ -301,8 +307,7 @@ export default function useStudySession({ deck, navMode, userId }) {
     const reviewEventsSnapshot = [...reviewEventsRef.current];
     const characterEventsSnapshot = [...characterEventsRef.current];
 
-    // Saving changes `deck`, which re-runs this effect: clear first so a session is saved only once.
-    // The event queues too, or a late clear would drop events of the next session.
+    // Clear before saving, or a late clear would drop events of the next session.
     setSessionUpdates([]);
     reviewEventsRef.current = [];
     characterEventsRef.current = [];
@@ -341,7 +346,7 @@ export default function useStudySession({ deck, navMode, userId }) {
             dispatch(
               fetchDailyStreakStats({ user_id: resolvedUserId }),
             ).unwrap(),
-            dispatch(fetchUserProfile(resolvedUserId)),
+            // No profile refetch: the demo one is fixed, and resetting it restarts the tours.
           ]);
 
           return;

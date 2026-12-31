@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Revu</string>
+    <string name="title_activity_main">Revu</string>
+    <string name="package_name">com.chiriko747.revu</string>
+    <string name="custom_url_scheme">com.chiriko747.revu</string>
+</resources>

@@ -310,17 +310,17 @@ function App() {
           className={`flex items-center ${activeTheme.text.muted} hover:${activeTheme.text.primary} mb-4`}
         >
           <FontAwesomeIcon icon={faArrowLeft} className="w-5 h-5 mr-2" />
-          Go back
+          {t("common.goBack")}
         </button>
         <div
           className={`${activeTheme.text.primary} space-y-4 text-center text-xl`}
         >
-          <p>Error loading decks: {error}</p>
+          <p>{t("decks.loadError", { error })}</p>
           <button
             onClick={() => window.location.reload()}
             className={`px-6 py-2 rounded ${activeTheme.button.accent2}`}
           >
-            Retry
+            {t("common.tryAgain")}
           </button>
         </div>
       </div>

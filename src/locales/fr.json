@@ -147,6 +147,8 @@
     "allSet": "Tout est prêt",
     "stepOf": "Étape {{step}} sur {{total}}",
     "skip": "Passer",
+    "showDemo": "Démo",
+    "showDescription": "Description",
     "getStarted": "Commencer",
     "study": {
       "s0": {
@@ -597,6 +599,8 @@
     "mastered_other": "{{count, number}} maîtrisées"
   },
   "decks": {
+    "create": "Créer",
+    "loadError": "Erreur lors du chargement des paquets : {{error}}",
     "learn": "Apprendre",
     "review_one": "Réviser ({{count, number}})",
     "review_other": "Réviser ({{count, number}})",

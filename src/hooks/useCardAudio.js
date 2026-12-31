@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
+import { Capacitor } from "@capacitor/core";
+import { TextToSpeech } from "@capacitor-community/text-to-speech";
 import { selectIsProUser } from "../slices/userSlice";
 import { supabase } from "../utils/supabaseClient";
 
@@ -42,8 +44,28 @@ export async function preloadCardAudio(card, language, isPro) {
   }
 }
 
+// Android's WebView has no speechSynthesis, so the app uses the phone's own voice.
+// The plugin never settles a speak() that stop() interrupts, so stopping resolves it here.
+let endNativeSpeech = null;
+
+function speakOnDevice(text, lang) {
+  return new Promise((resolve) => {
+    endNativeSpeech = resolve;
+    TextToSpeech.speak({ text, ...(lang && { lang }) })
+      .catch((err) => console.warn("Device voice failed:", err))
+      .then(resolve);
+  });
+}
+
+function stopDeviceSpeech() {
+  if (!endNativeSpeech) return;
+  endNativeSpeech();
+  endNativeSpeech = null;
+  TextToSpeech.stop().catch(() => {});
+}
+
 // Plays, in order of preference: the card's uploaded audio, cached neural TTS
-// (Pro), or the browser's built-in speech synthesis (free, and the fallback).
+// (Pro), or the built-in voice of the browser or phone (free, and the fallback).
 // `autoPlay` turning off (the deck was muted) silences what is playing.
 export const useCardAudio = (card, language, autoPlay) => {
   const audioRef = useRef(null);
@@ -66,10 +88,12 @@ export const useCardAudio = (card, language, autoPlay) => {
     return ended;
   };
 
-  const speakInBrowser = useCallback(() => {
-    if (!card?.front || !window.speechSynthesis) return Promise.resolve();
-    const utterance = new SpeechSynthesisUtterance(card.front);
+  const speakBuiltIn = useCallback(() => {
+    if (!card?.front) return Promise.resolve();
     const code = LANG_CODES[language?.trim().toLowerCase()];
+    if (Capacitor.isNativePlatform()) return speakOnDevice(card.front, code);
+    if (!window.speechSynthesis) return Promise.resolve();
+    const utterance = new SpeechSynthesisUtterance(card.front);
     if (code) utterance.lang = code;
     const ended = new Promise((res) => {
       utterance.onend = res;
@@ -91,17 +115,18 @@ export const useCardAudio = (card, language, autoPlay) => {
         if (playIdRef.current !== playId) return;
         return await playUrl(url);
       } catch {
-        // fall through to browser voice, unless this playback was replaced
+        // fall through to the built-in voice, unless this playback was replaced
         if (playIdRef.current !== playId) return;
       }
     }
-    return speakInBrowser();
-  }, [card?.audioUrl, card?.front, language, isPro, speakInBrowser]);
+    return speakBuiltIn();
+  }, [card?.audioUrl, card?.front, language, isPro, speakBuiltIn]);
 
   const stop = useCallback(() => {
     playIdRef.current += 1;
     audioRef.current?.pause();
     window.speechSynthesis?.cancel();
+    stopDeviceSpeech();
     setIsPlaying(false);
   }, []);
 

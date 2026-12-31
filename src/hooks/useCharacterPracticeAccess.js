@@ -12,14 +12,6 @@ export function useCharacterPracticeAccess() {
   // This limit applies ONLY to Character Mode + Learn.
   // Character Mode + Review remains available to free users.
   const canStartPractice = isPro || !hasPracticedToday;
-  console.log(
-    "canStartPractice:",
-    canStartPractice,
-    "isPro:",
-    isPro,
-    "hasPracticedToday:",
-    hasPracticedToday,
-  );
 
   return {
     isPro,

@@ -147,6 +147,8 @@
     "allSet": "All set",
     "stepOf": "Step {{step}} of {{total}}",
     "skip": "Skip",
+    "showDemo": "Demo",
+    "showDescription": "Description",
     "getStarted": "Get started",
     "study": {
       "s0": {
@@ -597,6 +599,8 @@
     "mastered_other": "{{count, number}} mastered"
   },
   "decks": {
+    "create": "Create",
+    "loadError": "Error loading decks: {{error}}",
     "learn": "Learn",
     "review_one": "Review ({{count, number}})",
     "review_other": "Review ({{count, number}})",

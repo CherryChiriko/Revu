@@ -247,7 +247,7 @@ export default function DeckListView() {
                   onNewDeck={() => setMode("new")}
                   onCloneDeck={() => setMode("clone")}
                   triggerIcon={faPlus}
-                  triggerLabel="Create"
+                  triggerLabel={t("decks.create")}
                 />
               </div>
 

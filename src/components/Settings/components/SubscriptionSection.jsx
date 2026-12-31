@@ -14,6 +14,7 @@ import {
 } from "../../../utils/plans";
 import { SettingCard } from "../../General/ui/SettingCard";
 import WithdrawSection from "./WithdrawSection";
+import { isDemoUserId } from "../../../utils/demoMode";
 import PlansModal from "../../Paywall/PlansModal";
 import { useUpgradeToPro } from "../../../hooks/useUpgradeToPro";
 import { PLAN } from "../../../data/plans";
@@ -116,7 +117,9 @@ export function SubscriptionSection({ profile, activeTheme, isMobile }) {
             )}
           </div>
 
-          <WithdrawSection profile={profile} activeTheme={activeTheme} />
+          {!isDemoUserId(profile?.id) && (
+            <WithdrawSection profile={profile} activeTheme={activeTheme} />
+          )}
 
           <div
             className={`rounded-lg border ${activeTheme.border.card} ${activeTheme.background.canvas} p-3`}

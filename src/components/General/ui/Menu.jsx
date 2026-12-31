@@ -2,10 +2,13 @@ import React, {
   useState,
   useRef,
   useEffect,
+  useLayoutEffect,
   createContext,
   useContext,
 } from "react";
 import { createPortal } from "react-dom";
+
+const EDGE = 8; // px kept free around the open menu
 
 const MenuContext = createContext(null);
 function useMenuContext() {
@@ -34,7 +37,11 @@ export default function Menu({ children }) {
       }
     };
     // the portalled dropdown is fixed-positioned, so close it rather than let it drift
-    const close = () => setIsOpen(false);
+    const close = (e) => {
+      // a menu taller than the screen scrolls by itself
+      if (e.type === "scroll" && itemsRef.current?.contains(e.target)) return;
+      setIsOpen(false);
+    };
     document.addEventListener("mousedown", handleClickOutside);
     window.addEventListener("scroll", close, true);
     window.addEventListener("resize", close);
@@ -72,6 +79,20 @@ Menu.Trigger = function MenuTrigger({ children }) {
 
 Menu.Items = function MenuItems({ children, activeTheme, width = "w-40" }) {
   const { isOpen, menuRef, itemsRef } = useMenuContext();
+
+  // Below the button, or above it when there is no room; never past the screen edge,
+  // where the last items (Delete) could not be reached
+  useLayoutEffect(() => {
+    if (!isOpen || !itemsRef.current || !menuRef.current) return;
+    const trigger = menuRef.current.getBoundingClientRect();
+    const { height } = itemsRef.current.getBoundingClientRect();
+    const lowest = window.innerHeight - height - EDGE;
+    let top = trigger.bottom + EDGE;
+    if (top > lowest) top = trigger.top - height - EDGE;
+    if (top < EDGE) top = Math.max(EDGE, lowest);
+    itemsRef.current.style.top = `${top}px`;
+  }, [isOpen, menuRef, itemsRef]);
+
   if (!isOpen || !menuRef.current) return null;
 
   // Portalled to <body> so card transforms / overflow can't clip or restack it
@@ -80,10 +101,12 @@ Menu.Items = function MenuItems({ children, activeTheme, width = "w-40" }) {
     <div
       ref={itemsRef}
       onClick={(e) => e.stopPropagation()}
-      style={{ top: rect.bottom + 8, right: window.innerWidth - rect.right }}
+      style={{
+        right: document.documentElement.clientWidth - rect.right,
+        maxHeight: `calc(100vh - ${2 * EDGE}px)`,
+      }}
       className={`fixed ${width}
-        rounded-xl shadow-md border overflow-hidden
-        
+        rounded-xl shadow-md border overflow-x-hidden overflow-y-auto
         origin-top-right z-[100] p-1.5 flex flex-col gap-0.5
         ${activeTheme.background.secondary}
         ${activeTheme.border.secondary}`}
